@@ -26,10 +26,44 @@ function setLang(next) {
 }
 
 function navHtml(active) {
-  return t().nav.map(([id, label]) => {
-    const cls = active === id ? "active" : "";
-    return `<a class="${cls}" href="#/${id}">${label}</a>`;
-  }).join("");
+  return t().nav.map(([id, label]) => `<a class="${active === id ? "active" : ""}" href="#/${id}">${label}</a>`).join("");
+}
+
+function rising(items, kind) {
+  return `<ol class="rise ${kind || ""}">${items.map((item, index) => {
+    const [mark, title, text] = item.length === 3 ? item : [String(index + 1).padStart(2, "0"), item[0], item[1] || ""];
+    return `<li style="--i:${index}"><span>${mark}</span><strong>${title}</strong>${text ? `<p>${text}</p>` : ""}</li>`;
+  }).join("")}</ol>`;
+}
+
+function reelHtml() {
+  const c = t();
+  const frames = c.reel.map(([src, title, text], index) => `
+    <figure class="reel-frame${index === 0 ? " on" : ""}" data-reel="${index}">
+      <img src="${src}" alt="${title}">
+      <figcaption><strong>${title}</strong><span>${text}</span></figcaption>
+    </figure>`).join("");
+  return `
+    <section class="section reel" aria-label="${c.reelTitle}">
+      <h2>${c.reelTitle}</h2>
+      <div class="reel-stage">${frames}</div>
+    </section>`;
+}
+
+function startReel() {
+  const frames = [...stage.querySelectorAll(".reel-frame")];
+  if (frames.length < 2) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let index = 0;
+  const timer = setInterval(() => {
+    if (!document.body.contains(frames[0])) {
+      clearInterval(timer);
+      return;
+    }
+    frames[index].classList.remove("on");
+    index = (index + 1) % frames.length;
+    frames[index].classList.add("on");
+  }, 2800);
 }
 
 function home() {
@@ -45,7 +79,14 @@ function home() {
           <a class="btn" href="#/acervo">${c.homeSecondary}</a>
         </div>
       </div>
-      <img src="img/hero-projecao.jpg" alt="${c.homeTitle}">
+      <figure>
+        <img src="img/hero-projecao.jpg" alt="${c.homeTitle}">
+      </figure>
+    </section>
+    ${reelHtml()}
+    <section class="section">
+      <h2>${c.sequenceTitle}</h2>
+      ${rising(c.sequence)}
     </section>
     <section class="section">
       <h2>${c.layersTitle}</h2>
@@ -59,15 +100,28 @@ function theories(id) {
   const c = t();
   if (id && c.theories[id]) {
     const item = c.theories[id];
+    const doc = c.docs.find((entry) => entry[0] === item.doc);
     return `
-      <article class="page split">
-        <img src="${item.image}" alt="${item.title}">
-        <div>
-          <p class="kicker">${item.kicker}</p>
-          <h1>${item.title}</h1>
-          <p class="formula">${item.formula}</p>
-          ${item.body.map((p) => `<p>${p}</p>`).join("")}
-          <div class="actions"><a class="btn" href="#/teorias">${c.nav[1][1]}</a></div>
+      <article class="page essay">
+        <div class="split">
+          <figure>
+            <img src="${item.image}" alt="${item.title}">
+            <figcaption>${item.kicker}</figcaption>
+          </figure>
+          <div>
+            <p class="kicker">${item.kicker}</p>
+            <h1>${item.title}</h1>
+            <p class="formula">${item.formula}</p>
+            ${rising(item.steps.map((step) => [step, ""]), "compact")}
+          </div>
+        </div>
+        <div class="prose">
+          ${item.body.map((paragraph) => `<p>${paragraph}</p>`).join("")}
+          <p class="limit">${item.limit}</p>
+          <div class="actions">
+            <a class="btn" href="#/teorias">${c.nav[1][1]}</a>
+            <a class="btn primary" href="${doc[4]}" target="_blank" rel="noopener">${c.openArchive}</a>
+          </div>
         </div>
       </article>`;
   }
@@ -81,13 +135,17 @@ function theories(id) {
           <a class="card" href="#/teorias/${key}">
             <img src="${item.image}" alt="${item.title}">
             <h3>${item.title}</h3>
-            <p class="muted">${item.kicker}</p>
+            <p class="muted">${item.body[0]}</p>
           </a>`).join("")}
       </div>
       <div class="section">
         <h2>${c.papersTitle}</h2>
-        <div class="grid">
-          ${c.papers.map(([title, text]) => `<article class="panel"><h3>${title}</h3><p class="muted">${text}</p></article>`).join("")}
+        <div class="stack">
+          ${c.papers.map(([id, title, text], index) => `
+            <a class="paper" href="#/acervo/${id}" style="--i:${index}">
+              <strong>${title}</strong>
+              <p>${text}</p>
+            </a>`).join("")}
         </div>
       </div>
     </section>`;
@@ -99,27 +157,37 @@ function archive(id) {
   if (doc) {
     return `
       <section class="page viewer">
-        <p class="kicker">${doc[2]}</p>
-        <h1>${doc[1]}</h1>
+        <p class="kicker">${doc[3]}</p>
+        <h1>${doc[2]}</h1>
+        <p class="lead">${doc[6]}</p>
         <div class="actions">
           <a class="btn" href="#/acervo">${c.backArchive}</a>
-          <a class="btn primary" href="${doc[3]}" target="_blank" rel="noopener">${c.openDoc}</a>
+          <a class="btn primary" href="${doc[4]}" target="_blank" rel="noopener">${c.openPdf}</a>
         </div>
-        <iframe title="${doc[1]}" src="${doc[3]}"></iframe>
+        <iframe title="${doc[2]}" src="${doc[4]}"></iframe>
       </section>`;
   }
   return `
     <section class="page">
       <h1>${c.archiveTitle}</h1>
       <p class="lead">${c.archiveLead}</p>
-      <div class="grid">
-        ${c.docs.map((doc) => `
-          <a class="card" href="#/acervo/${doc[0]}">
-            <img src="${doc[4]}" alt="${doc[1]}">
-            <h3>${doc[1]}</h3>
-            <p class="muted">${doc[2]}</p>
-          </a>`).join("")}
-      </div>
+      ${c.groups.map(([group, title, text]) => `
+        <section class="section">
+          <h2>${title}</h2>
+          <p class="muted">${text}</p>
+          <div class="grid">
+            ${c.docs.filter((doc) => doc[1] === group).map((doc) => `
+              <article class="card static">
+                <img src="${doc[5]}" alt="${doc[2]}">
+                <h3>${doc[2]}</h3>
+                <p class="muted">${doc[6]}</p>
+                <div class="actions">
+                  <a class="btn" href="#/acervo/${doc[0]}">${c.openDoc}</a>
+                  <a class="btn primary" href="${doc[4]}" target="_blank" rel="noopener">${c.openPdf}</a>
+                </div>
+              </article>`).join("")}
+          </div>
+        </section>`).join("")}
     </section>`;
 }
 
@@ -127,19 +195,17 @@ function results() {
   const c = t();
   return `
     <section class="page split">
-      <img src="img/dominios.jpg" alt="${c.resultsTitle}">
+      <figure>
+        <img src="img/dominios.jpg" alt="${c.resultsTitle}">
+        <figcaption>${c.resultsTitle}</figcaption>
+      </figure>
       <div>
         <h1>${c.resultsTitle}</h1>
         <p class="lead">${c.resultsLead}</p>
       </div>
     </section>
-    <section class="panel section">
-      <table>
-        <thead><tr>${c.resultsHead.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
-        <tbody>
-          ${c.results.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}
-        </tbody>
-      </table>
+    <section class="section">
+      ${rising(c.results.map((row) => [row[0], row[1], row[2]]))}
     </section>`;
 }
 
@@ -147,11 +213,14 @@ function protocol() {
   const c = t();
   return `
     <section class="page split">
-      <img src="img/eeg-qrng-sync.jpg" alt="${c.protocolTitle}">
+      <figure>
+        <img src="img/eeg-qrng-sync.jpg" alt="${c.protocolTitle}">
+        <figcaption>${c.protocolTitle}</figcaption>
+      </figure>
       <div>
         <h1>${c.protocolTitle}</h1>
         <p class="lead">${c.protocolLead}</p>
-        <ul>${c.protocolPoints.map((item) => `<li>${item}</li>`).join("")}</ul>
+        ${rising(c.protocolPoints.map((item, index) => [String(index + 1).padStart(2, "0"), item, ""]))}
         <p class="formula">${c.protocolCmd}</p>
       </div>
     </section>`;
@@ -171,6 +240,7 @@ function render(instant) {
   nav.innerHTML = navHtml(page);
   const paint = () => {
     stage.innerHTML = view();
+    startReel();
     window.scrollTo({ top: 0, behavior: instant ? "auto" : "smooth" });
   };
   const existing = stage.querySelector(".page");
@@ -188,8 +258,7 @@ function drawSky() {
   const stars = Array.from({ length: 90 }, () => ({
     x: Math.random(),
     y: Math.random(),
-    r: Math.random() * 1.4 + 0.2,
-    a: Math.random()
+    r: Math.random() * 1.4 + 0.2
   }));
   function frame(time) {
     const w = sky.width = window.innerWidth;
