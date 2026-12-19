@@ -36,6 +36,62 @@ function rising(items, kind) {
   }).join("")}</ol>`;
 }
 
+function videoBlock(pub) {
+  const c = t();
+  return `
+    <section class="section film">
+      <h2>${c.videoTitle}</h2>
+      <p class="muted">${pub.videoLead}</p>
+      <video controls playsinline preload="metadata" poster="${pub.image}">
+        <source src="${pub.video}" type="video/mp4">
+      </video>
+    </section>`;
+}
+
+function formulaBlock(pub) {
+  const c = t();
+  return `
+    <section class="section">
+      <h2>${c.formulaTitle}</h2>
+      <div class="formula-grid">
+        ${pub.formulas.map(([name, expr, note]) => `
+          <article class="panel">
+            <p class="kicker">${name}</p>
+            <p class="formula">${expr}</p>
+            <p class="muted">${note}</p>
+          </article>`).join("")}
+      </div>
+    </section>`;
+}
+
+function highlightBlock(pub) {
+  const c = t();
+  return `
+    <section class="section">
+      <h2>${c.highlightTitle}</h2>
+      <div class="grid">
+        ${pub.highlights.map(([title, text]) => `<article class="panel"><h3>${title}</h3><p class="muted">${text}</p></article>`).join("")}
+      </div>
+    </section>`;
+}
+
+function pubCards(ids) {
+  const c = t();
+  return `<div class="grid">${ids.map((id) => {
+    const pub = c.publications[id];
+    return `
+      <article class="card static">
+        <img src="${pub.image}" alt="${pub.title}">
+        <h3>${pub.title}</h3>
+        <p class="muted">${pub.lead}</p>
+        <div class="actions">
+          <a class="btn" href="#/acervo/${id}">${c.openDoc}</a>
+          <a class="btn primary" href="${pub.pdf}" target="_blank" rel="noopener">${c.openPdf}</a>
+        </div>
+      </article>`;
+  }).join("")}</div>`;
+}
+
 function reelHtml() {
   const c = t();
   const frames = c.reel.map(([src, title, text], index) => `
@@ -91,82 +147,109 @@ function home() {
     <section class="section">
       <h2>${c.layersTitle}</h2>
       <div class="grid">
-        ${c.layers.map(([title, text]) => `<article class="panel"><h3>${title}</h3><p class="muted">${text}</p></article>`).join("")}
+        ${c.theoryOrder.map((key) => {
+          const item = c.theories[key];
+          return `<a class="card" href="#/teorias/${key}"><img src="${item.image}" alt="${item.title}"><h3>${item.title}</h3><p class="muted">${item.card}</p></a>`;
+        }).join("")}
       </div>
     </section>`;
+}
+
+function theoryHub(id) {
+  const c = t();
+  const item = c.theories[id];
+  const main = c.publications[item.main];
+  return `
+    <article class="page essay">
+      <div class="split">
+        <figure>
+          <img src="${item.image}" alt="${item.title}">
+          <figcaption>${item.kicker}</figcaption>
+        </figure>
+        <div>
+          <p class="kicker">${item.kicker}</p>
+          <h1>${item.title}</h1>
+          <p class="formula">${item.formula}</p>
+          ${rising(item.steps.map((step) => [step, ""]), "compact")}
+        </div>
+      </div>
+      ${videoBlock(main)}
+      <div class="prose">
+        ${item.body.map((paragraph) => `<p>${paragraph}</p>`).join("")}
+        <p class="limit">${item.limit}</p>
+      </div>
+      ${highlightBlock(main)}
+      ${formulaBlock(main)}
+      <section class="section">
+        <h2>${item.pubsTitle}</h2>
+        <p class="muted">${item.pubsLead}</p>
+        ${pubCards(item.pubs)}
+      </section>
+      <div class="actions">
+        <a class="btn" href="#/teorias">${c.nav[1][1]}</a>
+        <a class="btn primary" href="${main.pdf}" target="_blank" rel="noopener">${c.openArchive}</a>
+      </div>
+    </article>`;
 }
 
 function theories(id) {
   const c = t();
-  if (id && c.theories[id]) {
-    const item = c.theories[id];
-    const doc = c.docs.find((entry) => entry[0] === item.doc);
-    return `
-      <article class="page essay">
-        <div class="split">
-          <figure>
-            <img src="${item.image}" alt="${item.title}">
-            <figcaption>${item.kicker}</figcaption>
-          </figure>
-          <div>
-            <p class="kicker">${item.kicker}</p>
-            <h1>${item.title}</h1>
-            <p class="formula">${item.formula}</p>
-            ${rising(item.steps.map((step) => [step, ""]), "compact")}
-          </div>
-        </div>
-        <div class="prose">
-          ${item.body.map((paragraph) => `<p>${paragraph}</p>`).join("")}
-          <p class="limit">${item.limit}</p>
-          <div class="actions">
-            <a class="btn" href="#/teorias">${c.nav[1][1]}</a>
-            <a class="btn primary" href="${doc[4]}" target="_blank" rel="noopener">${c.openArchive}</a>
-          </div>
-        </div>
-      </article>`;
-  }
+  if (id && c.theories[id]) return theoryHub(id);
   return `
     <section class="page">
-      <p class="kicker">TSQP · CDR · PODIUA</p>
+      <p class="kicker">PODIUA · TSQP · CDR</p>
       <h1>${c.theoriesTitle}</h1>
       <p class="lead">${c.theoriesLead}</p>
       <div class="grid">
-        ${Object.entries(c.theories).map(([key, item]) => `
-          <a class="card" href="#/teorias/${key}">
-            <img src="${item.image}" alt="${item.title}">
-            <h3>${item.title}</h3>
-            <p class="muted">${item.body[0]}</p>
-          </a>`).join("")}
-      </div>
-      <div class="section">
-        <h2>${c.papersTitle}</h2>
-        <div class="stack">
-          ${c.papers.map(([id, title, text], index) => `
-            <a class="paper" href="#/acervo/${id}" style="--i:${index}">
-              <strong>${title}</strong>
-              <p>${text}</p>
-            </a>`).join("")}
-        </div>
+        ${c.theoryOrder.map((key) => {
+          const item = c.theories[key];
+          return `
+            <a class="card" href="#/teorias/${key}">
+              <img src="${item.image}" alt="${item.title}">
+              <h3>${item.title}</h3>
+              <p class="muted">${item.card}</p>
+            </a>`;
+        }).join("")}
       </div>
     </section>`;
 }
 
+function publication(id) {
+  const c = t();
+  const pub = c.publications[id];
+  if (!pub) return archive("");
+  return `
+    <article class="page essay viewer">
+      <p class="kicker">${pub.kicker}</p>
+      <h1>${pub.title}</h1>
+      <p class="lead">${pub.lead}</p>
+      <div class="split">
+        <figure>
+          <img src="${pub.image}" alt="${pub.title}">
+        </figure>
+        <figure>
+          <img src="${pub.detail}" alt="${pub.title}">
+        </figure>
+      </div>
+      ${videoBlock(pub)}
+      ${highlightBlock(pub)}
+      ${formulaBlock(pub)}
+      <div class="prose">
+        ${pub.body.map((paragraph) => `<p>${paragraph}</p>`).join("")}
+        <p class="limit">${pub.limit}</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#/teorias/${pub.theory}">${c.backTheory}</a>
+        <a class="btn" href="#/acervo">${c.backArchive}</a>
+        <a class="btn primary" href="${pub.pdf}" target="_blank" rel="noopener">${c.openPdf}</a>
+      </div>
+      <iframe title="${pub.title}" src="${pub.pdf}"></iframe>
+    </article>`;
+}
+
 function archive(id) {
   const c = t();
-  const doc = c.docs.find((item) => item[0] === id);
-  if (doc) {
-    return `
-      <section class="page viewer">
-        <p class="kicker">${doc[3]}</p>
-        <h1>${doc[2]}</h1>
-        <p class="lead">${doc[6]}</p>
-        <div class="actions">
-          <a class="btn" href="#/acervo">${c.backArchive}</a>
-          <a class="btn primary" href="${doc[4]}" target="_blank" rel="noopener">${c.openPdf}</a>
-        </div>
-        <iframe title="${doc[2]}" src="${doc[4]}"></iframe>
-      </section>`;
-  }
+  if (id) return publication(id);
   return `
     <section class="page">
       <h1>${c.archiveTitle}</h1>
@@ -175,18 +258,7 @@ function archive(id) {
         <section class="section">
           <h2>${title}</h2>
           <p class="muted">${text}</p>
-          <div class="grid">
-            ${c.docs.filter((doc) => doc[1] === group).map((doc) => `
-              <article class="card static">
-                <img src="${doc[5]}" alt="${doc[2]}">
-                <h3>${doc[2]}</h3>
-                <p class="muted">${doc[6]}</p>
-                <div class="actions">
-                  <a class="btn" href="#/acervo/${doc[0]}">${c.openDoc}</a>
-                  <a class="btn primary" href="${doc[4]}" target="_blank" rel="noopener">${c.openPdf}</a>
-                </div>
-              </article>`).join("")}
-          </div>
+          ${pubCards(c.publicationsOrder.filter((key) => c.publications[key].group === group))}
         </section>`).join("")}
     </section>`;
 }

@@ -3,16 +3,15 @@ window.ATLAS = {
     brand: "Atlas científico",
     footer: "Thiago Luz · atlas de leitura, teoria e limite empírico",
     nav: [["inicio", "Início"], ["teorias", "Teorias"], ["acervo", "Acervo"], ["resultados", "Resultados"], ["protocolo", "Protocolo"]],
-    homeKicker: "TSQP · CDR · PODIUA",
+    homeKicker: "PODIUA · TSQP · CDR",
     homeTitle: "Da informação à prova operacional",
-    homeLead: "O atlas explica cada teoria com a fórmula e o limite dela, abre o PDF correspondente e separa o que o método já mostrou do que ainda depende de aquisição sincronizada.",
+    homeLead: "A página principal apresenta as três teorias. Os módulos e os PDFs aparecem depois, dentro de cada teoria.",
     homePrimary: "Entrar nas teorias",
     homeSecondary: "Abrir o acervo",
     reelTitle: "Uma passagem breve pelo programa",
     reel: [
       ["img/podiua-ordem.jpg", "PODIUA", "A informação entra como condição anterior à consciência."],
       ["img/tsqp-acervo.jpg", "TSQP", "A consciência de fase organiza a projeção da realidade."],
-      ["img/p2-matriz.jpg", "MQC", "A matriz consciente é o substrato informacional da teoria."],
       ["img/cdr-teoria.jpg", "CDR", "O kernel pré-registrado testa se resta estrutura além de Markov."],
       ["img/cdr-eeg.jpg", "EEG–QRNG", "O acoplamento só pode ser afirmado com aquisição sincronizada."]
     ],
@@ -23,28 +22,34 @@ window.ATLAS = {
       ["03", "CDR", "O kernel pré-registrado decide se resta estrutura além de Markov."],
       ["04", "Dados", "Só a aquisição sincronizada pode sustentar o acoplamento EEG–QRNG."]
     ],
-    layersTitle: "Três camadas, três estatutos",
-    layers: [
-      ["PODIUA", "A informação como condição anterior à consciência, à projeção, à realidade e à matéria. Estatuto conceitual."],
-      ["TSQP", "A ontologia dos seres quânticos projetados: consciência de fase, matriz consciente e equação de projeção. Estatuto teórico."],
-      ["CDR", "O teste falsificável de seleção informacional relativa a um kernel de Markov pré-registrado. Estatuto empírico."]
-    ],
+    layersTitle: "Três teorias, três estatutos",
+    theoryOrder: ["podiua", "tsqp", "cdr"],
     theoriesTitle: "O que é cada teoria",
-    theoriesLead: "Cada página diz o que a teoria afirma, qual fórmula a organiza e o que ela ainda não autoriza concluir. O PDF completo fica no acervo.",
-    openArchive: "Abrir o PDF",
+    theoriesLead: "Abra uma teoria para ver a explicação, o vídeo, as fórmulas e as publicações dela. P1 a P5 ficam dentro da TSQP. Os três PDFs da CDR ficam dentro da CDR.",
+    openArchive: "Abrir o PDF principal",
+    openDoc: "Abrir a publicação",
+    openPdf: "Abrir PDF",
+    backArchive: "Voltar ao acervo",
+    backTheory: "Voltar à teoria",
+    videoTitle: "Simulação em vídeo",
+    highlightTitle: "Pontos fortes",
+    formulaTitle: "Fórmulas principais",
     theories: {
       podiua: {
         title: "PODIUA",
         kicker: "Princípio ontológico",
         image: "img/podiua-ordem.jpg",
         formula: "Informação → Consciência → Projeção → Realidade → Matéria",
-        doc: "podiua",
+        card: "A informação como condição anterior. Uma publicação.",
+        main: "podiua",
+        pubs: ["podiua"],
+        pubsTitle: "A publicação da PODIUA",
+        pubsLead: "PODIUA tem um único PDF. A página da publicação traz o vídeo, os pontos fortes e o texto completo.",
         steps: ["Informação", "Consciência", "Projeção", "Realidade", "Matéria"],
         body: [
-          "PODIUA, Primary Ontological Dynamically Informational Universally Active Principle, propõe que a informação não é apenas dado, código, símbolo, entropia ou medida. Ela é a condição primária pela qual ordem, possibilidade, consciência, projeção, realidade e matéria se tornam coerentes.",
-          "A sequência não é uma cadeia mecânica nem um processo no tempo. É uma hierarquia de dependência ontológica. A consciência funciona como interface de acesso, interpretação e organização. A projeção estrutura possibilidades em um domínio experiencial. A realidade aparece como o domínio coerente de manifestação. A matéria é a forma mais estabilizada, observável e densa dessa manifestação.",
-          "O texto adota neutralidade interpretativa: não identifica informação com Deus, energia, campo, partícula ou computação. Também não nega que essas tradições possam se relacionar com a informação por outros vocabulários.",
-          "A versão 1.1 é uma revisão filosófica. Extensões empíricas, matemáticas e operacionais ficam para trabalhos posteriores. Por isso PODIUA não substitui o teste da CDR e não deve ser lida como resultado experimental."
+          "PODIUA foi a última formulação do programa e, na ordem de leitura, entra primeiro porque pergunta o que precisa existir antes da consciência, da projeção, da realidade e da matéria.",
+          "A sequência não é uma cadeia mecânica nem um processo no tempo. É uma hierarquia de dependência ontológica.",
+          "A versão 1.1 é uma revisão filosófica. Ela não substitui o teste da CDR."
         ],
         limit: "Estatuto atual: princípio conceitual. Não há, neste atlas, uma medida de I₀."
       },
@@ -53,67 +58,150 @@ window.ATLAS = {
         kicker: "Teoria dos Seres Quânticos Projetados",
         image: "img/tsqp-matriz.jpg",
         formula: "Φ = α · γ(Ψc) · κn3",
-        doc: "teoria",
+        card: "O livro principal e os módulos P1 a P5.",
+        main: "teoria",
+        pubs: ["teoria", "p1", "p2", "p3", "p4", "p5"],
+        pubsTitle: "PDF principal e módulos P1 a P5",
+        pubsLead: "O livro em português abre a TSQP. Em seguida vêm os cinco módulos em inglês, cada um com vídeo, destaques e fórmulas.",
         steps: ["Ψc", "γ(Ψc)", "κn3", "Φ"],
         body: [
-          "A TSQP trata a consciência de fase quântica, CFQ, como variável causal na projeção da realidade observável. A consciência não entra só como observadora passiva. Ela participa do colapso de estados quânticos em fenômenos mensuráveis.",
-          "A projeção Φ reúne três fatores. α é a amplitude. γ(Ψc) é o fator espectral associado ao estado consciente. κn3 = ⟨Ψn|Ψ3⟩ é o acoplamento entre a dimensão n e a dimensão observável 3.",
-          "A Matriz Quântica Consciente, MQC, é o substrato informacional dessa arquitetura. O projetor consciente é idempotente e hermitiano. A equação de projeção consciente recupera a dinâmica de Schrödinger quando o termo de interação consciente tende a zero.",
-          "Os artigos P1 a P5 desenvolvem o mesmo edifício em módulos: a variável causal, a formalização da MQC, a dualidade holográfica com AdS/CFT, as aplicações cosmológicas e a consolidação final. A leitura em inglês começa por P1 e termina em P5; o livro em português é a porta de entrada.",
-          "A TSQP formula predições e uma ontologia. Ela não é, por si, o protocolo que estima ε. Esse papel cabe à CDR."
+          "A TSQP trata a consciência de fase quântica como variável causal na projeção da realidade observável.",
+          "A projeção Φ reúne amplitude, coerência consciente e acoplamento dimensional. A Matriz Quântica Consciente é o substrato informacional dessa arquitetura.",
+          "Os módulos P1 a P5 desenvolvem o mesmo edifício. Eles aparecem aqui, dentro da TSQP, e não soltos na página principal."
         ],
-        limit: "Estatuto atual: teoria formal. A confirmação empírica depende do teste operacional, não da elegância da equação."
+        limit: "Estatuto atual: teoria formal. A confirmação empírica depende do teste operacional."
       },
       cdr: {
         title: "CDR",
         kicker: "Core Distinguishability Relativity",
         image: "img/cdr-kernel.jpg",
         formula: "Δχ(I'; I) = log [ P0(I'|I) / Πk P0(I'k|I) ]",
-        doc: "cdr",
+        card: "A prova empírica, em três publicações.",
+        main: "cdr",
+        pubs: ["cdr", "cruzada", "eeg"],
+        pubsTitle: "As três publicações da CDR",
+        pubsLead: "A teoria canônica, a validação entre domínios e o protocolo EEG–QRNG. Cada uma tem vídeo, destaques e PDF próprio.",
         steps: ["P0 pré-registrado", "Δχ", "Pε", "ε = 0 ou ε > 0"],
         body: [
-          "A CDR pergunta se as transições observadas de um sistema exigem seleção dirigida por informação além de um kernel de Markov de referência. Relatividade, aqui, significa relatividade ao kernel: a distinguibilidade só existe em relação a P0. Não é uma extensão da relatividade de Einstein.",
-          "Δχ mede o quanto a probabilidade conjunta do próximo estado excede o produto das marginais condicionais. O kernel reponderado é Pε(I'|I) ∝ P0(I'|I) exp(ε Δχ). A hipótese nula é ε = 0. A alternativa pré-registrada é ε > 0.",
-          "O método exige kernel fixado antes do teste, não circularidade, hipóteses aninhadas e possibilidade de reprovação. Injeção, controles negativos, holdout, sensibilidade e penalidade de complexidade fazem parte do instrumento.",
-          "Nas fases já executadas, o estimador recuperou estrutura injetada e vários sistemas estruturados ficaram compatíveis com ε ≈ 0. O residual neural foi pequeno. O acoplamento EEG–QRNG não foi demonstrado: os dados públicos não foram adquiridos juntos, e a Fase III.2E rodou sobre entrada substituta.",
-          "Uma confirmação futura da CDR mostraria estrutura residual relativa ao kernel escolhido. Ela não provaria, sozinha, a ontologia completa da TSQP nem o princípio PODIUA."
+          "A CDR pergunta se as transições observadas exigem seleção dirigida por informação além de um kernel de Markov de referência.",
+          "A hipótese nula é ε = 0. A alternativa pré-registrada é ε > 0. O kernel precisa estar fixado antes do teste.",
+          "O acoplamento EEG–QRNG ainda não foi demonstrado. A terceira publicação registra esse limite."
         ],
         limit: "Estatuto atual: método operacional pronto. Afirmação empírica de acoplamento EEG–QRNG bloqueada."
       }
     },
-    papersTitle: "Módulos da TSQP",
-    papers: [
-      ["p1", "P1", "A consciência de fase quântica entra como variável causal e projetiva. O artigo fixa γ(Ψc), o código dimensional κn3 e o kernel fenomenológico K(x,y)."],
-      ["p2", "P2", "A Matriz Quântica Consciente é formalizada como estrutura ontológica e matemática, com as implicações da MQC para a projeção."],
-      ["p3", "P3", "O formalismo holográfico liga a dinâmica informacional consciente à dualidade AdS/CFT e formula predições experimentais."],
-      ["p4", "P4", "A teoria é levada a aplicações cosmológicas e informacionais avançadas, ainda no plano teórico."],
-      ["p5", "P5", "A consolidação final reúne a TSQP, a MQC e as estruturas informacionais em um único fechamento."]
-    ],
+    publicationsOrder: ["teoria", "p1", "p2", "p3", "p4", "p5", "cdr", "cruzada", "eeg", "podiua"],
+    publications: {
+      teoria: {
+        group: "tsqp", theory: "tsqp", title: "Teoria dos Seres Quânticos Projetados", kicker: "PDF principal · português",
+        image: "img/tsqp-acervo.jpg", detail: "img/capa-tsqp.jpg", video: "video/tsqp.mp4", pdf: "archive/teoria-tsqp.pdf",
+        lead: "Livro de entrada da TSQP. Apresenta a projeção consciente, a matriz e o lugar da consciência na arquitetura.",
+        videoLead: "O vídeo monta Φ a partir de α, γ(Ψc) e κn3.",
+        highlights: [["Consciência estrutural", "A consciência entra como parte da arquitetura, não só como observadora."], ["EQP e EQEP", "O livro formula a equação do estado projetado e a evolução consciente."], ["Fronteira de rigor", "O texto separa a formulação teórica dos testes ainda em aberto."]],
+        formulas: [["Projeção", "Φ = α · γ(Ψc) · κn3", "A projeção cresce quando intencionalidade, coerência e código dimensional se alinham."], ["Limite", "EQEP → Schrödinger", "A dinâmica consciente recupera Schrödinger quando o termo de interação tende a zero."]],
+        body: ["O livro percorre premissas, conceitos-chave, base matemática, predições e limites de testabilidade.", "A leitura dos módulos P1 a P5 aprofunda cada peça dessa arquitetura."],
+        limit: "O livro formula a teoria. Ele não é o resultado empírico da CDR."
+      },
+      p1: {
+        group: "tsqp", theory: "tsqp", title: "P1 · Consciência de fase quântica", kicker: "Módulo TSQP · inglês",
+        image: "img/p1-fase.jpg", detail: "img/hero-projecao.jpg", video: "video/p1.mp4", pdf: "archive/p1.pdf",
+        lead: "Define a CFQ como variável causal e projetiva, com γ(Ψc), κn3 e o kernel K(x,y).",
+        videoLead: "O vídeo mostra a onda aberta e o estreitamento do colapso quando a coerência sobe.",
+        highlights: [["CFQ causal", "A consciência de fase deixa de ser só observadora e passa a variável de projeção."], ["EQP", "A equação junta intencionalidade, coerência, código dimensional e o kernel fenomenológico."], ["Estabilidade", "Variações bruscas de γ podem tornar a projeção instável."]],
+        formulas: [["EQP", "φ(x) = α(t) · γ(Ψc) · κn3 · ∫ K(x,y) Ψ(y) dy", "φ(x) é a manifestação fenomenológica projetada."], ["Grau de projeção", "Φ = α(t) · γ(Ψc) · κn3", "O colapso exige coerência, intencionalidade e ressonância dimensional."]],
+        body: ["P1 é o ponto de partida modular da TSQP.", "O artigo prepara a MQC em P2 e o formalismo holográfico em P3."],
+        limit: "P1 propõe um quadro testável. A medida confirmatória fica com o protocolo empírico."
+      },
+      p2: {
+        group: "tsqp", theory: "tsqp", title: "P2 · Matriz Quântica Consciente", kicker: "Módulo TSQP · inglês",
+        image: "img/p2-matriz.jpg", detail: "img/p2-acoplamento.jpg", video: "video/p2.mp4", pdf: "archive/p2.pdf",
+        lead: "Formaliza a MQC como substrato informacional não local e auto-regulado.",
+        videoLead: "O vídeo acende os nós da matriz quando o acoplamento entra em coerência.",
+        highlights: [["Substrato", "A MQC organiza a projeção fenomenológica em espaço de Hilbert multidimensional."], ["Operador Ac", "O acesso consciente é tratado por operadores hermitianos."], ["Estabilidade", "A projeção fica estável quando α, γ e κn3 permanecem compatíveis."]],
+        formulas: [["Estado projetado", "|φ⟩ = Pc |ΨMQC⟩", "O estado colapsado torna-se observável na realidade fenomenológica."], ["Estabilidade", "Φ → 1", "A estabilidade pede α estável, γ pouco variável e κn3 coerente."]],
+        body: ["P2 dá forma matemática à matriz que P1 já usava como estrutura de fundo.", "As implicações citadas incluem simulação, computação quântica e interfaces mente-matéria, ainda no plano teórico."],
+        limit: "A formalização da MQC não é, por si, uma validação experimental."
+      },
+      p3: {
+        group: "tsqp", theory: "tsqp", title: "P3 · Formalismo holográfico", kicker: "Módulo TSQP · inglês",
+        image: "img/p3-holografia.jpg", detail: "img/p3-borda.jpg", video: "video/p3.mp4", pdf: "archive/p3.pdf",
+        lead: "Liga a dinâmica informacional consciente à dualidade AdS/CFT.",
+        videoLead: "O vídeo projeta o bulk luminoso sobre a borda.",
+        highlights: [["Interface", "A CFQ aparece como interface entre estados de dimensão superior e a realidade 3D."], ["HCP", "Os operadores de projeção holográfica consciente atuam entre o bulk AdS e a borda CFT."], ["Predições", "O artigo aponta testes indiretos por simulação, interferometria e espectroscopia."]],
+        formulas: [["Bulk e borda", "|Φboundary⟩ = HCP |Ψbulk⟩", "A informação do bulk é projetada na fronteira observável."], ["Norma", "⟨Φ|Φ⟩ = ⟨Ψ| HCP† HCP |Ψ⟩", "A correspondência preserva a coerência informacional."]],
+        body: ["P3 estende a TSQP ao vocabulário holográfico.", "A consciência entra como interface ativa de codificação e projeção."],
+        limit: "As predições de P3 ainda dependem de teste indireto. Não há confirmação empírica neste atlas."
+      },
+      p4: {
+        group: "tsqp", theory: "tsqp", title: "P4 · Aplicações cosmológicas", kicker: "Módulo TSQP · inglês",
+        image: "img/p4-cosmos.jpg", detail: "img/p4-cosmos.jpg", video: "video/p4.mp4", pdf: "archive/p4.pdf",
+        lead: "Leva a MQC e a CFQ a questões de cosmologia, gravidade quântica e física informacional.",
+        videoLead: "O vídeo mostra um campo em rotação, como figura da hipótese cosmológica do artigo.",
+        highlights: [["Matéria e energia escuras", "O artigo as trata como fenômenos informacionais, em chave teórica."], ["Curvatura", "O colapso consciente é ligado a uma curvatura gravitacional quântica."], ["Simulação", "TensorFlow Quantum e Qiskit aparecem como vias de predição numérica."]],
+        formulas: [["Arquitetura", "MQC + CFQ → cosmologia", "A mesma matriz e a mesma coerência são levadas à escala cosmológica."], ["Estatuto", "predição teórica", "As aplicações de P4 ainda não foram medidas neste programa."]],
+        body: ["P4 amplia o alcance da TSQP sem mudar o estatuto teórico do conjunto.", "Singularidades, matéria escura e energia escura entram como hipóteses informacionais."],
+        limit: "P4 permanece no plano teórico. Não há observação cosmológica confirmatória neste atlas."
+      },
+      p5: {
+        group: "tsqp", theory: "tsqp", title: "P5 · Consolidação da TSQP", kicker: "Módulo TSQP · inglês",
+        image: "img/p5-sintese.jpg", detail: "img/tsqp-matriz.jpg", video: "video/p5.mp4", pdf: "archive/p5.pdf",
+        lead: "Fecha a unificação da TSQP e consolida as estruturas dos módulos anteriores.",
+        videoLead: "O vídeo reúne P1 a P5 em torno da equação de evolução consciente.",
+        highlights: [["Revisão", "P5 retoma α, γ e κn3 depois de P1 a P4."], ["EQP definitiva", "A equação do estado projetado ganha a forma integral consolidada."], ["EQEP", "A evolução consciente é apresentada como generalização não unitária de Schrödinger."]],
+        formulas: [["EQP", "φ(x,t) = α(t) · γ(Ψc) · κn3 · ∫ K(x,y) Ψ(y,t) dy", "Forma consolidada da projeção fenomenológica."], ["EQEP", "iℏ ∂Ψc/∂t = [H0 + Pc(α, γ, κ)] Ψc", "H0 é o hamiltoniano padrão; Pc é o operador projetivo consciente."]],
+        body: ["P5 é o fechamento modular da TSQP.", "A consolidação mantém o critério de testabilidade e aponta a continuidade experimental."],
+        limit: "A unificação formal não substitui o teste empírico da CDR."
+      },
+      cdr: {
+        group: "cdr", theory: "cdr", title: "Core Distinguishability Relativity", kicker: "CDR · teoria",
+        image: "img/cdr-teoria.jpg", detail: "img/cdr-repeso.jpg", video: "video/cdr.mp4", pdf: "archive/cdr.pdf",
+        lead: "Texto canônico da CDR. Define Δχ, o kernel reponderado, H0 e H1.",
+        videoLead: "O vídeo compara o kernel P0 com o kernel reponderado quando ε sobe.",
+        highlights: [["Pré-registro", "O kernel de referência é fixado antes do teste."], ["Não circularidade", "Δχ depende só de P0 e da transição candidata."], ["Falseabilidade", "Controles negativos, BIC e identificabilidade fazem parte da teoria."]],
+        formulas: [["Ganho de integração", "Δχ(I'; I) = log [ P0(I'|I) / Πk P0(I'k|I) ]", "Mede o excesso da transição conjunta sobre as marginais."], ["Kernel reponderado", "Pε(I'|I) = P0(I'|I) exp(ε Δχ) / Z(I)", "Quando ε = 0, Pε volta exatamente a P0."], ["Hipóteses", "H0: ε = 0    H1: ε > 0", "As hipóteses são aninhadas."]],
+        body: ["Relatividade, na CDR, significa relatividade ao kernel.", "Uma afirmação de seleção só é admissível se vencer a comparação penalizada, colapsar nos controles negativos e tiver ε identificável."],
+        limit: "A teoria está pronta. A confirmação depende dos dados e do protocolo."
+      },
+      cruzada: {
+        group: "cdr", theory: "cdr", title: "Validação empírica entre domínios", kicker: "CDR · segunda publicação",
+        image: "img/cdr-dominios.jpg", detail: "img/cdr-oito-dominios.jpg", video: "video/cruzada.mp4", pdf: "archive/validacao-cruzada.pdf",
+        lead: "Aplica a CDR a sistemas estruturados, ao baseline de RNG e à primeira análise conjunta EEG + RNG.",
+        videoLead: "O vídeo mostra os oito domínios e o residual pequeno dos sistemas neurais.",
+        highlights: [["Fase I", "O estimador recupera estrutura quando ela é injetada."], ["Domínios estruturados", "Energia, mobilidade, ecologia e proteína ficam perto de ε ≈ 0."], ["EEG + RNG", "A análise conjunta permaneceu estável e falsificável, com ε conjunto fraco."]],
+        formulas: [["Suficiência", "ε ≈ 0", "O kernel de referência basta para a maior parte dos sistemas estruturados."], ["Residual neural", "ε pequeno e não nulo", "fMRI e EEG mostraram residual baixo, sem acoplamento forte."]],
+        body: ["Esta é a segunda publicação da CDR.", "O RNG isolado permaneceu perto do nulo e colapsou nos controles."],
+        limit: "A validação cruzada não demonstrou acoplamento robusto entre EEG e RNG."
+      },
+      eeg: {
+        group: "cdr", theory: "cdr", title: "Protocolo condicional EEG–QRNG", kicker: "CDR · terceira publicação",
+        image: "img/cdr-eeg.jpg", detail: "img/eeg-relogio.jpg", video: "video/eeg.mp4", pdf: "archive/eeg-qrng.pdf",
+        lead: "Relata o nulo da Fase III.1, as pistas condicionais da III.2A–D e o alvo substituto da III.2E.",
+        videoLead: "O vídeo separa o traço de EEG do fluxo do QRNG e só marca sincronia quando o relógio é o mesmo.",
+        highlights: [["III.1", "O modelo conjunto mais rico não superou o melhor baseline de um só domínio."], ["III.2A–D", "Houve pistas exploratórias, sem candidato forte e sem aquisição conjunta."], ["III.2E", "O protocolo rodou em entrada substituta e ficou limitado pelo BIC."]],
+        formulas: [["Alvo", "janela 30 s · lag +150 s", "EEG multicanal para o próximo estado do QRNG."], ["Contrato", "sync ≥ 0,95 · |deriva| ≤ 50 ms", "A afirmação empírica exige aquisição concorrente real."]],
+        body: ["Esta é a terceira publicação da CDR.", "Sleep-EDF e ANU QRNG não foram gravados juntos, então o ciclo não estabelece acoplamento em tempo real."],
+        limit: "A afirmação empírica continua bloqueada até haver EEG e QRNG da mesma sessão."
+      },
+      podiua: {
+        group: "podiua", theory: "podiua", title: "PODIUA v1.1", kicker: "Publicação única · inglês",
+        image: "img/podiua-acervo.jpg", detail: "img/podiua-ordem.jpg", video: "video/podiua.mp4", pdf: "archive/podiua.pdf",
+        lead: "Revisão filosófica do princípio segundo o qual a informação é a condição anterior à consciência, à projeção, à realidade e à matéria.",
+        videoLead: "O vídeo acende a sequência ontológica, um termo de cada vez.",
+        highlights: [["Anterioridade", "A informação não está dentro do universo como um objeto entre outros."], ["Neutralidade", "O texto não identifica informação com Deus, energia, campo ou computação."], ["Limite da versão", "Extensões empíricas e matemáticas ficam para trabalhos posteriores."]],
+        formulas: [["Sequência", "Informação → Consciência → Projeção → Realidade → Matéria", "Hierarquia de dependência, não processo mecânico."], ["I₀", "condição de possibilidade", "I₀ é tratado como limite conceitual, não como objeto medido."]],
+        body: ["PODIUA pergunta o que precisa ser o caso para que uma realidade ordenada seja possível.", "A publicação é autônoma e conceitual."],
+        limit: "PODIUA não é um resultado experimental e não substitui a CDR."
+      }
+    },
     archiveTitle: "Acervo",
-    archiveLead: "Dois conjuntos principais. A TSQP vai do livro em português até P5. A CDR tem três documentos: a teoria, a validação entre domínios e o protocolo EEG–QRNG. PODIUA fica ao final, como princípio anterior. Cada ficha abre a leitura e também o PDF direto.",
-    openDoc: "Ler no atlas",
-    openPdf: "Abrir PDF",
-    backArchive: "Voltar ao acervo",
+    archiveLead: "A TSQP reúne o livro e P1 a P5. A CDR reúne as três publicações. PODIUA tem um único PDF. Cada ficha abre a publicação completa, com vídeo, e também o PDF direto.",
     groups: [
       ["tsqp", "TSQP", "Livro em português e os módulos P1 a P5."],
       ["cdr", "CDR", "Teoria, validação entre domínios e protocolo EEG–QRNG."],
-      ["podiua", "PODIUA", "O princípio ontológico anterior à consciência."]
-    ],
-    docs: [
-      ["teoria", "tsqp", "Teoria dos Seres Quânticos Projetados", "Português", "archive/teoria-tsqp.pdf", "img/tsqp-acervo.jpg", "Livro de entrada da TSQP. Apresenta a projeção consciente, a matriz e o lugar da consciência na arquitetura, antes dos módulos em inglês."],
-      ["p1", "tsqp", "P1 · Consciência de fase quântica", "Inglês", "archive/p1.pdf", "img/p1-fase.jpg", "Define a CFQ como variável causal e projetiva. Introduz γ(Ψc), κn3 e o kernel K(x,y) na equação de projeção."],
-      ["p2", "tsqp", "P2 · Matriz Quântica Consciente", "Inglês", "archive/p2.pdf", "img/p2-matriz.jpg", "Formaliza a MQC como estrutura ontológica e matemática e discute as implicações dessa matriz."],
-      ["p3", "tsqp", "P3 · Formalismo holográfico", "Inglês", "archive/p3.pdf", "img/p3-holografia.jpg", "Integra a dinâmica informacional consciente à dualidade AdS/CFT e apresenta predições experimentais."],
-      ["p4", "tsqp", "P4 · Aplicações cosmológicas", "Inglês", "archive/p4.pdf", "img/p4-cosmos.jpg", "Desenvolve aplicações cosmológicas e informacionais avançadas da mesma arquitetura."],
-      ["p5", "tsqp", "P5 · Consolidação da TSQP", "Inglês", "archive/p5.pdf", "img/p5-sintese.jpg", "Fecha a unificação da TSQP e consolida as estruturas informacionais dos módulos anteriores."],
-      ["cdr", "cdr", "Core Distinguishability Relativity", "Inglês", "archive/cdr.pdf", "img/cdr-teoria.jpg", "Texto canônico da CDR. Define Δχ, o kernel reponderado, H0 e H1, e as condições de pré-registro e falseabilidade."],
-      ["cruzada", "cdr", "Validação empírica entre domínios", "Inglês", "archive/validacao-cruzada.pdf", "img/cdr-dominios.jpg", "Aplica a CDR a sistemas estruturados, ao baseline de RNG e à primeira análise conjunta EEG + RNG."],
-      ["eeg", "cdr", "Protocolo condicional EEG–QRNG", "Inglês", "archive/eeg-qrng.pdf", "img/cdr-eeg.jpg", "Relata o nulo da Fase III.1, as pistas condicionais da III.2A–D e o alvo substituto da III.2E, ainda sem aquisição sincronizada real."],
-      ["podiua", "podiua", "PODIUA v1.1", "Inglês", "archive/podiua.pdf", "img/podiua-acervo.jpg", "Revisão filosófica do princípio segundo o qual a informação é a condição anterior à consciência, à projeção, à realidade e à matéria."]
+      ["podiua", "PODIUA", "A publicação única do princípio ontológico."]
     ],
     resultsTitle: "O que os dados já mostraram",
-    resultsLead: "A CDR já opera como instrumento. O acoplamento EEG–QRNG ainda não foi demonstrado. A sequência abaixo sobe da validação do método até o limite atual.",
-    resultsHead: ["Fase", "Resultado", "Leitura"],
+    resultsLead: "A CDR já opera como instrumento. O acoplamento EEG–QRNG ainda não foi demonstrado.",
     results: [
       ["I", "O estimador recupera ε injetado", "O método detecta estrutura quando ela é colocada nos dados."],
       ["II", "Energia, mobilidade, ecologia e proteína em ε ≈ 0; fMRI com residual pequeno", "Na maior parte desses sistemas, o kernel de Markov pré-registrado é suficiente."],
@@ -123,7 +211,7 @@ window.ATLAS = {
       ["III.2E", "Pista substituta limitada pelo BIC", "O protocolo rodou. A afirmação empírica continua bloqueada."]
     ],
     protocolTitle: "Protocolo congelado",
-    protocolLead: "O próximo teste confirmatório já tem alvo, limiar e regra de entrada. O sistema de análise só libera a afirmação empírica depois que o arquivo passa por esse contrato.",
+    protocolLead: "O próximo teste confirmatório já tem alvo, limiar e regra de entrada.",
     protocolPoints: [
       "Janela de 30 segundos, lag de +150 segundos, EEG multicanal para o próximo estado do QRNG.",
       "sync_quality ≥ 0,95 e deriva absoluta ≤ 50 ms.",
@@ -136,16 +224,15 @@ window.ATLAS = {
     brand: "Scientific atlas",
     footer: "Thiago Luz · atlas of reading, theory, and empirical limit",
     nav: [["inicio", "Home"], ["teorias", "Theories"], ["acervo", "Archive"], ["resultados", "Results"], ["protocolo", "Protocol"]],
-    homeKicker: "TSQP · CDR · PODIUA",
+    homeKicker: "PODIUA · TSQP · CDR",
     homeTitle: "From information to an operational test",
-    homeLead: "The atlas explains each theory with its formula and its limit, opens the corresponding PDF, and separates what the method has already shown from what still depends on synchronized acquisition.",
+    homeLead: "The main page presents the three theories. Modules and PDFs appear afterwards, inside each theory.",
     homePrimary: "Enter the theories",
     homeSecondary: "Open the archive",
     reelTitle: "A brief passage through the program",
     reel: [
       ["img/podiua-ordem.jpg", "PODIUA", "Information enters as the condition prior to consciousness."],
       ["img/tsqp-acervo.jpg", "TSQP", "Phase consciousness organizes the projection of reality."],
-      ["img/p2-matriz.jpg", "MQC", "The conscious matrix is the informational substrate of the theory."],
       ["img/cdr-teoria.jpg", "CDR", "The pre-registered kernel tests whether structure remains beyond Markov."],
       ["img/cdr-eeg.jpg", "EEG–QRNG", "Coupling can be claimed only with synchronized acquisition."]
     ],
@@ -156,28 +243,34 @@ window.ATLAS = {
       ["03", "CDR", "The pre-registered kernel decides whether structure remains beyond Markov."],
       ["04", "Data", "Only synchronized acquisition can support EEG–QRNG coupling."]
     ],
-    layersTitle: "Three layers, three statuses",
-    layers: [
-      ["PODIUA", "Information as the condition prior to consciousness, projection, reality, and matter. Conceptual status."],
-      ["TSQP", "The ontology of projected quantum beings: phase consciousness, conscious matrix, and the projection equation. Theoretical status."],
-      ["CDR", "The falsifiable test of information-driven selection relative to a pre-registered Markov kernel. Empirical status."]
-    ],
+    layersTitle: "Three theories, three statuses",
+    theoryOrder: ["podiua", "tsqp", "cdr"],
     theoriesTitle: "What each theory is",
-    theoriesLead: "Each page states what the theory claims, which formula organizes it, and what it does not yet authorize. The full PDF is in the archive.",
-    openArchive: "Open the PDF",
+    theoriesLead: "Open a theory to see its explanation, video, formulas, and publications. P1 through P5 sit inside TSQP. The three CDR PDFs sit inside CDR.",
+    openArchive: "Open the main PDF",
+    openDoc: "Open the publication",
+    openPdf: "Open PDF",
+    backArchive: "Back to the archive",
+    backTheory: "Back to the theory",
+    videoTitle: "Video simulation",
+    highlightTitle: "Strong points",
+    formulaTitle: "Main formulas",
     theories: {
       podiua: {
         title: "PODIUA",
         kicker: "Ontological principle",
         image: "img/podiua-ordem.jpg",
         formula: "Information → Consciousness → Projection → Reality → Matter",
-        doc: "podiua",
+        card: "Information as the prior condition. One publication.",
+        main: "podiua",
+        pubs: ["podiua"],
+        pubsTitle: "The PODIUA publication",
+        pubsLead: "PODIUA has a single PDF. The publication page carries the video, the strong points, and the full text.",
         steps: ["Information", "Consciousness", "Projection", "Reality", "Matter"],
         body: [
-          "PODIUA, the Primary Ontological Dynamically Informational Universally Active Principle, proposes that information is not merely data, code, symbol, entropy, or measurement. It is the primary condition through which order, possibility, consciousness, projection, reality, and matter become coherent.",
-          "The sequence is not a mechanical chain or a process in time. It is a hierarchy of ontological dependence. Consciousness functions as an interface of access, interpretation, and organization. Projection structures possibilities into an experiential domain. Reality appears as the coherent domain of manifestation. Matter is the most stabilized, observable, and dense form of that manifestation.",
-          "The text adopts interpretive neutrality: it does not identify information with God, energy, field, particle, or computation. It also does not deny that those traditions may relate to information through other vocabularies.",
-          "Version 1.1 is a philosophical revision. Empirical, mathematical, and operational extensions are reserved for later work. PODIUA therefore does not replace the CDR test and should not be read as an experimental result."
+          "PODIUA was the last formulation of the program and, in reading order, comes first because it asks what must exist before consciousness, projection, reality, and matter.",
+          "The sequence is not a mechanical chain or a process in time. It is a hierarchy of ontological dependence.",
+          "Version 1.1 is a philosophical revision. It does not replace the CDR test."
         ],
         limit: "Current status: conceptual principle. This atlas contains no measurement of I₀."
       },
@@ -186,67 +279,150 @@ window.ATLAS = {
         kicker: "Theory of Projected Quantum Beings",
         image: "img/tsqp-matriz.jpg",
         formula: "Φ = α · γ(Ψc) · κn3",
-        doc: "teoria",
+        card: "The main book and modules P1 through P5.",
+        main: "teoria",
+        pubs: ["teoria", "p1", "p2", "p3", "p4", "p5"],
+        pubsTitle: "Main PDF and modules P1 through P5",
+        pubsLead: "The Portuguese book opens TSQP. The five English modules follow, each with a video, highlights, and formulas.",
         steps: ["Ψc", "γ(Ψc)", "κn3", "Φ"],
         body: [
-          "TSQP treats quantum phase consciousness, CFQ, as a causal variable in the projection of observable reality. Consciousness does not enter only as a passive observer. It participates in the collapse of quantum states into measurable phenomena.",
-          "The projection Φ joins three factors. α is the amplitude. γ(Ψc) is the spectral factor associated with the conscious state. κn3 = ⟨Ψn|Ψ3⟩ is the coupling between dimension n and the observable dimension 3.",
-          "The Quantum Conscious Matrix, MQC, is the informational substrate of this architecture. The conscious projector is idempotent and Hermitian. The conscious projection equation recovers Schrödinger dynamics when the conscious interaction term tends to zero.",
-          "Papers P1 through P5 develop the same structure in modules: the causal variable, the formalization of the MQC, holographic duality with AdS/CFT, cosmological applications, and final consolidation. The English reading begins with P1 and ends with P5; the Portuguese book is the entry point.",
-          "TSQP formulates predictions and an ontology. It is not, by itself, the protocol that estimates ε. That role belongs to CDR."
+          "TSQP treats quantum phase consciousness as a causal variable in the projection of observable reality.",
+          "The projection Φ joins amplitude, conscious coherence, and dimensional coupling. The Quantum Conscious Matrix is the informational substrate of this architecture.",
+          "Modules P1 through P5 develop the same structure. They appear here, inside TSQP, rather than loose on the main page."
         ],
-        limit: "Current status: formal theory. Empirical confirmation depends on the operational test, not on the elegance of the equation."
+        limit: "Current status: formal theory. Empirical confirmation depends on the operational test."
       },
       cdr: {
         title: "CDR",
         kicker: "Core Distinguishability Relativity",
         image: "img/cdr-kernel.jpg",
         formula: "Δχ(I'; I) = log [ P0(I'|I) / Πk P0(I'k|I) ]",
-        doc: "cdr",
+        card: "The empirical test, in three publications.",
+        main: "cdr",
+        pubs: ["cdr", "cruzada", "eeg"],
+        pubsTitle: "The three CDR publications",
+        pubsLead: "The canonical theory, the cross-domain validation, and the EEG–QRNG protocol. Each has its own video, highlights, and PDF.",
         steps: ["Pre-registered P0", "Δχ", "Pε", "ε = 0 or ε > 0"],
         body: [
-          "CDR asks whether the observed transitions of a system require information-driven selection beyond a reference Markov kernel. Relativity here means kernel-relativity: distinguishability exists only relative to P0. It is not an extension of Einstein relativity.",
-          "Δχ measures how far the joint probability of the next state exceeds the product of the conditional marginals. The reweighted kernel is Pε(I'|I) ∝ P0(I'|I) exp(ε Δχ). The null hypothesis is ε = 0. The pre-registered alternative is ε > 0.",
-          "The method requires a kernel fixed before the test, non-circularity, nested hypotheses, and the possibility of failure. Injection, negative controls, holdout, sensitivity, and a complexity penalty are part of the instrument.",
-          "In the phases already run, the estimator recovered injected structure, and several structured systems remained compatible with ε ≈ 0. The neural residual was small. EEG–QRNG coupling has not been demonstrated: the public data were not co-acquired, and Phase III.2E ran on surrogate input.",
-          "A future CDR confirmation would show residual structure relative to the chosen kernel. It would not, by itself, prove the full TSQP ontology or the PODIUA principle."
+          "CDR asks whether observed transitions require information-driven selection beyond a reference Markov kernel.",
+          "The null hypothesis is ε = 0. The pre-registered alternative is ε > 0. The kernel must be fixed before the test.",
+          "EEG–QRNG coupling has not been demonstrated. The third publication records that limit."
         ],
         limit: "Current status: operational method ready. The empirical claim of EEG–QRNG coupling remains blocked."
       }
     },
-    papersTitle: "TSQP modules",
-    papers: [
-      ["p1", "P1", "Quantum phase consciousness enters as a causal and projective variable. The paper fixes γ(Ψc), the dimensional code κn3, and the phenomenological kernel K(x,y)."],
-      ["p2", "P2", "The Quantum Conscious Matrix is formalized as an ontological and mathematical structure, with the implications of the MQC for projection."],
-      ["p3", "P3", "The holographic formalism links conscious informational dynamics to AdS/CFT duality and states experimental predictions."],
-      ["p4", "P4", "The theory is carried into advanced cosmological and informational applications, still on the theoretical plane."],
-      ["p5", "P5", "The final consolidation gathers TSQP, the MQC, and the informational structures into one closing statement."]
-    ],
+    publicationsOrder: ["teoria", "p1", "p2", "p3", "p4", "p5", "cdr", "cruzada", "eeg", "podiua"],
+    publications: {
+      teoria: {
+        group: "tsqp", theory: "tsqp", title: "Theory of Projected Quantum Beings", kicker: "Main PDF · Portuguese",
+        image: "img/tsqp-acervo.jpg", detail: "img/capa-tsqp.jpg", video: "video/tsqp.mp4", pdf: "archive/teoria-tsqp.pdf",
+        lead: "Entry book for TSQP. It presents conscious projection, the matrix, and the place of consciousness in the architecture.",
+        videoLead: "The video builds Φ from α, γ(Ψc), and κn3.",
+        highlights: [["Structural consciousness", "Consciousness enters as part of the architecture, not only as an observer."], ["EQP and EQEP", "The book formulates the projected-state equation and conscious evolution."], ["Rigor boundary", "The text separates the theoretical formulation from tests that remain open."]],
+        formulas: [["Projection", "Φ = α · γ(Ψc) · κn3", "Projection grows when intentionality, coherence, and dimensional code align."], ["Limit", "EQEP → Schrödinger", "Conscious dynamics recover Schrödinger when the interaction term tends to zero."]],
+        body: ["The book covers premises, key concepts, mathematical basis, predictions, and limits of testability.", "Modules P1 through P5 deepen each piece of that architecture."],
+        limit: "The book formulates the theory. It is not the empirical result of CDR."
+      },
+      p1: {
+        group: "tsqp", theory: "tsqp", title: "P1 · Quantum phase consciousness", kicker: "TSQP module · English",
+        image: "img/p1-fase.jpg", detail: "img/hero-projecao.jpg", video: "video/p1.mp4", pdf: "archive/p1.pdf",
+        lead: "Defines CFQ as a causal and projective variable, with γ(Ψc), κn3, and the kernel K(x,y).",
+        videoLead: "The video shows the open wave and the narrowing collapse as coherence rises.",
+        highlights: [["Causal CFQ", "Phase consciousness stops being only an observer and becomes a projection variable."], ["EQP", "The equation joins intentionality, coherence, dimensional code, and the phenomenological kernel."], ["Stability", "Abrupt changes in γ can make the projection unstable."]],
+        formulas: [["EQP", "φ(x) = α(t) · γ(Ψc) · κn3 · ∫ K(x,y) Ψ(y) dy", "φ(x) is the projected phenomenological manifestation."], ["Projection degree", "Φ = α(t) · γ(Ψc) · κn3", "Collapse requires coherence, intentionality, and dimensional resonance."]],
+        body: ["P1 is the modular starting point of TSQP.", "The paper prepares the MQC in P2 and the holographic formalism in P3."],
+        limit: "P1 proposes a testable framework. Confirmatory measurement belongs to the empirical protocol."
+      },
+      p2: {
+        group: "tsqp", theory: "tsqp", title: "P2 · Quantum Conscious Matrix", kicker: "TSQP module · English",
+        image: "img/p2-matriz.jpg", detail: "img/p2-acoplamento.jpg", video: "video/p2.mp4", pdf: "archive/p2.pdf",
+        lead: "Formalizes the MQC as a non-local, self-regulating informational substrate.",
+        videoLead: "The video lights the matrix nodes when the coupling becomes coherent.",
+        highlights: [["Substrate", "The MQC organizes phenomenological projection in a multidimensional Hilbert space."], ["Ac operator", "Conscious access is treated with Hermitian operators."], ["Stability", "Projection stays stable when α, γ, and κn3 remain compatible."]],
+        formulas: [["Projected state", "|φ⟩ = Pc |ΨMQC⟩", "The collapsed state becomes observable in phenomenological reality."], ["Stability", "Φ → 1", "Stability asks for stable α, slowly varying γ, and coherent κn3."]],
+        body: ["P2 gives mathematical form to the matrix that P1 already used as background structure.", "The cited implications include simulation, quantum computing, and mind-matter interfaces, still on the theoretical plane."],
+        limit: "The formalization of the MQC is not, by itself, an experimental validation."
+      },
+      p3: {
+        group: "tsqp", theory: "tsqp", title: "P3 · Holographic formalism", kicker: "TSQP module · English",
+        image: "img/p3-holografia.jpg", detail: "img/p3-borda.jpg", video: "video/p3.mp4", pdf: "archive/p3.pdf",
+        lead: "Links conscious informational dynamics to AdS/CFT duality.",
+        videoLead: "The video projects the luminous bulk onto the boundary.",
+        highlights: [["Interface", "CFQ appears as the interface between higher-dimensional states and 3D reality."], ["HCP", "Conscious holographic projection operators act between the AdS bulk and the CFT boundary."], ["Predictions", "The paper points to indirect tests by simulation, interferometry, and spectroscopy."]],
+        formulas: [["Bulk and boundary", "|Φboundary⟩ = HCP |Ψbulk⟩", "Bulk information is projected onto the observable boundary."], ["Norm", "⟨Φ|Φ⟩ = ⟨Ψ| HCP† HCP |Ψ⟩", "The correspondence preserves informational coherence."]],
+        body: ["P3 extends TSQP into holographic vocabulary.", "Consciousness enters as an active interface of encoding and projection."],
+        limit: "P3 predictions still depend on indirect test. This atlas contains no empirical confirmation."
+      },
+      p4: {
+        group: "tsqp", theory: "tsqp", title: "P4 · Cosmological applications", kicker: "TSQP module · English",
+        image: "img/p4-cosmos.jpg", detail: "img/dominios.jpg", video: "video/p4.mp4", pdf: "archive/p4.pdf",
+        lead: "Carries the MQC and CFQ into cosmology, quantum gravity, and informational physics.",
+        videoLead: "The video shows a rotating field, as a figure of the paper's cosmological hypothesis.",
+        highlights: [["Dark matter and dark energy", "The paper treats them as informational phenomena, in a theoretical key."], ["Curvature", "Conscious collapse is linked to quantum gravitational curvature."], ["Simulation", "TensorFlow Quantum and Qiskit appear as routes to numerical prediction."]],
+        formulas: [["Architecture", "MQC + CFQ → cosmology", "The same matrix and the same coherence are carried to cosmological scale."], ["Status", "theoretical prediction", "P4 applications have not been measured in this program."]],
+        body: ["P4 widens the reach of TSQP without changing the theoretical status of the set.", "Singularities, dark matter, and dark energy enter as informational hypotheses."],
+        limit: "P4 remains theoretical. This atlas contains no confirmatory cosmological observation."
+      },
+      p5: {
+        group: "tsqp", theory: "tsqp", title: "P5 · TSQP consolidation", kicker: "TSQP module · English",
+        image: "img/p5-sintese.jpg", detail: "img/tsqp-matriz.jpg", video: "video/p5.mp4", pdf: "archive/p5.pdf",
+        lead: "Closes the unification of TSQP and consolidates the structures of the earlier modules.",
+        videoLead: "The video gathers P1 through P5 around the conscious evolution equation.",
+        highlights: [["Review", "P5 returns to α, γ, and κn3 after P1 through P4."], ["Definitive EQP", "The projected-state equation receives its consolidated integral form."], ["EQEP", "Conscious evolution is presented as a non-unitary generalization of Schrödinger."]],
+        formulas: [["EQP", "φ(x,t) = α(t) · γ(Ψc) · κn3 · ∫ K(x,y) Ψ(y,t) dy", "Consolidated form of phenomenological projection."], ["EQEP", "iℏ ∂Ψc/∂t = [H0 + Pc(α, γ, κ)] Ψc", "H0 is the standard Hamiltonian; Pc is the conscious projective operator."]],
+        body: ["P5 is the modular closing of TSQP.", "The consolidation keeps the testability criterion and points to experimental continuity."],
+        limit: "Formal unification does not replace the empirical CDR test."
+      },
+      cdr: {
+        group: "cdr", theory: "cdr", title: "Core Distinguishability Relativity", kicker: "CDR · theory",
+        image: "img/cdr-teoria.jpg", detail: "img/cdr-repeso.jpg", video: "video/cdr.mp4", pdf: "archive/cdr.pdf",
+        lead: "Canonical CDR text. It defines Δχ, the reweighted kernel, H0, and H1.",
+        videoLead: "The video compares kernel P0 with the reweighted kernel as ε rises.",
+        highlights: [["Pre-registration", "The reference kernel is fixed before the test."], ["Non-circularity", "Δχ depends only on P0 and the candidate transition."], ["Falsifiability", "Negative controls, BIC, and identifiability are part of the theory."]],
+        formulas: [["Integration gain", "Δχ(I'; I) = log [ P0(I'|I) / Πk P0(I'k|I) ]", "Measures the excess of the joint transition over the marginals."], ["Reweighted kernel", "Pε(I'|I) = P0(I'|I) exp(ε Δχ) / Z(I)", "When ε = 0, Pε returns exactly to P0."], ["Hypotheses", "H0: ε = 0    H1: ε > 0", "The hypotheses are nested."]],
+        body: ["Relativity, in CDR, means kernel-relativity.", "A selection claim is admissible only if it wins penalized comparison, collapses under negative controls, and has identifiable ε."],
+        limit: "The theory is ready. Confirmation depends on the data and the protocol."
+      },
+      cruzada: {
+        group: "cdr", theory: "cdr", title: "Cross-domain empirical validation", kicker: "CDR · second publication",
+        image: "img/cdr-dominios.jpg", detail: "img/cdr-oito-dominios.jpg", video: "video/cruzada.mp4", pdf: "archive/validacao-cruzada.pdf",
+        lead: "Applies CDR to structured systems, the RNG baseline, and the first joint EEG + RNG analysis.",
+        videoLead: "The video shows the eight domains and the small residual of the neural systems.",
+        highlights: [["Phase I", "The estimator recovers structure when that structure is injected."], ["Structured domains", "Energy, mobility, ecology, and protein remain near ε ≈ 0."], ["EEG + RNG", "The joint analysis stayed stable and falsifiable, with a weak joint ε."]],
+        formulas: [["Sufficiency", "ε ≈ 0", "The reference kernel is enough for most structured systems."], ["Neural residual", "small non-zero ε", "fMRI and EEG showed a low residual, without strong coupling."]],
+        body: ["This is the second CDR publication.", "Isolated RNG remained near the null and collapsed under controls."],
+        limit: "The cross-domain validation did not demonstrate robust coupling between EEG and RNG."
+      },
+      eeg: {
+        group: "cdr", theory: "cdr", title: "Conditional EEG–QRNG protocol", kicker: "CDR · third publication",
+        image: "img/cdr-eeg.jpg", detail: "img/eeg-relogio.jpg", video: "video/eeg.mp4", pdf: "archive/eeg-qrng.pdf",
+        lead: "Reports the Phase III.1 null, the conditional leads of III.2A–D, and the surrogate target of III.2E.",
+        videoLead: "The video separates the EEG trace from the QRNG stream and marks synchrony only when the clock is shared.",
+        highlights: [["III.1", "The richer joint model did not outperform the strongest single-domain baseline."], ["III.2A–D", "There were exploratory leads, with no strong candidate and no joint acquisition."], ["III.2E", "The protocol ran on surrogate input and remained limited by BIC."]],
+        formulas: [["Target", "30 s window · +150 s lag", "Multichannel EEG predicting the next QRNG state."], ["Contract", "sync ≥ 0.95 · |drift| ≤ 50 ms", "An empirical claim requires real concurrent acquisition."]],
+        body: ["This is the third CDR publication.", "Sleep-EDF and ANU QRNG were not recorded together, so the cycle does not establish real-time coupling."],
+        limit: "The empirical claim remains blocked until EEG and QRNG come from the same session."
+      },
+      podiua: {
+        group: "podiua", theory: "podiua", title: "PODIUA v1.1", kicker: "Single publication · English",
+        image: "img/podiua-acervo.jpg", detail: "img/podiua-ordem.jpg", video: "video/podiua.mp4", pdf: "archive/podiua.pdf",
+        lead: "Philosophical revision of the principle that information is the condition prior to consciousness, projection, reality, and matter.",
+        videoLead: "The video lights the ontological sequence, one term at a time.",
+        highlights: [["Priority", "Information is not inside the universe as one object among others."], ["Neutrality", "The text does not identify information with God, energy, field, or computation."], ["Version limit", "Empirical and mathematical extensions are reserved for later work."]],
+        formulas: [["Sequence", "Information → Consciousness → Projection → Reality → Matter", "A hierarchy of dependence, not a mechanical process."], ["I₀", "condition of possibility", "I₀ is treated as a conceptual limit, not as a measured object."]],
+        body: ["PODIUA asks what must be the case for an ordered reality to be possible.", "The publication is autonomous and conceptual."],
+        limit: "PODIUA is not an experimental result and does not replace CDR."
+      }
+    },
     archiveTitle: "Archive",
-    archiveLead: "Two main sets. TSQP runs from the Portuguese book through P5. CDR has three documents: the theory, the cross-domain validation, and the EEG–QRNG protocol. PODIUA comes last, as the prior principle. Each card opens the reading view and the direct PDF.",
-    openDoc: "Read in the atlas",
-    openPdf: "Open PDF",
-    backArchive: "Back to the archive",
+    archiveLead: "TSQP gathers the book and P1 through P5. CDR gathers the three publications. PODIUA has a single PDF. Each card opens the full publication, with video, and the direct PDF.",
     groups: [
       ["tsqp", "TSQP", "Portuguese book and modules P1 through P5."],
       ["cdr", "CDR", "Theory, cross-domain validation, and the EEG–QRNG protocol."],
-      ["podiua", "PODIUA", "The ontological principle prior to consciousness."]
-    ],
-    docs: [
-      ["teoria", "tsqp", "Theory of Projected Quantum Beings", "Portuguese", "archive/teoria-tsqp.pdf", "img/tsqp-acervo.jpg", "Entry book for TSQP. It presents conscious projection, the matrix, and the place of consciousness in the architecture, before the English modules."],
-      ["p1", "tsqp", "P1 · Quantum phase consciousness", "English", "archive/p1.pdf", "img/p1-fase.jpg", "Defines CFQ as a causal and projective variable. It introduces γ(Ψc), κn3, and the kernel K(x,y) in the projection equation."],
-      ["p2", "tsqp", "P2 · Quantum Conscious Matrix", "English", "archive/p2.pdf", "img/p2-matriz.jpg", "Formalizes the MQC as an ontological and mathematical structure and discusses the implications of that matrix."],
-      ["p3", "tsqp", "P3 · Holographic formalism", "English", "archive/p3.pdf", "img/p3-holografia.jpg", "Integrates conscious informational dynamics with AdS/CFT duality and presents experimental predictions."],
-      ["p4", "tsqp", "P4 · Cosmological applications", "English", "archive/p4.pdf", "img/p4-cosmos.jpg", "Develops advanced cosmological and informational applications of the same architecture."],
-      ["p5", "tsqp", "P5 · TSQP consolidation", "English", "archive/p5.pdf", "img/p5-sintese.jpg", "Closes the unification of TSQP and consolidates the informational structures of the earlier modules."],
-      ["cdr", "cdr", "Core Distinguishability Relativity", "English", "archive/cdr.pdf", "img/cdr-teoria.jpg", "Canonical CDR text. It defines Δχ, the reweighted kernel, H0 and H1, and the conditions of pre-registration and falsifiability."],
-      ["cruzada", "cdr", "Cross-domain empirical validation", "English", "archive/validacao-cruzada.pdf", "img/cdr-dominios.jpg", "Applies CDR to structured systems, the RNG baseline, and the first joint EEG + RNG analysis."],
-      ["eeg", "cdr", "Conditional EEG–QRNG protocol", "English", "archive/eeg-qrng.pdf", "img/cdr-eeg.jpg", "Reports the Phase III.1 null, the conditional leads of III.2A–D, and the surrogate target of III.2E, still without real synchronized acquisition."],
-      ["podiua", "podiua", "PODIUA v1.1", "English", "archive/podiua.pdf", "img/podiua-acervo.jpg", "Philosophical revision of the principle that information is the condition prior to consciousness, projection, reality, and matter."]
+      ["podiua", "PODIUA", "The single publication of the ontological principle."]
     ],
     resultsTitle: "What the data have already shown",
-    resultsLead: "CDR already operates as an instrument. EEG–QRNG coupling has not been demonstrated. The sequence below rises from method validation to the current limit.",
-    resultsHead: ["Phase", "Result", "Reading"],
+    resultsLead: "CDR already operates as an instrument. EEG–QRNG coupling has not been demonstrated.",
     results: [
       ["I", "The estimator recovers injected ε", "The method detects structure when that structure is placed in the data."],
       ["II", "Energy, mobility, ecology, and protein at ε ≈ 0; fMRI with a small residual", "In most of these systems, the pre-registered Markov kernel is sufficient."],
@@ -256,7 +432,7 @@ window.ATLAS = {
       ["III.2E", "Surrogate lead limited by BIC", "The protocol ran. The empirical claim remains blocked."]
     ],
     protocolTitle: "Frozen protocol",
-    protocolLead: "The next confirmatory test already has a target, a threshold, and an entry rule. The analysis system releases an empirical claim only after the file passes this contract.",
+    protocolLead: "The next confirmatory test already has a target, a threshold, and an entry rule.",
     protocolPoints: [
       "30-second window, +150-second lag, multichannel EEG predicting the next QRNG state.",
       "sync_quality ≥ 0.95 and absolute drift ≤ 50 ms.",

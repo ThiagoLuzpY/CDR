@@ -208,6 +208,15 @@ th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--lin
 .chip { display: inline-block; margin: 0 6px 6px 0; font-size: 0.85rem; }
 .status-ok { color: #b7e0c2; }
 .status-wait { color: var(--gold); }
+.film video {
+  width: 100%;
+  margin-top: 12px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: #050b14;
+}
+.formula-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+.viewer .split { margin: 18px 0; }
 .viewer iframe {
   width: 100%;
   height: min(78vh, 920px);
@@ -224,7 +233,7 @@ th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--lin
 @media (max-width: 860px) {
   .top { flex-wrap: wrap; }
   .nav { margin-left: 0; width: 100%; }
-  .hero, .split, .grid { grid-template-columns: 1fr; }
+  .hero, .split, .grid, .formula-grid { grid-template-columns: 1fr; }
   .hero img { min-height: 240px; }
   .reel-stage { min-height: 280px; }
   h1 { font-size: 2.3rem; }
