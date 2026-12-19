@@ -1,0 +1,88 @@
+{
+  "enabled": true,
+  "guard_type": "registered_primary_region",
+  "n_valid_tests": 84,
+  "n_positive_lift_tests": 1,
+  "n_primary_positive_lift_tests": 1,
+  "n_exploratory_positive_lift_tests": 0,
+  "n_strong_candidate_tests": 0,
+  "n_primary_strong_candidate_tests": 0,
+  "active_conditional_pairs": [
+    [
+      "E0_EEG_next_given_EEG",
+      "E1_EEG_next_given_EEG_QRNG"
+    ],
+    [
+      "E2_QRNG_next_given_QRNG",
+      "E3_QRNG_next_given_QRNG_EEG"
+    ],
+    [
+      "E2_QRNG_next_given_QRNG",
+      "E6_QRNG_next_given_QRNG_MCEEG"
+    ],
+    [
+      "E4_MCEEG_next_given_MCEEG",
+      "E5_MCEEG_next_given_MCEEG_QRNG"
+    ]
+  ],
+  "primary_pairs": [
+    [
+      "E0_EEG_next_given_EEG",
+      "E1_EEG_next_given_EEG_QRNG"
+    ],
+    [
+      "E2_QRNG_next_given_QRNG",
+      "E3_QRNG_next_given_QRNG_EEG"
+    ],
+    [
+      "E2_QRNG_next_given_QRNG",
+      "E6_QRNG_next_given_QRNG_MCEEG"
+    ]
+  ],
+  "primary_windows": [
+    30,
+    60
+  ],
+  "primary_lags": [
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "primary_positive_rows": [
+    {
+      "window_seconds": 30,
+      "lag_windows": 5,
+      "lag_seconds": 150,
+      "lag_label": "p5",
+      "lag_direction": "future_target",
+      "alignment_scope": "primary",
+      "family": "QRNG_next",
+      "baseline_model": "E2_QRNG_next_given_QRNG",
+      "augmented_model": "E6_QRNG_next_given_QRNG_MCEEG",
+      "valid": true,
+      "primary": true,
+      "multichannel": true,
+      "baseline_eps_test": 0.0,
+      "augmented_eps_test": 1.0,
+      "conditional_lift": 1.0,
+      "baseline_ll_test": -5735.436874371776,
+      "augmented_ll_test": -5729.368356979312,
+      "ll_improvement": 6.068517392463946,
+      "baseline_bic_test": 11488.915011937048,
+      "augmented_bic_test": 11621.108082700091,
+      "bic_improvement": -132.19307076304358,
+      "baseline_aic_test": 11474.873748743552,
+      "augmented_aic_test": 11494.736713958624,
+      "aic_improvement": -19.86296521507211,
+      "n_subjects_evaluated": 10,
+      "n_subjects_positive_lift": 1,
+      "fraction_positive_lift": 0.1,
+      "reason": "ok"
+    }
+  ],
+  "exploratory_positive_rows": []
+}

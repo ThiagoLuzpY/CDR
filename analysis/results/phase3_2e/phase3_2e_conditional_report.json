@@ -1,0 +1,529 @@
+{
+  "phase": "Phase III.2E",
+  "project_name": "Phase3.2-Regime-Lag-Conditional-EEG-RNG",
+  "module": "phase3_2e_conditional",
+  "conditional_version": "phase3_2e_conditional_v1_leakage_safe_sync_ref_calib_test",
+  "created_at": "2026-06-07 17:05:26",
+  "status": "conditional_exploratory_leads",
+  "result": {
+    "status": "conditional_exploratory_leads",
+    "protocol_only": false,
+    "n_model_rows": 147,
+    "n_pair_rows": 84,
+    "n_valid_pair_rows": 84,
+    "n_primary_pair_rows": 42,
+    "n_positive_lift_rows": 1,
+    "n_primary_positive_lift_rows": 1,
+    "n_strong_candidate_rows": 0,
+    "n_multichannel_rows": 42,
+    "n_multichannel_positive_lift_rows": 1,
+    "max_baseline_eps_test": 1.0,
+    "max_augmented_eps_test": 1.0,
+    "max_conditional_lift": 1.0,
+    "can_proceed_to_controls": true,
+    "can_proceed_to_metrics": true,
+    "can_proceed_to_empirical_cdr": true,
+    "interpretation": "Conditional CDR produced exploratory positive-lift rows. These require controls, F7/F8/F12 diagnostics and final gates before interpretation."
+  },
+  "summary": {
+    "available": true,
+    "module": "phase3_2e_conditional",
+    "conditional_version": "phase3_2e_conditional_v1_leakage_safe_sync_ref_calib_test",
+    "n_rows": 84,
+    "n_valid_rows": 84,
+    "n_primary_rows": 42,
+    "n_positive_lift_rows": 1,
+    "n_primary_positive_lift_rows": 1,
+    "n_strong_candidate_rows": 0,
+    "n_multichannel_rows": 42,
+    "n_multichannel_positive_lift_rows": 1,
+    "max_baseline_eps_test": 1.0,
+    "max_augmented_eps_test": 1.0,
+    "max_conditional_lift": 1.0,
+    "best_by_conditional_lift": {
+      "window_seconds": 30,
+      "lag_windows": 5,
+      "lag_seconds": 150,
+      "lag_direction": "future_target",
+      "alignment_scope": "primary",
+      "family": "QRNG_next",
+      "baseline_model": "E2_QRNG_next_given_QRNG",
+      "augmented_model": "E6_QRNG_next_given_QRNG_MCEEG",
+      "conditional_lift": 1.0,
+      "baseline_eps_test": 0.0,
+      "augmented_eps_test": 1.0,
+      "fraction_positive_lift": 0.1,
+      "ll_improvement": 6.068517392463946,
+      "bic_improvement": -132.19307076304358,
+      "aic_improvement": -19.86296521507211,
+      "primary": true,
+      "multichannel": true
+    },
+    "best_by_bic_improvement": {
+      "window_seconds": 90,
+      "lag_windows": 3,
+      "lag_seconds": 270,
+      "lag_direction": "future_target",
+      "alignment_scope": "exploratory",
+      "family": "QRNG_next",
+      "baseline_model": "E2_QRNG_next_given_QRNG",
+      "augmented_model": "E3_QRNG_next_given_QRNG_EEG",
+      "conditional_lift": -1.0,
+      "baseline_eps_test": 1.0,
+      "augmented_eps_test": 0.0,
+      "fraction_positive_lift": 0.1,
+      "ll_improvement": 2.5937553070675676,
+      "bic_improvement": -121.5512529312573,
+      "aic_improvement": -26.812489385864865,
+      "primary": false,
+      "multichannel": false
+    },
+    "best_by_ll_improvement": {
+      "window_seconds": 30,
+      "lag_windows": 5,
+      "lag_seconds": 150,
+      "lag_direction": "future_target",
+      "alignment_scope": "primary",
+      "family": "QRNG_next",
+      "baseline_model": "E2_QRNG_next_given_QRNG",
+      "augmented_model": "E6_QRNG_next_given_QRNG_MCEEG",
+      "conditional_lift": 1.0,
+      "baseline_eps_test": 0.0,
+      "augmented_eps_test": 1.0,
+      "fraction_positive_lift": 0.1,
+      "ll_improvement": 6.068517392463946,
+      "bic_improvement": -132.19307076304358,
+      "aic_improvement": -19.86296521507211,
+      "primary": true,
+      "multichannel": true
+    },
+    "best_multichannel_by_conditional_lift": {
+      "window_seconds": 30,
+      "lag_windows": 5,
+      "lag_seconds": 150,
+      "lag_direction": "future_target",
+      "alignment_scope": "primary",
+      "family": "QRNG_next",
+      "baseline_model": "E2_QRNG_next_given_QRNG",
+      "augmented_model": "E6_QRNG_next_given_QRNG_MCEEG",
+      "conditional_lift": 1.0,
+      "baseline_eps_test": 0.0,
+      "augmented_eps_test": 1.0,
+      "fraction_positive_lift": 0.1,
+      "ll_improvement": 6.068517392463946,
+      "bic_improvement": -132.19307076304358,
+      "aic_improvement": -19.86296521507211,
+      "primary": true,
+      "multichannel": true
+    },
+    "best_multichannel_by_bic_improvement": {
+      "window_seconds": 90,
+      "lag_windows": 0,
+      "lag_seconds": 0,
+      "lag_direction": "concurrent",
+      "alignment_scope": "exploratory",
+      "family": "QRNG_next",
+      "baseline_model": "E2_QRNG_next_given_QRNG",
+      "augmented_model": "E6_QRNG_next_given_QRNG_MCEEG",
+      "conditional_lift": 0.0,
+      "baseline_eps_test": 0.0,
+      "augmented_eps_test": 0.0,
+      "fraction_positive_lift": 0.0,
+      "ll_improvement": -9.676670585576778e-06,
+      "bic_improvement": -126.80253954893642,
+      "aic_improvement": -32.00001935334117,
+      "primary": false,
+      "multichannel": true
+    },
+    "positive_lift_rows": [
+      {
+        "window_seconds": 30,
+        "lag_windows": 5,
+        "lag_seconds": 150,
+        "lag_label": "p5",
+        "lag_direction": "future_target",
+        "alignment_scope": "primary",
+        "family": "QRNG_next",
+        "baseline_model": "E2_QRNG_next_given_QRNG",
+        "augmented_model": "E6_QRNG_next_given_QRNG_MCEEG",
+        "valid": true,
+        "primary": true,
+        "multichannel": true,
+        "baseline_eps_test": 0.0,
+        "augmented_eps_test": 1.0,
+        "conditional_lift": 1.0,
+        "baseline_ll_test": -5735.436874371776,
+        "augmented_ll_test": -5729.368356979312,
+        "ll_improvement": 6.068517392463946,
+        "baseline_bic_test": 11488.915011937048,
+        "augmented_bic_test": 11621.108082700091,
+        "bic_improvement": -132.19307076304358,
+        "baseline_aic_test": 11474.873748743552,
+        "augmented_aic_test": 11494.736713958624,
+        "aic_improvement": -19.86296521507211,
+        "n_subjects_evaluated": 10,
+        "n_subjects_positive_lift": 1,
+        "fraction_positive_lift": 0.1,
+        "reason": "ok"
+      }
+    ],
+    "multichannel_positive_lift_rows": [
+      {
+        "window_seconds": 30,
+        "lag_windows": 5,
+        "lag_seconds": 150,
+        "lag_label": "p5",
+        "lag_direction": "future_target",
+        "alignment_scope": "primary",
+        "family": "QRNG_next",
+        "baseline_model": "E2_QRNG_next_given_QRNG",
+        "augmented_model": "E6_QRNG_next_given_QRNG_MCEEG",
+        "valid": true,
+        "primary": true,
+        "multichannel": true,
+        "baseline_eps_test": 0.0,
+        "augmented_eps_test": 1.0,
+        "conditional_lift": 1.0,
+        "baseline_ll_test": -5735.436874371776,
+        "augmented_ll_test": -5729.368356979312,
+        "ll_improvement": 6.068517392463946,
+        "baseline_bic_test": 11488.915011937048,
+        "augmented_bic_test": 11621.108082700091,
+        "bic_improvement": -132.19307076304358,
+        "baseline_aic_test": 11474.873748743552,
+        "augmented_aic_test": 11494.736713958624,
+        "aic_improvement": -19.86296521507211,
+        "n_subjects_evaluated": 10,
+        "n_subjects_positive_lift": 1,
+        "fraction_positive_lift": 0.1,
+        "reason": "ok"
+      }
+    ],
+    "strong_candidate_rows": [],
+    "active_conditional_pairs": [
+      [
+        "E0_EEG_next_given_EEG",
+        "E1_EEG_next_given_EEG_QRNG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E3_QRNG_next_given_QRNG_EEG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E6_QRNG_next_given_QRNG_MCEEG"
+      ],
+      [
+        "E4_MCEEG_next_given_MCEEG",
+        "E5_MCEEG_next_given_MCEEG_QRNG"
+      ]
+    ],
+    "primary_conditional_pairs": [
+      [
+        "E0_EEG_next_given_EEG",
+        "E1_EEG_next_given_EEG_QRNG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E3_QRNG_next_given_QRNG_EEG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E6_QRNG_next_given_QRNG_MCEEG"
+      ]
+    ],
+    "multichannel_conditional_pairs": [
+      [
+        "E4_MCEEG_next_given_MCEEG",
+        "E5_MCEEG_next_given_MCEEG_QRNG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E6_QRNG_next_given_QRNG_MCEEG"
+      ]
+    ],
+    "n_model_rows": 147
+  },
+  "context": {
+    "alignment_status": "alignment_ready",
+    "alignment_result": {
+      "status": "alignment_ready",
+      "protocol_only": false,
+      "input_rows": 354130,
+      "n_frames": 28,
+      "n_window_sizes": 4,
+      "n_lags": 7,
+      "n_total_aligned_rows": 354130,
+      "n_valid_alignment_rows": 353650,
+      "n_valid_primary_alignment_rows": 289438,
+      "n_valid_exploratory_alignment_rows": 64212,
+      "n_valid_conditional_rows": 353650,
+      "n_valid_mc_conditional_rows": 353650,
+      "can_proceed_to_conditional_cdr": true,
+      "can_proceed_to_empirical_cdr": true,
+      "interpretation": "Lagged synchronized alignment frames were built successfully. At least one primary registered alignment is ready for conditional CDR."
+    },
+    "protocol_only": false,
+    "reason": "conditional_evaluation_completed"
+  },
+  "model_scores_file": "results\\phase3_2e\\phase3_2e_conditional_model_scores.csv",
+  "pair_scores_file": "results\\phase3_2e\\phase3_2e_conditional_pair_scores.csv",
+  "summary_json_file": "results\\phase3_2e\\phase3_2e_conditional_summary.json",
+  "summary_txt_file": "results\\phase3_2e\\phase3_2e_conditional_summary.txt",
+  "active_conditional_pairs": [
+    [
+      "E0_EEG_next_given_EEG",
+      "E1_EEG_next_given_EEG_QRNG"
+    ],
+    [
+      "E2_QRNG_next_given_QRNG",
+      "E3_QRNG_next_given_QRNG_EEG"
+    ],
+    [
+      "E2_QRNG_next_given_QRNG",
+      "E6_QRNG_next_given_QRNG_MCEEG"
+    ],
+    [
+      "E4_MCEEG_next_given_MCEEG",
+      "E5_MCEEG_next_given_MCEEG_QRNG"
+    ]
+  ],
+  "config": {
+    "project_name": "Phase3.2-Regime-Lag-Conditional-EEG-RNG",
+    "phase_name": "Phase III.2E",
+    "phase_title": "Synchronized EEG–QRNG Protocol and Gate-Sensitivity Validation",
+    "version": "v1.1-phase3_2e_evidence_guided_surrogate_replication",
+    "protocol_status": "protocol_ready",
+    "empirical_execution_status": "surrogate_replication_ready",
+    "synchronized_input_csv": "data\\raw\\phase3_2e\\synchronized\\phase3_2e_synchronized_input.csv",
+    "allow_protocol_only_without_data": true,
+    "allow_synthetic_demo_data": true,
+    "require_real_synchronized_data_for_claim": true,
+    "required_schema_columns": [
+      "subject_id",
+      "session_id",
+      "window_id",
+      "window_start_utc",
+      "window_end_utc",
+      "eeg_timestamp_utc",
+      "qrng_timestamp_utc",
+      "sync_quality",
+      "clock_drift_ms",
+      "eeg_channel",
+      "eeg_delta_power",
+      "eeg_theta_power",
+      "eeg_alpha_power",
+      "eeg_beta_power",
+      "eeg_entropy",
+      "qrng_state",
+      "qrng_bit_balance",
+      "qrng_transition_rate",
+      "qrng_entropy",
+      "eeg_primary_channel",
+      "eeg_secondary_channel",
+      "eeg_primary_delta_power",
+      "eeg_primary_alpha_power",
+      "eeg_secondary_delta_power",
+      "eeg_secondary_alpha_power",
+      "interchannel_delta_ratio",
+      "interchannel_alpha_ratio",
+      "fronto_parietal_delta_shift",
+      "fronto_parietal_alpha_shift",
+      "cross_channel_corr"
+    ],
+    "optional_schema_columns": [
+      "eeg_gamma_power",
+      "eeg_hjorth_mobility",
+      "eeg_hjorth_complexity",
+      "eeg_line_length",
+      "eeg_signal_std",
+      "eeg_artifact_score",
+      "eeg_quality_score",
+      "qrng_run_length_mean",
+      "qrng_run_length_std",
+      "qrng_run_length_max",
+      "qrng_compressibility_proxy",
+      "qrng_surprise_index",
+      "qrng_transition_asymmetry",
+      "qrng_quality_score",
+      "sync_mode"
+    ],
+    "min_sync_quality": 0.95,
+    "max_clock_drift_ms": 50.0,
+    "max_timestamp_gap_ms": 250.0,
+    "accepted_sync_modes": [
+      "hardware_shared_clock",
+      "software_timestamp_aligned",
+      "posthoc_clock_drift_corrected",
+      "external_sync_marker"
+    ],
+    "rejected_sync_modes": [
+      "unknown_clock_relation",
+      "manual_alignment_without_log",
+      "random_pairing",
+      "posthoc_alignment_to_maximize_signal"
+    ],
+    "primary_eeg_channel": "EEG Fpz-Cz",
+    "secondary_eeg_channel": "EEG Pz-Oz",
+    "use_multichannel_eeg": true,
+    "primary_window_seconds": [
+      30,
+      60
+    ],
+    "secondary_window_seconds": [
+      5,
+      30,
+      60,
+      90
+    ],
+    "all_window_seconds": [
+      5,
+      30,
+      60,
+      90
+    ],
+    "primary_lags_windows": [
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "secondary_lags_windows": [],
+    "all_lags_windows": [
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "conditional_models": [
+      "E0_EEG_next_given_EEG",
+      "E1_EEG_next_given_EEG_QRNG",
+      "E2_QRNG_next_given_QRNG",
+      "E3_QRNG_next_given_QRNG_EEG",
+      "E4_MCEEG_next_given_MCEEG",
+      "E5_MCEEG_next_given_MCEEG_QRNG",
+      "E6_QRNG_next_given_QRNG_MCEEG"
+    ],
+    "primary_conditional_pairs": [
+      [
+        "E0_EEG_next_given_EEG",
+        "E1_EEG_next_given_EEG_QRNG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E3_QRNG_next_given_QRNG_EEG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E6_QRNG_next_given_QRNG_MCEEG"
+      ]
+    ],
+    "multichannel_conditional_pairs": [
+      [
+        "E4_MCEEG_next_given_MCEEG",
+        "E5_MCEEG_next_given_MCEEG_QRNG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E6_QRNG_next_given_QRNG_MCEEG"
+      ]
+    ],
+    "active_conditional_pairs": [
+      [
+        "E0_EEG_next_given_EEG",
+        "E1_EEG_next_given_EEG_QRNG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E3_QRNG_next_given_QRNG_EEG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E6_QRNG_next_given_QRNG_MCEEG"
+      ],
+      [
+        "E4_MCEEG_next_given_MCEEG",
+        "E5_MCEEG_next_given_MCEEG_QRNG"
+      ]
+    ],
+    "official_gates": [
+      "F2",
+      "F3",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "F11",
+      "F12"
+    ],
+    "gate_sensitivity_specs": [
+      "F7_official",
+      "F7_bootstrap",
+      "F7_weighted",
+      "F7_cluster",
+      "F7_LOSO",
+      "F8_BIC_official",
+      "F8_AIC_secondary",
+      "F8_heldout_LL",
+      "F8_cross_validated_LL",
+      "F8_state_density_corrected_BIC",
+      "F8_effective_complexity",
+      "F12_epsilon_grid_short",
+      "F12_epsilon_grid_medium",
+      "F12_epsilon_grid_full",
+      "F12_saturation_fraction"
+    ],
+    "control_types": [
+      "within_subject_qrng_shuffle",
+      "within_subject_eeg_shuffle",
+      "circular_qrng_shift",
+      "subject_mismatch",
+      "timestamp_jitter_control",
+      "phase_randomized_eeg_control",
+      "window_permutation_control",
+      "conditional_target_shuffle",
+      "sync_break_control"
+    ],
+    "required_control_types": [
+      "within_subject_qrng_shuffle",
+      "within_subject_eeg_shuffle",
+      "circular_qrng_shift",
+      "subject_mismatch",
+      "conditional_target_shuffle",
+      "sync_break_control"
+    ],
+    "n_controls": 12,
+    "eps_grid_short": [
+      0.0,
+      0.5
+    ],
+    "eps_grid_medium": [
+      0.0,
+      1.0
+    ],
+    "eps_grid_full": [
+      0.0,
+      2.0
+    ],
+    "eps_saturation_value": 2.0,
+    "eps_saturation_warning_fraction": 0.95,
+    "eps_moderate_upper_bound": 1.0,
+    "eps_auto_expand_enabled": true,
+    "eps_auto_expand_factor": 1.5,
+    "eps_auto_expand_max": 5.0,
+    "conditional_lift_min": 0.03,
+    "strong_eps_min": 0.07,
+    "subject_effect_fraction": 0.1,
+    "min_positive_subjects": 1,
+    "large_cohort_subject_fraction_min": 0.01,
+    "large_cohort_subject_fraction_max": 0.03,
+    "multiple_comparison_guard": true
+  }
+}

@@ -1,0 +1,535 @@
+{
+  "phase": "Phase III.2E",
+  "project_name": "Phase3.2-Regime-Lag-Conditional-EEG-RNG",
+  "module": "phase3_2e_features",
+  "feature_version": "phase3_2e_features_v1_sync_window_state_layer",
+  "status": "features_ready",
+  "created_at": "2026-06-06 20:11:06",
+  "result": {
+    "status": "features_ready",
+    "protocol_only": false,
+    "input_rows": 50590,
+    "output_rows": 50590,
+    "n_subjects": 10,
+    "n_sessions": 10,
+    "n_window_sizes": 3,
+    "n_valid_feature_rows": 50590,
+    "n_valid_next_state_rows": 50560,
+    "n_valid_mc_next_state_rows": 50560,
+    "eeg_state_n_unique": 9,
+    "qrng_state_n_unique": 2,
+    "mc_eeg_state_n_unique": 9,
+    "can_proceed_to_alignment": true,
+    "can_proceed_to_conditional_cdr": true,
+    "can_proceed_to_empirical_cdr": true,
+    "interpretation": "Phase III.2E synchronized feature/state layer was built successfully. The dataset can proceed to lagged alignment and conditional CDR."
+  },
+  "summary": {
+    "n_rows": 50590,
+    "n_columns": 104,
+    "n_subjects": 10,
+    "subjects": [
+      "SC4001",
+      "SC4002",
+      "SC4011",
+      "SC4012",
+      "SC4021",
+      "SC4022",
+      "SC4031",
+      "SC4032",
+      "SC4041",
+      "SC4042"
+    ],
+    "n_sessions": 10,
+    "n_window_sizes": 3,
+    "window_seconds_counts": {
+      "30": 27597,
+      "60": 13797,
+      "90": 9196
+    },
+    "valid_feature_row_rows": 50590,
+    "valid_next_state_rows": 50560,
+    "valid_mc_next_state_rows": 50560,
+    "valid_conditional_row_rows": 50560,
+    "valid_mc_conditional_row_rows": 50560,
+    "valid_for_primary_analysis_rows": 41394,
+    "valid_for_exploratory_analysis_rows": 50590,
+    "eeg_state_n_unique": 9,
+    "qrng_state_n_unique": 2,
+    "mc_eeg_state_n_unique": 9,
+    "observed_joint_state_n_unique": 18,
+    "mc_observed_joint_state_n_unique": 18,
+    "informational_joint_state_n_unique": 9,
+    "mc_informational_joint_state_n_unique": 9,
+    "eeg_info_bin_n_unique": 3,
+    "qrng_info_bin_n_unique": 3,
+    "mc_eeg_info_bin_n_unique": 3,
+    "sync_quality": {
+      "min": 0.9849868015959592,
+      "mean": 0.9925319503805546,
+      "median": 0.9927521830884748,
+      "max": 0.9949999011330124
+    },
+    "eeg_qrng_gap_ms": {
+      "min": 0.0,
+      "mean": 1.1060272781182048,
+      "median": 0.003,
+      "max": 10.0
+    },
+    "clock_drift_abs_ms": {
+      "min": 9.886698759679616e-05,
+      "mean": 2.468049619445251,
+      "median": 2.247816911525203,
+      "max": 10.013198404040686
+    },
+    "feature_status_counts": {
+      "valid_feature_row": 50590
+    },
+    "window_scope_counts": {
+      "primary": 41394,
+      "exploratory": 9196
+    }
+  },
+  "features_csv": "data\\interim\\phase3_2e\\phase3_2e_features.csv",
+  "feature_specs_json": "data\\interim\\phase3_2e\\phase3_2e_feature_specs.json",
+  "features_report_json": "results\\phase3_2e\\phase3_2e_features_report.json",
+  "features_summary_txt": "results\\phase3_2e\\phase3_2e_features_summary.txt",
+  "metadata": {
+    "phase": "Phase III.2E",
+    "project_name": "Phase3.2-Regime-Lag-Conditional-EEG-RNG",
+    "phase_title": "Synchronized EEG–QRNG Protocol and Gate-Sensitivity Validation",
+    "config_version": "v1.1-phase3_2e_evidence_guided_surrogate_replication",
+    "feature_module": "phase3_2e_features",
+    "feature_version": "phase3_2e_features_v1_sync_window_state_layer",
+    "created_at": "2026-06-06 20:11:06",
+    "train_index_used": false,
+    "n_train_rows_for_bins": 50590,
+    "bin_specs": {
+      "eeg_delta_bin": {
+        "name": "eeg_delta_bin",
+        "source_column": "eeg_delta_power",
+        "n_requested_bins": 3,
+        "edges": [
+          1.6542260832774014e-10,
+          4.5243255800781717e-10
+        ],
+        "effective_bins": 3,
+        "constant": false,
+        "fill_value": 3.9164721821509133e-10,
+        "train_min": 4.308483708472268e-13,
+        "train_max": 3.2928468131562233e-09,
+        "train_mean": 3.9164721821509133e-10,
+        "train_std": 3.532277369274539e-10
+      },
+      "eeg_alpha_bin": {
+        "name": "eeg_alpha_bin",
+        "source_column": "eeg_alpha_power",
+        "n_requested_bins": 3,
+        "edges": [
+          4.272166223768172e-12,
+          9.878961127289204e-12
+        ],
+        "effective_bins": 3,
+        "constant": false,
+        "fill_value": 9.310002687308606e-12,
+        "train_min": 4.623532264200944e-15,
+        "train_max": 2.7734559425324564e-10,
+        "train_mean": 9.310002687308606e-12,
+        "train_std": 9.08924920380515e-12
+      },
+      "eeg_info_bin": {
+        "name": "eeg_info_bin",
+        "source_column": "eeg_info_score",
+        "n_requested_bins": 3,
+        "edges": [
+          -0.3897585050369351,
+          0.10831719655201752
+        ],
+        "effective_bins": 3,
+        "constant": false,
+        "fill_value": -1.0786653905193852e-16,
+        "train_min": -1.3459151441299082,
+        "train_max": 11.7271254510859,
+        "train_mean": -1.0786653905193852e-16,
+        "train_std": 0.7219024805060663
+      },
+      "qrng_info_bin": {
+        "name": "qrng_info_bin",
+        "source_column": "qrng_info_score",
+        "n_requested_bins": 3,
+        "edges": [
+          -0.16283785631867229,
+          0.28019797059140467
+        ],
+        "effective_bins": 3,
+        "constant": false,
+        "fill_value": 1.517189220669014e-14,
+        "train_min": -4.268414361966292,
+        "train_max": 1.5716858948748447,
+        "train_mean": 1.517189220669014e-14,
+        "train_std": 0.5809047384158655
+      },
+      "mc_activation_bin": {
+        "name": "mc_activation_bin",
+        "source_column": "mc_activation_score",
+        "n_requested_bins": 3,
+        "edges": [
+          6.441980235445507e-11,
+          1.363634874423868e-10
+        ],
+        "effective_bins": 3,
+        "constant": false,
+        "fill_value": 1.2136147179116254e-10,
+        "train_min": 1.9250106621109467e-13,
+        "train_max": 1.3751551793098903e-09,
+        "train_mean": 1.2136147179116254e-10,
+        "train_std": 9.792027365551882e-11
+      },
+      "mc_cross_channel_bin": {
+        "name": "mc_cross_channel_bin",
+        "source_column": "mc_cross_channel_score",
+        "n_requested_bins": 3,
+        "edges": [
+          -0.24824119003466247,
+          0.014901244347457255
+        ],
+        "effective_bins": 3,
+        "constant": false,
+        "fill_value": 3.1461073890148734e-17,
+        "train_min": -4.45692465240379,
+        "train_max": 12.375255382937766,
+        "train_mean": 3.1461073890148734e-17,
+        "train_std": 0.5564304435869725
+      },
+      "mc_eeg_info_bin": {
+        "name": "mc_eeg_info_bin",
+        "source_column": "mc_eeg_info_score",
+        "n_requested_bins": 3,
+        "edges": [
+          -0.22446055501835183,
+          0.01299171514917243
+        ],
+        "effective_bins": 3,
+        "constant": false,
+        "fill_value": -3.5955513017312835e-17,
+        "train_min": -0.6733015312575678,
+        "train_max": 11.523748737245155,
+        "train_mean": -3.5955513017312835e-17,
+        "train_std": 0.4642208397416061
+      }
+    },
+    "state_columns": {
+      "E0_EEG_next_given_EEG": "eeg_state -> eeg_next_state",
+      "E1_EEG_next_given_EEG_QRNG": "(eeg_state, qrng_state) -> eeg_next_state",
+      "E2_QRNG_next_given_QRNG": "qrng_state -> qrng_next_state",
+      "E3_QRNG_next_given_QRNG_EEG": "(qrng_state, eeg_state) -> qrng_next_state",
+      "E4_MCEEG_next_given_MCEEG": "mc_eeg_state -> mc_eeg_next_state",
+      "E5_MCEEG_next_given_MCEEG_QRNG": "(mc_eeg_state, qrng_state) -> mc_eeg_next_state",
+      "E6_QRNG_next_given_QRNG_MCEEG": "(qrng_state, mc_eeg_state) -> qrng_next_state"
+    },
+    "summary": {
+      "n_rows": 50590,
+      "n_columns": 104,
+      "n_subjects": 10,
+      "subjects": [
+        "SC4001",
+        "SC4002",
+        "SC4011",
+        "SC4012",
+        "SC4021",
+        "SC4022",
+        "SC4031",
+        "SC4032",
+        "SC4041",
+        "SC4042"
+      ],
+      "n_sessions": 10,
+      "n_window_sizes": 3,
+      "window_seconds_counts": {
+        "30": 27597,
+        "60": 13797,
+        "90": 9196
+      },
+      "valid_feature_row_rows": 50590,
+      "valid_next_state_rows": 50560,
+      "valid_mc_next_state_rows": 50560,
+      "valid_conditional_row_rows": 50560,
+      "valid_mc_conditional_row_rows": 50560,
+      "valid_for_primary_analysis_rows": 41394,
+      "valid_for_exploratory_analysis_rows": 50590,
+      "eeg_state_n_unique": 9,
+      "qrng_state_n_unique": 2,
+      "mc_eeg_state_n_unique": 9,
+      "observed_joint_state_n_unique": 18,
+      "mc_observed_joint_state_n_unique": 18,
+      "informational_joint_state_n_unique": 9,
+      "mc_informational_joint_state_n_unique": 9,
+      "eeg_info_bin_n_unique": 3,
+      "qrng_info_bin_n_unique": 3,
+      "mc_eeg_info_bin_n_unique": 3,
+      "sync_quality": {
+        "min": 0.9849868015959592,
+        "mean": 0.9925319503805546,
+        "median": 0.9927521830884748,
+        "max": 0.9949999011330124
+      },
+      "eeg_qrng_gap_ms": {
+        "min": 0.0,
+        "mean": 1.1060272781182048,
+        "median": 0.003,
+        "max": 10.0
+      },
+      "clock_drift_abs_ms": {
+        "min": 9.886698759679616e-05,
+        "mean": 2.468049619445251,
+        "median": 2.247816911525203,
+        "max": 10.013198404040686
+      },
+      "feature_status_counts": {
+        "valid_feature_row": 50590
+      },
+      "window_scope_counts": {
+        "primary": 41394,
+        "exploratory": 9196
+      }
+    }
+  },
+  "config": {
+    "project_name": "Phase3.2-Regime-Lag-Conditional-EEG-RNG",
+    "phase_name": "Phase III.2E",
+    "phase_title": "Synchronized EEG–QRNG Protocol and Gate-Sensitivity Validation",
+    "version": "v1.1-phase3_2e_evidence_guided_surrogate_replication",
+    "protocol_status": "protocol_ready",
+    "empirical_execution_status": "surrogate_replication_ready",
+    "synchronized_input_csv": "data\\raw\\phase3_2e\\synchronized\\phase3_2e_synchronized_input.csv",
+    "allow_protocol_only_without_data": true,
+    "allow_synthetic_demo_data": true,
+    "require_real_synchronized_data_for_claim": true,
+    "required_schema_columns": [
+      "subject_id",
+      "session_id",
+      "window_id",
+      "window_start_utc",
+      "window_end_utc",
+      "eeg_timestamp_utc",
+      "qrng_timestamp_utc",
+      "sync_quality",
+      "clock_drift_ms",
+      "eeg_channel",
+      "eeg_delta_power",
+      "eeg_theta_power",
+      "eeg_alpha_power",
+      "eeg_beta_power",
+      "eeg_entropy",
+      "qrng_state",
+      "qrng_bit_balance",
+      "qrng_transition_rate",
+      "qrng_entropy",
+      "eeg_primary_channel",
+      "eeg_secondary_channel",
+      "eeg_primary_delta_power",
+      "eeg_primary_alpha_power",
+      "eeg_secondary_delta_power",
+      "eeg_secondary_alpha_power",
+      "interchannel_delta_ratio",
+      "interchannel_alpha_ratio",
+      "fronto_parietal_delta_shift",
+      "fronto_parietal_alpha_shift",
+      "cross_channel_corr"
+    ],
+    "optional_schema_columns": [
+      "eeg_gamma_power",
+      "eeg_hjorth_mobility",
+      "eeg_hjorth_complexity",
+      "eeg_line_length",
+      "eeg_signal_std",
+      "eeg_artifact_score",
+      "eeg_quality_score",
+      "qrng_run_length_mean",
+      "qrng_run_length_std",
+      "qrng_run_length_max",
+      "qrng_compressibility_proxy",
+      "qrng_surprise_index",
+      "qrng_transition_asymmetry",
+      "qrng_quality_score",
+      "sync_mode"
+    ],
+    "min_sync_quality": 0.95,
+    "max_clock_drift_ms": 50.0,
+    "max_timestamp_gap_ms": 250.0,
+    "accepted_sync_modes": [
+      "hardware_shared_clock",
+      "software_timestamp_aligned",
+      "posthoc_clock_drift_corrected",
+      "external_sync_marker"
+    ],
+    "rejected_sync_modes": [
+      "unknown_clock_relation",
+      "manual_alignment_without_log",
+      "random_pairing",
+      "posthoc_alignment_to_maximize_signal"
+    ],
+    "primary_eeg_channel": "EEG Fpz-Cz",
+    "secondary_eeg_channel": "EEG Pz-Oz",
+    "use_multichannel_eeg": true,
+    "primary_window_seconds": [
+      30,
+      60
+    ],
+    "secondary_window_seconds": [
+      5,
+      30,
+      60,
+      90
+    ],
+    "all_window_seconds": [
+      5,
+      30,
+      60,
+      90
+    ],
+    "primary_lags_windows": [
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "secondary_lags_windows": [],
+    "all_lags_windows": [
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "conditional_models": [
+      "E0_EEG_next_given_EEG",
+      "E1_EEG_next_given_EEG_QRNG",
+      "E2_QRNG_next_given_QRNG",
+      "E3_QRNG_next_given_QRNG_EEG",
+      "E4_MCEEG_next_given_MCEEG",
+      "E5_MCEEG_next_given_MCEEG_QRNG",
+      "E6_QRNG_next_given_QRNG_MCEEG"
+    ],
+    "primary_conditional_pairs": [
+      [
+        "E0_EEG_next_given_EEG",
+        "E1_EEG_next_given_EEG_QRNG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E3_QRNG_next_given_QRNG_EEG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E6_QRNG_next_given_QRNG_MCEEG"
+      ]
+    ],
+    "multichannel_conditional_pairs": [
+      [
+        "E4_MCEEG_next_given_MCEEG",
+        "E5_MCEEG_next_given_MCEEG_QRNG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E6_QRNG_next_given_QRNG_MCEEG"
+      ]
+    ],
+    "active_conditional_pairs": [
+      [
+        "E0_EEG_next_given_EEG",
+        "E1_EEG_next_given_EEG_QRNG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E3_QRNG_next_given_QRNG_EEG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E6_QRNG_next_given_QRNG_MCEEG"
+      ],
+      [
+        "E4_MCEEG_next_given_MCEEG",
+        "E5_MCEEG_next_given_MCEEG_QRNG"
+      ]
+    ],
+    "official_gates": [
+      "F2",
+      "F3",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "F11",
+      "F12"
+    ],
+    "gate_sensitivity_specs": [
+      "F7_official",
+      "F7_bootstrap",
+      "F7_weighted",
+      "F7_cluster",
+      "F7_LOSO",
+      "F8_BIC_official",
+      "F8_AIC_secondary",
+      "F8_heldout_LL",
+      "F8_cross_validated_LL",
+      "F8_state_density_corrected_BIC",
+      "F8_effective_complexity",
+      "F12_epsilon_grid_short",
+      "F12_epsilon_grid_medium",
+      "F12_epsilon_grid_full",
+      "F12_saturation_fraction"
+    ],
+    "control_types": [
+      "within_subject_qrng_shuffle",
+      "within_subject_eeg_shuffle",
+      "circular_qrng_shift",
+      "subject_mismatch",
+      "timestamp_jitter_control",
+      "phase_randomized_eeg_control",
+      "window_permutation_control",
+      "conditional_target_shuffle",
+      "sync_break_control"
+    ],
+    "required_control_types": [
+      "within_subject_qrng_shuffle",
+      "within_subject_eeg_shuffle",
+      "circular_qrng_shift",
+      "subject_mismatch",
+      "conditional_target_shuffle",
+      "sync_break_control"
+    ],
+    "n_controls": 12,
+    "eps_grid_short": [
+      0.0,
+      0.5
+    ],
+    "eps_grid_medium": [
+      0.0,
+      1.0
+    ],
+    "eps_grid_full": [
+      0.0,
+      2.0
+    ],
+    "eps_saturation_value": 2.0,
+    "eps_saturation_warning_fraction": 0.95,
+    "eps_moderate_upper_bound": 1.0,
+    "eps_auto_expand_enabled": true,
+    "eps_auto_expand_factor": 1.5,
+    "eps_auto_expand_max": 5.0,
+    "conditional_lift_min": 0.03,
+    "strong_eps_min": 0.07,
+    "subject_effect_fraction": 0.1,
+    "min_positive_subjects": 1,
+    "large_cohort_subject_fraction_min": 0.01,
+    "large_cohort_subject_fraction_max": 0.03,
+    "multiple_comparison_guard": true
+  }
+}

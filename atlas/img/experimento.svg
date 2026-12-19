@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" role="img" aria-label="Contrato do experimento sincronizado">
+  <rect width="920" height="260" fill="#102033"/>
+  <rect x="30" y="40" width="250" height="170" rx="14" fill="#1d3b57"/>
+  <rect x="335" y="40" width="250" height="170" rx="14" fill="#24543f"/>
+  <rect x="640" y="40" width="250" height="170" rx="14" fill="#5a3d24"/>
+  <text x="155" y="90" text-anchor="middle" fill="#f4efe6" font-family="sans-serif" font-size="18">EEG</text>
+  <text x="460" y="90" text-anchor="middle" fill="#f4efe6" font-family="sans-serif" font-size="18">mesmo relógio</text>
+  <text x="765" y="90" text-anchor="middle" fill="#f4efe6" font-family="sans-serif" font-size="18">QRNG</text>
+  <text x="155" y="130" text-anchor="middle" fill="#d7e4ef" font-family="sans-serif" font-size="14">mesmo participante</text>
+  <text x="155" y="154" text-anchor="middle" fill="#d7e4ef" font-family="sans-serif" font-size="14">mesma sessão</text>
+  <text x="460" y="130" text-anchor="middle" fill="#d7e4ef" font-family="sans-serif" font-size="14">sync ≥ 0,95</text>
+  <text x="460" y="154" text-anchor="middle" fill="#d7e4ef" font-family="sans-serif" font-size="14">deriva ≤ 50 ms</text>
+  <text x="765" y="130" text-anchor="middle" fill="#d7e4ef" font-family="sans-serif" font-size="14">fluxo contínuo</text>
+  <text x="765" y="154" text-anchor="middle" fill="#d7e4ef" font-family="sans-serif" font-size="14">carimbo UTC</text>
+  <text x="460" y="236" text-anchor="middle" fill="#f0c987" font-family="sans-serif" font-size="15">Alvo congelado: janela de 30 s, lag de +150 s, EEG multicanal para o próximo QRNG</text>
+</svg>

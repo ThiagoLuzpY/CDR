@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas CDR</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="img/camadas.svg">
+</head>
+<body>
+  <header>
+    <p class="note">Core Distinguishability Relativity</p>
+    <h1>Atlas do projeto</h1>
+    <p class="lead">Teoria, fórmulas, resultados e o limite atual da prova. A CDR já funciona como método. O acoplamento EEG–QRNG ainda depende de aquisição real sincronizada.</p>
+    <nav>
+      <a href="#ordem">Ordem de leitura</a>
+      <a href="#camadas">Camadas</a>
+      <a href="#formulas">Fórmulas</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#dados">Dados</a>
+      <a href="#proximo">Próximo passo</a>
+    </nav>
+  </header>
+  <main>
+    <section id="ordem">
+      <h2>Ordem de leitura</h2>
+      <ol>
+        <li>Teoria dos Seres Quânticos Projetados</li>
+        <li>P1, P2, P3, P4 e P5</li>
+        <li>Core Distinguishability Relativity</li>
+        <li>Validação empírica entre domínios</li>
+        <li>Protocolo condicional EEG–QRNG</li>
+        <li>PODIUA, o princípio anterior à consciência</li>
+      </ol>
+    </section>
+
+    <section id="camadas">
+      <h2>Três camadas</h2>
+      <img src="img/camadas.svg" alt="Diagrama das camadas PODIUA, TSQP e CDR">
+      <p>PODIUA e TSQP são a arquitetura teórica. A CDR é o teste que pode ser reprovado. Um resultado da CDR não prova, sozinho, a ontologia completa.</p>
+    </section>
+
+    <section id="formulas">
+      <h2>Fórmulas que o código testa</h2>
+      <img src="img/formula.svg" alt="Fórmulas de delta chi e do kernel reponderado">
+      <div class="formula-text">
+        <p>Δχ(I'; I) = log [ P0(I'|I) / Πk P0(I'k|I) ]</p>
+        <p>Pε(I'|I) ∝ P0(I'|I) · exp(ε Δχ)</p>
+        <p>H0: ε = 0. H1: ε &gt; 0. O kernel P0 é pré-registrado antes do teste.</p>
+      </div>
+      <p>Na TSQP, a projeção consciente aparece como Φ = α · γ(Ψc) · κn3. Essa fórmula organiza a teoria. O experimento atual estima ε no kernel reponderado.</p>
+    </section>
+
+    <section id="resultados">
+      <h2>O que cada fase mostrou</h2>
+      <table>
+        <thead>
+          <tr><th>Fase</th><th>Resultado</th><th>Leitura</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-label="Fase">I</td><td data-label="Resultado">Estimador recupera ε injetado</td><td data-label="Leitura">O método detecta estrutura quando ela é colocada nos dados.</td></tr>
+          <tr><td data-label="Fase">II</td><td data-label="Resultado">Energia, mobilidade, ecologia e proteína em ε ≈ 0; fMRI com residual pequeno</td><td data-label="Leitura">O kernel de Markov basta na maior parte desses sistemas.</td></tr>
+          <tr><td data-label="Fase">III.0</td><td data-label="Resultado">EEG com residual fraco; RNG em ε ≈ 0</td><td data-label="Leitura">Há sinal neural pequeno e baseline aleatório limpo.</td></tr>
+          <tr><td data-label="Fase">III.1</td><td data-label="Resultado">Nulo limpo no modelo conjunto</td><td data-label="Leitura">O modelo mais rico não superou os baselines.</td></tr>
+          <tr><td data-label="Fase">III.2A–D</td><td data-label="Resultado">Pistas exploratórias, sem candidato forte</td><td data-label="Leitura">Sleep-EDF e ANU QRNG não foram adquiridos juntos.</td></tr>
+          <tr><td data-label="Fase">III.2E</td><td data-label="Resultado">Pista substituta limitada pelo BIC</td><td data-label="Leitura">O protocolo rodou. A afirmação empírica continua bloqueada.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="dados">
+      <h2>Busca de dados sincronizados</h2>
+      <p>Em 19 de dezembro de 2026 não havia arquivo público com EEG e QRNG contínuos, mesma sessão, mesmo participante e relógio auditável dentro de 50 ms.</p>
+      <ul>
+        <li>O pré-registro OSF 6uh43 descreve Muse 2 e QRNG, e os arquivos abertos não incluem EEG.</li>
+        <li>O conjunto de Watanabe tem EEG e circuito quântico remoto, com alinhamento posterior e liberação parcial.</li>
+        <li>O OpenNeuro ds008837 usa QRNG só para sortear estímulos.</li>
+        <li>O Global Consciousness Project publica RNG, sem EEG.</li>
+      </ul>
+      <p>O registro completo está em <code>docs/busca-dados-sincronizados.md</code>.</p>
+    </section>
+
+    <section id="proximo">
+      <h2>Próximo passo</h2>
+      <img src="img/experimento.svg" alt="Contrato do experimento sincronizado">
+      <p>O alvo já está congelado: janela de 30 segundos, lag de +150 segundos, EEG multicanal para prever o próximo estado do QRNG. Qualquer arquivo novo passa primeiro pelo verificador:</p>
+      <p><code>python3 -m intake caminho/do/arquivo.csv</code></p>
+      <p class="note">Sem aquisição concorrente real, o projeto continua pronto para o teste e sem licença para afirmar o acoplamento.</p>
+    </section>
+  </main>
+  <footer>
+    Thiago Luz · atlas de leitura e de limite empírico · dezembro de 2026
+  </footer>
+</body>
+</html>
