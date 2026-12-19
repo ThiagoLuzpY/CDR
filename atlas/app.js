@@ -31,8 +31,11 @@ function navHtml(active) {
 
 function rising(items, kind) {
   return `<ol class="rise ${kind || ""}">${items.map((item, index) => {
-    const [mark, title, text] = item.length === 3 ? item : [String(index + 1).padStart(2, "0"), item[0], item[1] || ""];
-    return `<li style="--i:${index}"><span>${mark}</span><strong>${title}</strong>${text ? `<p>${text}</p>` : ""}</li>`;
+    const [mark, title, text, href] = item.length >= 3 ? item : [String(index + 1).padStart(2, "0"), item[0], item[1] || ""];
+    const body = `<span>${mark}</span><strong>${title}</strong>${text ? `<p>${text}</p>` : ""}`;
+    return href
+      ? `<li style="--i:${index}"><a href="${href}">${body}</a></li>`
+      : `<li style="--i:${index}">${body}</li>`;
   }).join("")}</ol>`;
 }
 
@@ -207,11 +210,19 @@ function home() {
           <button class="btn" type="button" data-tour="start">${c.tourStart}</button>
         </div>
       </div>
-      <figure>
-        <img src="img/hero-projecao.jpg" alt="${c.homeTitle}">
+      <figure class="home-stage">
+        <canvas id="home-sim" class="home-sim" aria-label="${c.homeSimLabel}"></canvas>
+        <figcaption>${c.homeSimLabel}</figcaption>
       </figure>
     </section>
-    ${reelHtml()}
+    <section class="section film">
+      <h2>${c.homeVideoTitle}</h2>
+      <p class="muted">${c.homeVideoLead}</p>
+      <video controls playsinline preload="metadata" poster="img/hero-projecao.jpg">
+        <source src="video/programa.mp4" type="video/mp4">
+      </video>
+      <p class="legend">${g().legendLabel}: ${c.homeVideoLead}</p>
+    </section>
     <section class="section">
       <h2>${c.sequenceTitle}</h2>
       ${rising(c.sequence)}
@@ -390,6 +401,7 @@ function render(instant) {
     startReel();
     const sim = stage.querySelector("#term-sim");
     if (sim && window.startTermSim) window.startTermSim(sim.dataset.sim);
+    if (stage.querySelector("#home-sim") && window.startHomeSim) window.startHomeSim();
     stage.querySelectorAll("[data-tour]").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (btn.dataset.tour === "start") tourIndex = 0;

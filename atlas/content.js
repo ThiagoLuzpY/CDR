@@ -9,7 +9,10 @@ window.ATLAS = {
     tourEnd: "Encerrar o tour",
     homeKicker: "PODIUA · TSQP · CDR",
     homeTitle: "Da informação à prova operacional",
-    homeLead: "A página principal apresenta as três teorias. Os módulos e os PDFs aparecem depois, dentro de cada teoria.",
+    homeLead: "A informação entra primeiro. A consciência organiza a projeção. A CDR testa o que os dados ainda permitem afirmar.",
+    homeSimLabel: "A simulação percorre informação, projeção, teste e o limite empírico.",
+    homeVideoTitle: "A essência do programa",
+    homeVideoLead: "I₀ ordena o campo, a matriz projeta, e a CDR só afirma o que o kernel e o relógio permitem.",
     homePrimary: "Entrar nas teorias",
     homeSecondary: "Abrir o acervo",
     reelTitle: "Uma passagem breve pelo programa",
@@ -21,10 +24,10 @@ window.ATLAS = {
     ],
     sequenceTitle: "A ordem em que o programa se lê",
     sequence: [
-      ["01", "PODIUA", "A informação entra como condição anterior. Ainda não é o teste."],
-      ["02", "TSQP", "A consciência de fase e a matriz consciente organizam a projeção."],
-      ["03", "CDR", "O kernel pré-registrado decide se resta estrutura além de Markov."],
-      ["04", "Dados", "Só a aquisição sincronizada pode sustentar o acoplamento EEG–QRNG."]
+      ["01", "PODIUA", "A informação entra como condição anterior. Ainda não é o teste.", "#/teorias/podiua"],
+      ["02", "TSQP", "A consciência de fase e a matriz consciente organizam a projeção.", "#/teorias/tsqp"],
+      ["03", "CDR", "O kernel pré-registrado decide se resta estrutura além de Markov.", "#/teorias/cdr"],
+      ["04", "Dados", "Só a aquisição sincronizada pode sustentar o acoplamento EEG–QRNG.", "#/protocolo"]
     ],
     layersTitle: "Três teorias, três estatutos",
     theoryOrder: ["podiua", "tsqp", "cdr"],
@@ -234,7 +237,10 @@ window.ATLAS = {
     tourEnd: "End the tour",
     homeKicker: "PODIUA · TSQP · CDR",
     homeTitle: "From information to an operational test",
-    homeLead: "The main page presents the three theories. Modules and PDFs appear afterwards, inside each theory.",
+    homeLead: "Information comes first. Consciousness organizes projection. CDR tests what the data still allow one to claim.",
+    homeSimLabel: "The simulation walks through information, projection, the test, and the empirical limit.",
+    homeVideoTitle: "The essence of the program",
+    homeVideoLead: "I₀ orders the field, the matrix projects, and CDR claims only what the kernel and the clock allow.",
     homePrimary: "Enter the theories",
     homeSecondary: "Open the archive",
     reelTitle: "A brief passage through the program",
@@ -246,10 +252,10 @@ window.ATLAS = {
     ],
     sequenceTitle: "The order in which the program is read",
     sequence: [
-      ["01", "PODIUA", "Information enters as the prior condition. It is not yet the test."],
-      ["02", "TSQP", "Phase consciousness and the conscious matrix organize projection."],
-      ["03", "CDR", "The pre-registered kernel decides whether structure remains beyond Markov."],
-      ["04", "Data", "Only synchronized acquisition can support EEG–QRNG coupling."]
+      ["01", "PODIUA", "Information enters as the prior condition. It is not yet the test.", "#/teorias/podiua"],
+      ["02", "TSQP", "Phase consciousness and the conscious matrix organize projection.", "#/teorias/tsqp"],
+      ["03", "CDR", "The pre-registered kernel decides whether structure remains beyond Markov.", "#/teorias/cdr"],
+      ["04", "Data", "Only synchronized acquisition can support EEG–QRNG coupling.", "#/protocolo"]
     ],
     layersTitle: "Three theories, three statuses",
     theoryOrder: ["podiua", "tsqp", "cdr"],

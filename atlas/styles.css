@@ -88,6 +88,26 @@ body {
 }
 .split img { height: auto; object-fit: cover; }
 .hero img { min-height: 420px; object-fit: cover; box-shadow: 0 30px 80px rgba(0,0,0,0.35); }
+.home-sim {
+  width: 100%;
+  height: 420px;
+  display: block;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: #071018;
+}
+.home-stage figcaption { color: var(--gold); }
+.rise li a {
+  color: inherit;
+  text-decoration: none;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 8px 14px;
+  grid-column: 1 / -1;
+}
+.rise li:has(a) { cursor: pointer; padding: 0; }
+.rise li a { padding: 12px 14px; }
+.rise li:has(a):hover { border-color: var(--gold); }
 .kicker { color: var(--gold); letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.78rem; }
 h1, h2, h3 { font-family: "Cormorant Garamond", serif; font-weight: 600; line-height: 1.15; }
 h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); margin: 8px 0 14px; }
@@ -263,7 +283,7 @@ th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--lin
   .top { flex-wrap: wrap; }
   .nav { margin-left: 0; width: 100%; }
   .hero, .split, .grid, .formula-grid { grid-template-columns: 1fr; }
-  .hero img { min-height: 240px; }
+  .hero img, .home-sim { min-height: 240px; height: 280px; }
   .reel-stage { min-height: 280px; }
   h1 { font-size: 2.3rem; }
 }
