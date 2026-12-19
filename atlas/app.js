@@ -36,6 +36,8 @@ function rising(items, kind) {
   }).join("")}</ol>`;
 }
 
+function g() { return window.GLOSSARY[lang]; }
+
 function videoBlock(pub) {
   const c = t();
   return `
@@ -45,7 +47,76 @@ function videoBlock(pub) {
       <video controls playsinline preload="metadata" poster="${pub.image}">
         <source src="${pub.video}" type="video/mp4">
       </video>
+      <p class="legend">${g().legendLabel}: ${pub.videoLead}</p>
     </section>`;
+}
+
+function termLinks(ids) {
+  if (!ids || !ids.length) return "";
+  const gloss = g();
+  return `
+    <section class="section">
+      <h2>${gloss.termsTitle}</h2>
+      <div class="grid">
+        ${ids.map((id) => {
+          const term = gloss.terms[id];
+          return `<a class="card" href="#/glossario/${id}"><img src="${term.image}" alt="${term.title}"><h3>${term.title}</h3><p class="muted">${term.legend}</p></a>`;
+        }).join("")}
+      </div>
+    </section>`;
+}
+
+function glossary(id) {
+  const gloss = g();
+  if (id && gloss.terms[id]) {
+    const term = gloss.terms[id];
+    return `
+      <article class="page essay">
+        <p class="kicker">${gloss.title}</p>
+        <h1>${term.title}</h1>
+        <figure><img src="${term.image}" alt="${term.title}"></figure>
+        <p class="legend">${gloss.legendLabel}: ${term.legend}</p>
+        <section class="section">
+          <h2>${gloss.simLabel}</h2>
+          <canvas id="term-sim" class="term-sim" data-sim="${term.sim}"></canvas>
+        </section>
+        <section class="section film">
+          <h2>${t().videoTitle}</h2>
+          <video controls playsinline preload="metadata" poster="${term.image}">
+            <source src="${term.video}" type="video/mp4">
+          </video>
+          <p class="legend">${gloss.legendLabel}: ${term.legend}</p>
+        </section>
+        <div class="prose">${term.body.map((paragraph) => `<p>${paragraph}</p>`).join("")}</div>
+        <div class="actions"><a class="btn" href="#/glossario">${gloss.backGlossary}</a></div>
+      </article>`;
+  }
+  return `
+    <section class="page">
+      <h1>${gloss.title}</h1>
+      <p class="lead">${gloss.lead}</p>
+      ${gloss.groups.map(([group, title]) => `
+        <section class="section">
+          <h2>${title}</h2>
+          <div class="grid">
+            ${Object.entries(gloss.terms).filter(([, term]) => term.group === group).map(([key, term]) => `
+              <a class="card" href="#/glossario/${key}">
+                <img src="${term.image}" alt="${term.title}">
+                <h3>${term.title}</h3>
+                <p class="muted">${term.legend}</p>
+              </a>`).join("")}
+          </div>
+        </section>`).join("")}
+    </section>`;
+}
+
+const TOUR = ["#/inicio", "#/teorias", "#/teorias/podiua", "#/glossario/i0", "#/teorias/tsqp", "#/glossario/mqc", "#/glossario/cfq", "#/teorias/cdr", "#/glossario/p0", "#/glossario/energia", "#/glossario/sincronizacao", "#/acervo"];
+let tourIndex = -1;
+
+function tourBar() {
+  if (tourIndex < 0) return "";
+  const c = t();
+  return `<div class="tour-bar"><strong>${tourIndex + 1}/${TOUR.length}</strong><button class="btn" type="button" data-tour="prev">${c.tourPrev}</button><button class="btn primary" type="button" data-tour="next">${c.tourNext}</button><button class="btn" type="button" data-tour="end">${c.tourEnd}</button></div>`;
 }
 
 function formulaBlock(pub) {
@@ -133,6 +204,7 @@ function home() {
         <div class="actions">
           <a class="btn primary" href="#/teorias">${c.homePrimary}</a>
           <a class="btn" href="#/acervo">${c.homeSecondary}</a>
+          <button class="btn" type="button" data-tour="start">${c.tourStart}</button>
         </div>
       </div>
       <figure>
@@ -180,6 +252,7 @@ function theoryHub(id) {
       </div>
       ${highlightBlock(main)}
       ${formulaBlock(main)}
+      ${termLinks(window.PAGE_TERMS[id])}
       <section class="section">
         <h2>${item.pubsTitle}</h2>
         <p class="muted">${item.pubsLead}</p>
@@ -234,6 +307,7 @@ function publication(id) {
       ${videoBlock(pub)}
       ${highlightBlock(pub)}
       ${formulaBlock(pub)}
+      ${termLinks(window.PAGE_TERMS[id] || window.PAGE_TERMS[pub.theory])}
       <div class="prose">
         ${pub.body.map((paragraph) => `<p>${paragraph}</p>`).join("")}
         <p class="limit">${pub.limit}</p>
@@ -301,6 +375,7 @@ function protocol() {
 function view() {
   const { page, id } = route();
   if (page === "teorias") return theories(id);
+  if (page === "glossario") return glossary(id);
   if (page === "acervo") return archive(id);
   if (page === "resultados") return results();
   if (page === "protocolo") return protocol();
@@ -311,8 +386,20 @@ function render(instant) {
   const { page } = route();
   nav.innerHTML = navHtml(page);
   const paint = () => {
-    stage.innerHTML = view();
+    stage.innerHTML = view() + tourBar();
     startReel();
+    const sim = stage.querySelector("#term-sim");
+    if (sim && window.startTermSim) window.startTermSim(sim.dataset.sim);
+    stage.querySelectorAll("[data-tour]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.tour === "start") tourIndex = 0;
+        if (btn.dataset.tour === "next") tourIndex = Math.min(TOUR.length - 1, tourIndex + 1);
+        if (btn.dataset.tour === "prev") tourIndex = Math.max(0, tourIndex - 1);
+        if (btn.dataset.tour === "end") tourIndex = -1;
+        if (tourIndex >= 0 && location.hash !== TOUR[tourIndex]) location.hash = TOUR[tourIndex];
+        else render(true);
+      });
+    });
     window.scrollTo({ top: 0, behavior: instant ? "auto" : "smooth" });
   };
   const existing = stage.querySelector(".page");

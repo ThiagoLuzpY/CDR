@@ -11,7 +11,7 @@ Este repositório reúne os documentos do projeto, o código da última validaç
 5. `Conditional EEG–QRNG Protocol Validation Of Core Distinguishability Relativity (CDR).pdf`
 6. `PODIUA - A Theory of Information as Ontological Ground - v1.1.pdf`
 
-O atlas em `atlas/index.html` apresenta PODIUA, TSQP e CDR em português e em inglês. P1 a P5 ficam dentro da TSQP, com o PDF principal. A CDR abre as três publicações. Cada publicação tem vídeo de simulação, pontos fortes, fórmulas e o PDF.
+O atlas em `atlas/index.html` apresenta PODIUA, TSQP e CDR em português e em inglês. P1 a P5 ficam dentro da TSQP, com o PDF principal. A CDR abre as três publicações. O glossário abre cada termo com foto, simulação, vídeo e legenda. Um tour percorre as páginas principais.
 
 ## O que já está no repositório
 
