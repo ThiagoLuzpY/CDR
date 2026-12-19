@@ -11,7 +11,7 @@ Este repositório reúne os documentos do projeto, o código da última validaç
 5. `Conditional EEG–QRNG Protocol Validation Of Core Distinguishability Relativity (CDR).pdf`
 6. `PODIUA - A Theory of Information as Ontological Ground - v1.1.pdf`
 
-O atlas em `atlas/index.html` resume essa ordem, as fórmulas e o que cada fase mostrou.
+O atlas em `atlas/index.html` apresenta cada teoria, o acervo dos documentos, os resultados e o protocolo, em português e em inglês.
 
 ## O que já está no repositório
 
