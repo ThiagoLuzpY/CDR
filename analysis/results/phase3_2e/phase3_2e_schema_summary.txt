@@ -1,0 +1,27 @@
+==============================================================================
+Phase III.2E — Schema Validation Summary
+==============================================================================
+
+status: schema_valid
+schema_valid: True
+protocol_only: False
+input_file: data\raw\phase3_2e\synchronized\phase3_2e_synchronized_input.csv
+input_exists: True
+n_rows: 27597
+n_columns: 40
+n_required_columns: 30
+n_missing_required_columns: 0
+n_optional_columns_present: 1
+n_failures: 0
+n_errors: 0
+n_warnings: 0
+can_proceed_to_sync_validation: True
+can_proceed_to_empirical_cdr: False
+
+interpretation:
+The synchronized input file satisfies the Phase III.2E schema contract. The next step is synchronization validation.
+
+error_count: 0
+warning_count: 0
+
+==============================================================================

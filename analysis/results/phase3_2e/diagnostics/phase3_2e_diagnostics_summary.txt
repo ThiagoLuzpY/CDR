@@ -1,0 +1,39 @@
+==============================================================================
+CDR Phase III.2E — Diagnostics Summary
+Primary lead / adaptive F7 / BIC-limited F8 / diagnostic F12
+==============================================================================
+status: primary_lead_bic_limited
+classification: surrogate_primary_localized_predictive_lead_bic_limited
+headline: A registered primary localized predictive lead was detected; only the current official global BIC gate remains unsatisfied.
+surrogate: True
+can_claim_empirical_cdr: False
+recommendation: Preserve the Phase III.2E v2 result as BIC-limited. A future v3 may prospectively re-evaluate F8 using effective sample size, effective complexity, state-density correction or subject-level selection, before any real-data analysis.
+
+Conditional
+------------------------------------------------------------------------------
+pair_rows: 84
+valid_rows: 84
+primary_rows: 42
+primary_positive_rows: 1
+exploratory_positive_rows: 0
+localized_predictive_support: True
+selected_primary_lead: {'window_seconds': '30', 'lag_windows': '5', 'lag_seconds': '150', 'lag_label': 'p5', 'lag_direction': 'future_target', 'alignment_scope': 'primary', 'family': 'QRNG_next', 'baseline_model': 'E2_QRNG_next_given_QRNG', 'augmented_model': 'E6_QRNG_next_given_QRNG_MCEEG', 'valid': 'True', 'primary': 'True', 'multichannel': 'True', 'baseline_eps_test': '0.0', 'augmented_eps_test': '1.0', 'conditional_lift': '1.0', 'baseline_ll_test': '-5735.436874371776', 'augmented_ll_test': '-5729.368356979312', 'll_improvement': '6.068517392463946', 'baseline_bic_test': '11488.915011937048', 'augmented_bic_test': '11621.108082700091', 'bic_improvement': '-132.19307076304358', 'baseline_aic_test': '11474.873748743552', 'augmented_aic_test': '11494.736713958624', 'aic_improvement': '-19.86296521507211', 'n_subjects_evaluated': '10', 'n_subjects_positive_lift': '1', 'fraction_positive_lift': '0.1', 'reason': 'ok'}
+F7: {'passed': True, 'n_subjects_evaluated': 10, 'n_subjects_positive_lift': 1, 'fraction_positive_lift': 0.1, 'required_positive_subjects': 1, 'required_positive_fraction': 0.1}
+F8: {'official_rule': 'bic_improvement >= 0', 'official_passed': False, 'bic_improvement': -132.19307076304358, 'aic_improvement': -19.86296521507211, 'heldout_ll_improvement': 6.068517392463946, 'does_not_negate_localized_structure': True, 'future_v3_review': {'prospective_only': True, 'preserve_current_v2_result': True, 'options': ['effective_sample_size_BIC', 'state_density_corrected_BIC', 'effective_complexity', 'subject_level_model_selection']}}
+
+Controls
+------------------------------------------------------------------------------
+status: controls_passed
+passed: True
+runs: 2268/2268
+failed_control_types: []
+
+Official gates
+------------------------------------------------------------------------------
+passed: ['F2', 'F3', 'F6', 'F7', 'F9', 'F10', 'F11', 'F12']
+failed: ['F8']
+warnings: []
+not_evaluated: ['F1', 'F5']
+
+future_v3_f8_review: {'allowed': True, 'prospective_only': True, 'must_precede_real_data_analysis': True, 'must_preserve_current_v2_result': True}
+==============================================================================

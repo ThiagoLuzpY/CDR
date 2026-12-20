@@ -1,0 +1,1514 @@
+{
+  "phase": "Phase III.2E",
+  "project_name": "Phase3.2-Regime-Lag-Conditional-EEG-RNG",
+  "module": "phase3_2e_diagnostics",
+  "diagnostics_version": "phase3_2e_diagnostics_v2_primary_lead_adaptive_f7_bic_limited_f12_diagnostic",
+  "created_at": "2026-06-09 11:51:33",
+  "config": {
+    "project_name": "Phase3.2-Regime-Lag-Conditional-EEG-RNG",
+    "phase_name": "Phase III.2E",
+    "phase_title": "Synchronized EEG–QRNG Protocol and Gate-Sensitivity Validation",
+    "version": "v1.1-phase3_2e_evidence_guided_surrogate_replication",
+    "protocol_status": "protocol_ready",
+    "empirical_execution_status": "surrogate_replication_ready",
+    "synchronized_input_csv": "data\\raw\\phase3_2e\\synchronized\\phase3_2e_synchronized_input.csv",
+    "allow_protocol_only_without_data": true,
+    "allow_synthetic_demo_data": true,
+    "require_real_synchronized_data_for_claim": true,
+    "required_schema_columns": [
+      "subject_id",
+      "session_id",
+      "window_id",
+      "window_start_utc",
+      "window_end_utc",
+      "eeg_timestamp_utc",
+      "qrng_timestamp_utc",
+      "sync_quality",
+      "clock_drift_ms",
+      "eeg_channel",
+      "eeg_delta_power",
+      "eeg_theta_power",
+      "eeg_alpha_power",
+      "eeg_beta_power",
+      "eeg_entropy",
+      "qrng_state",
+      "qrng_bit_balance",
+      "qrng_transition_rate",
+      "qrng_entropy",
+      "eeg_primary_channel",
+      "eeg_secondary_channel",
+      "eeg_primary_delta_power",
+      "eeg_primary_alpha_power",
+      "eeg_secondary_delta_power",
+      "eeg_secondary_alpha_power",
+      "interchannel_delta_ratio",
+      "interchannel_alpha_ratio",
+      "fronto_parietal_delta_shift",
+      "fronto_parietal_alpha_shift",
+      "cross_channel_corr"
+    ],
+    "optional_schema_columns": [
+      "eeg_gamma_power",
+      "eeg_hjorth_mobility",
+      "eeg_hjorth_complexity",
+      "eeg_line_length",
+      "eeg_signal_std",
+      "eeg_artifact_score",
+      "eeg_quality_score",
+      "qrng_run_length_mean",
+      "qrng_run_length_std",
+      "qrng_run_length_max",
+      "qrng_compressibility_proxy",
+      "qrng_surprise_index",
+      "qrng_transition_asymmetry",
+      "qrng_quality_score",
+      "sync_mode"
+    ],
+    "min_sync_quality": 0.95,
+    "max_clock_drift_ms": 50.0,
+    "max_timestamp_gap_ms": 250.0,
+    "accepted_sync_modes": [
+      "hardware_shared_clock",
+      "software_timestamp_aligned",
+      "posthoc_clock_drift_corrected",
+      "external_sync_marker"
+    ],
+    "rejected_sync_modes": [
+      "unknown_clock_relation",
+      "manual_alignment_without_log",
+      "random_pairing",
+      "posthoc_alignment_to_maximize_signal"
+    ],
+    "primary_eeg_channel": "EEG Fpz-Cz",
+    "secondary_eeg_channel": "EEG Pz-Oz",
+    "use_multichannel_eeg": true,
+    "primary_window_seconds": [
+      30,
+      60
+    ],
+    "secondary_window_seconds": [
+      5,
+      30,
+      60,
+      90
+    ],
+    "all_window_seconds": [
+      5,
+      30,
+      60,
+      90
+    ],
+    "primary_lags_windows": [
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "secondary_lags_windows": [],
+    "all_lags_windows": [
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "conditional_models": [
+      "E0_EEG_next_given_EEG",
+      "E1_EEG_next_given_EEG_QRNG",
+      "E2_QRNG_next_given_QRNG",
+      "E3_QRNG_next_given_QRNG_EEG",
+      "E4_MCEEG_next_given_MCEEG",
+      "E5_MCEEG_next_given_MCEEG_QRNG",
+      "E6_QRNG_next_given_QRNG_MCEEG"
+    ],
+    "primary_conditional_pairs": [
+      [
+        "E0_EEG_next_given_EEG",
+        "E1_EEG_next_given_EEG_QRNG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E3_QRNG_next_given_QRNG_EEG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E6_QRNG_next_given_QRNG_MCEEG"
+      ]
+    ],
+    "multichannel_conditional_pairs": [
+      [
+        "E4_MCEEG_next_given_MCEEG",
+        "E5_MCEEG_next_given_MCEEG_QRNG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E6_QRNG_next_given_QRNG_MCEEG"
+      ]
+    ],
+    "active_conditional_pairs": [
+      [
+        "E0_EEG_next_given_EEG",
+        "E1_EEG_next_given_EEG_QRNG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E3_QRNG_next_given_QRNG_EEG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E6_QRNG_next_given_QRNG_MCEEG"
+      ],
+      [
+        "E4_MCEEG_next_given_MCEEG",
+        "E5_MCEEG_next_given_MCEEG_QRNG"
+      ]
+    ],
+    "official_gates": [
+      "F2",
+      "F3",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "F11",
+      "F12"
+    ],
+    "gate_sensitivity_specs": [
+      "F7_official",
+      "F7_bootstrap",
+      "F7_weighted",
+      "F7_cluster",
+      "F7_LOSO",
+      "F8_BIC_official",
+      "F8_AIC_secondary",
+      "F8_heldout_LL",
+      "F8_cross_validated_LL",
+      "F8_state_density_corrected_BIC",
+      "F8_effective_complexity",
+      "F12_epsilon_grid_short",
+      "F12_epsilon_grid_medium",
+      "F12_epsilon_grid_full",
+      "F12_saturation_fraction"
+    ],
+    "control_types": [
+      "within_subject_qrng_shuffle",
+      "within_subject_eeg_shuffle",
+      "circular_qrng_shift",
+      "subject_mismatch",
+      "timestamp_jitter_control",
+      "phase_randomized_eeg_control",
+      "window_permutation_control",
+      "conditional_target_shuffle",
+      "sync_break_control"
+    ],
+    "required_control_types": [
+      "within_subject_qrng_shuffle",
+      "within_subject_eeg_shuffle",
+      "circular_qrng_shift",
+      "subject_mismatch",
+      "conditional_target_shuffle",
+      "sync_break_control"
+    ],
+    "n_controls": 12,
+    "eps_grid_short": [
+      0.0,
+      0.5
+    ],
+    "eps_grid_medium": [
+      0.0,
+      1.0
+    ],
+    "eps_grid_full": [
+      0.0,
+      2.0
+    ],
+    "eps_saturation_value": 2.0,
+    "eps_saturation_warning_fraction": 0.95,
+    "eps_moderate_upper_bound": 1.0,
+    "eps_auto_expand_enabled": true,
+    "eps_auto_expand_factor": 1.5,
+    "eps_auto_expand_max": 5.0,
+    "conditional_lift_min": 0.03,
+    "strong_eps_min": 0.07,
+    "subject_effect_fraction": 0.1,
+    "min_positive_subjects": 1,
+    "large_cohort_subject_fraction_min": 0.01,
+    "large_cohort_subject_fraction_max": 0.03,
+    "multiple_comparison_guard": true
+  },
+  "source_files": {
+    "sync_input": "data\\raw\\phase3_2e\\synchronized\\phase3_2e_synchronized_input.csv",
+    "schema_report": "results\\phase3_2e\\phase3_2e_schema_report.json",
+    "sync_report": "results\\phase3_2e\\phase3_2e_sync_report.json",
+    "loader_report": "results\\phase3_2e\\phase3_2e_loader_report.json",
+    "windows_report": "results\\phase3_2e\\phase3_2e_windows_report.json",
+    "features_report": "results\\phase3_2e\\phase3_2e_features_report.json",
+    "alignment_report": "results\\phase3_2e\\phase3_2e_alignment_report.json",
+    "conditional_report": "results\\phase3_2e\\phase3_2e_conditional_report.json",
+    "controls_json": "results\\phase3_2e\\phase3_2e_controls.json",
+    "gates_json": "results\\phase3_2e\\phase3_2e_gates.json",
+    "sensitivity_report": "results\\phase3_2e\\phase3_2e_gate_sensitivity_report.json",
+    "mc_guard": "results\\phase3_2e\\phase3_2e_multiple_comparison_guard.json",
+    "loaded": "data\\interim\\phase3_2e\\phase3_2e_loaded_synchronized_windows.csv",
+    "windows": "data\\interim\\phase3_2e\\phase3_2e_windows.csv",
+    "features": "data\\interim\\phase3_2e\\phase3_2e_features.csv",
+    "feature_specs": "data\\interim\\phase3_2e\\phase3_2e_feature_specs.json",
+    "alignment_inventory": "data\\interim\\phase3_2e\\phase3_2e_alignment_inventory.csv",
+    "pair_scores": "results\\phase3_2e\\phase3_2e_conditional_pair_scores.csv",
+    "model_scores": "results\\phase3_2e\\phase3_2e_conditional_model_scores.csv",
+    "control_runs": "results\\phase3_2e\\phase3_2e_control_runs.csv",
+    "control_pairs": "results\\phase3_2e\\phase3_2e_control_pair_scores.csv",
+    "metrics_table": "results\\phase3_2e\\phase3_2e_metrics_table.csv",
+    "f7": "results\\phase3_2e\\phase3_2e_f7_subject_sensitivity.csv",
+    "f8": "results\\phase3_2e\\phase3_2e_f8_complexity_sensitivity.csv",
+    "f12": "results\\phase3_2e\\phase3_2e_f12_epsilon_saturation_sensitivity.csv"
+  },
+  "file_status": {
+    "sync_input": {
+      "path": "data\\raw\\phase3_2e\\synchronized\\phase3_2e_synchronized_input.csv",
+      "exists": true,
+      "size_bytes": 23514699
+    },
+    "schema_report": {
+      "path": "results\\phase3_2e\\phase3_2e_schema_report.json",
+      "exists": true,
+      "size_bytes": 3517
+    },
+    "sync_report": {
+      "path": "results\\phase3_2e\\phase3_2e_sync_report.json",
+      "exists": true,
+      "size_bytes": 2805
+    },
+    "loader_report": {
+      "path": "results\\phase3_2e\\phase3_2e_loader_report.json",
+      "exists": true,
+      "size_bytes": 3299
+    },
+    "windows_report": {
+      "path": "results\\phase3_2e\\phase3_2e_windows_report.json",
+      "exists": true,
+      "size_bytes": 7764
+    },
+    "features_report": {
+      "path": "results\\phase3_2e\\phase3_2e_features_report.json",
+      "exists": true,
+      "size_bytes": 15979
+    },
+    "alignment_report": {
+      "path": "results\\phase3_2e\\phase3_2e_alignment_report.json",
+      "exists": true,
+      "size_bytes": 35678
+    },
+    "conditional_report": {
+      "path": "results\\phase3_2e\\phase3_2e_conditional_report.json",
+      "exists": true,
+      "size_bytes": 16203
+    },
+    "controls_json": {
+      "path": "results\\phase3_2e\\phase3_2e_controls.json",
+      "exists": true,
+      "size_bytes": 38990
+    },
+    "gates_json": {
+      "path": "results\\phase3_2e\\phase3_2e_gates.json",
+      "exists": true,
+      "size_bytes": 46306
+    },
+    "sensitivity_report": {
+      "path": "results\\phase3_2e\\phase3_2e_gate_sensitivity_report.json",
+      "exists": true,
+      "size_bytes": 18277
+    },
+    "mc_guard": {
+      "path": "results\\phase3_2e\\phase3_2e_multiple_comparison_guard.json",
+      "exists": true,
+      "size_bytes": 2227
+    },
+    "loaded": {
+      "path": "data\\interim\\phase3_2e\\phase3_2e_loaded_synchronized_windows.csv",
+      "exists": true,
+      "size_bytes": 27171470
+    },
+    "windows": {
+      "path": "data\\interim\\phase3_2e\\phase3_2e_windows.csv",
+      "exists": true,
+      "size_bytes": 54305531
+    },
+    "features": {
+      "path": "data\\interim\\phase3_2e\\phase3_2e_features.csv",
+      "exists": true,
+      "size_bytes": 63877197
+    },
+    "feature_specs": {
+      "path": "data\\interim\\phase3_2e\\phase3_2e_feature_specs.json",
+      "exists": true,
+      "size_bytes": 10239
+    },
+    "alignment_inventory": {
+      "path": "data\\interim\\phase3_2e\\phase3_2e_alignment_inventory.csv",
+      "exists": true,
+      "size_bytes": 6038
+    },
+    "pair_scores": {
+      "path": "results\\phase3_2e\\phase3_2e_conditional_pair_scores.csv",
+      "exists": true,
+      "size_bytes": 26514
+    },
+    "model_scores": {
+      "path": "results\\phase3_2e\\phase3_2e_conditional_model_scores.csv",
+      "exists": true,
+      "size_bytes": 53352
+    },
+    "control_runs": {
+      "path": "results\\phase3_2e\\phase3_2e_control_runs.csv",
+      "exists": true,
+      "size_bytes": 477756
+    },
+    "control_pairs": {
+      "path": "results\\phase3_2e\\phase3_2e_control_pair_scores.csv",
+      "exists": true,
+      "size_bytes": 3206394
+    },
+    "metrics_table": {
+      "path": "results\\phase3_2e\\phase3_2e_metrics_table.csv",
+      "exists": true,
+      "size_bytes": 5932
+    },
+    "f7": {
+      "path": "results\\phase3_2e\\phase3_2e_f7_subject_sensitivity.csv",
+      "exists": true,
+      "size_bytes": 701
+    },
+    "f8": {
+      "path": "results\\phase3_2e\\phase3_2e_f8_complexity_sensitivity.csv",
+      "exists": true,
+      "size_bytes": 1599
+    },
+    "f12": {
+      "path": "results\\phase3_2e\\phase3_2e_f12_epsilon_saturation_sensitivity.csv",
+      "exists": true,
+      "size_bytes": 4740
+    }
+  },
+  "stage_status": {
+    "schema": {
+      "available": true,
+      "status": "schema_valid"
+    },
+    "sync": {
+      "available": true,
+      "status": "sync_valid"
+    },
+    "loader": {
+      "available": true,
+      "status": "loaded_synchronized_data"
+    },
+    "windows": {
+      "available": true,
+      "status": "windows_ready"
+    },
+    "features": {
+      "available": true,
+      "status": "features_ready"
+    },
+    "alignment": {
+      "available": true,
+      "status": "alignment_ready"
+    },
+    "conditional": {
+      "available": true,
+      "status": "conditional_exploratory_leads"
+    },
+    "controls": {
+      "available": true,
+      "status": "controls_passed"
+    },
+    "gates": {
+      "available": true,
+      "status": "primary_lead_bic_limited"
+    },
+    "sensitivity": {
+      "available": true,
+      "status": "gate_sensitivity_completed"
+    }
+  },
+  "artifact_rows": {
+    "loaded": 27597,
+    "windows": 50590,
+    "features": 50590,
+    "alignment_inventory": 28,
+    "conditional_models": 147,
+    "conditional_pairs": 84,
+    "control_runs": 2268,
+    "control_pairs": 9072
+  },
+  "provenance": {
+    "source_class": "surrogate_synchronized_input",
+    "source_modes": [
+      "surrogate_from_phase3_2d"
+    ],
+    "surrogate_detected": true,
+    "require_real_synchronized_data_for_claim": true,
+    "can_claim_empirical_cdr": false,
+    "interpretation": "Surrogate synchronized input: valid for pipeline validation, but not for an empirical EEG–QRNG claim."
+  },
+  "feature_audit": {
+    "passed": true,
+    "windows_rows": 50590,
+    "features_rows": 50590,
+    "missing_identity_columns": [],
+    "interpretation": "Feature audit passed: rebuilt features match the current windows table."
+  },
+  "grid_audit": {
+    "available": true,
+    "valid_rows": 84,
+    "derived_primary_rows": 42,
+    "derived_exploratory_rows": 42,
+    "stored_primary_disagreements": 0,
+    "windows_found": [
+      30,
+      60,
+      90
+    ],
+    "lags_found": [
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "primary_windows": [
+      30,
+      60
+    ],
+    "primary_lags": [
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "primary_pairs": [
+      [
+        "E0_EEG_next_given_EEG",
+        "E1_EEG_next_given_EEG_QRNG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E3_QRNG_next_given_QRNG_EEG"
+      ],
+      [
+        "E2_QRNG_next_given_QRNG",
+        "E6_QRNG_next_given_QRNG_MCEEG"
+      ]
+    ]
+  },
+  "conditional_diagnostics": {
+    "status": "conditional_exploratory_leads",
+    "n_model_rows": 147,
+    "n_pair_rows": 84,
+    "n_valid_rows": 84,
+    "n_primary_rows": 42,
+    "n_positive_lift_rows": 1,
+    "n_primary_positive_lift_rows": 1,
+    "n_exploratory_positive_lift_rows": 0,
+    "n_official_strong_candidate_rows": 0,
+    "n_official_primary_strong_candidate_rows": 0,
+    "n_multichannel_rows": 42,
+    "n_multichannel_positive_lift_rows": 1,
+    "selected_primary_lead": {
+      "window_seconds": "30",
+      "lag_windows": "5",
+      "lag_seconds": "150",
+      "lag_label": "p5",
+      "lag_direction": "future_target",
+      "alignment_scope": "primary",
+      "family": "QRNG_next",
+      "baseline_model": "E2_QRNG_next_given_QRNG",
+      "augmented_model": "E6_QRNG_next_given_QRNG_MCEEG",
+      "valid": "True",
+      "primary": "True",
+      "multichannel": "True",
+      "baseline_eps_test": "0.0",
+      "augmented_eps_test": "1.0",
+      "conditional_lift": "1.0",
+      "baseline_ll_test": "-5735.436874371776",
+      "augmented_ll_test": "-5729.368356979312",
+      "ll_improvement": "6.068517392463946",
+      "baseline_bic_test": "11488.915011937048",
+      "augmented_bic_test": "11621.108082700091",
+      "bic_improvement": "-132.19307076304358",
+      "baseline_aic_test": "11474.873748743552",
+      "augmented_aic_test": "11494.736713958624",
+      "aic_improvement": "-19.86296521507211",
+      "n_subjects_evaluated": "10",
+      "n_subjects_positive_lift": "1",
+      "fraction_positive_lift": "0.1",
+      "reason": "ok"
+    },
+    "localized_predictive_support": true,
+    "f7_adaptive_subject_consistency": {
+      "passed": true,
+      "n_subjects_evaluated": 10,
+      "n_subjects_positive_lift": 1,
+      "fraction_positive_lift": 0.1,
+      "required_positive_subjects": 1,
+      "required_positive_fraction": 0.1
+    },
+    "f8_complexity_interpretation": {
+      "official_rule": "bic_improvement >= 0",
+      "official_passed": false,
+      "bic_improvement": -132.19307076304358,
+      "aic_improvement": -19.86296521507211,
+      "heldout_ll_improvement": 6.068517392463946,
+      "does_not_negate_localized_structure": true,
+      "future_v3_review": {
+        "prospective_only": true,
+        "preserve_current_v2_result": true,
+        "options": [
+          "effective_sample_size_BIC",
+          "state_density_corrected_BIC",
+          "effective_complexity",
+          "subject_level_model_selection"
+        ]
+      }
+    },
+    "model_saturation": {
+      "available": true,
+      "epsilon_column_used": "eps_test",
+      "eps_saturation_value": 2.0,
+      "eps_saturation_warning_fraction": 0.95,
+      "n_model_rows": 147,
+      "n_saturated_rows": 0,
+      "saturation_fraction": 0.0,
+      "warning": false,
+      "diagnostic_only": true
+    },
+    "pair_saturation": {
+      "available": true,
+      "eps_saturation_value": 2.0,
+      "eps_saturation_warning_fraction": 0.95,
+      "n_valid_pair_rows": 84,
+      "n_either_saturated_rows": 0,
+      "either_saturation_fraction": 0.0,
+      "warning": false,
+      "diagnostic_only": true
+    },
+    "interpretation": "Registered primary localized predictive support is present, but the current official global BIC gate is not satisfied."
+  },
+  "control_diagnostics": {
+    "status": "controls_passed",
+    "passed": true,
+    "n_control_runs": 2268,
+    "n_valid_control_runs": 2268,
+    "n_control_types": 9,
+    "failed_control_types": [],
+    "required_control_types": [
+      "within_subject_qrng_shuffle",
+      "within_subject_eeg_shuffle",
+      "circular_qrng_shift",
+      "subject_mismatch",
+      "conditional_target_shuffle",
+      "sync_break_control"
+    ],
+    "control_subject_fraction_threshold": 0.6,
+    "discovery_subject_effect_fraction": 0.1,
+    "control_breakdown": [
+      {
+        "control_type": "circular_qrng_shift",
+        "n_runs": 252,
+        "n_valid_runs": 252,
+        "median_max_baseline_eps_test": 1.0,
+        "median_max_augmented_eps_test": 0.0,
+        "mean_max_augmented_eps_test": 0.3134920634920635,
+        "max_augmented_eps_test": 1.0,
+        "median_max_conditional_lift": 0.0,
+        "mean_max_conditional_lift": 0.10325396825396825,
+        "max_conditional_lift": 1.0,
+        "max_primary_conditional_lift": 1.0,
+        "max_exploratory_conditional_lift": 1.0,
+        "median_max_bic_improvement": -140.34029524340713,
+        "max_bic_improvement": -91.53528550919371,
+        "median_max_ll_improvement": -1.9180593018227228,
+        "max_ll_improvement": 17.62783072450361,
+        "median_eps_saturation_fraction": 0.0,
+        "max_eps_saturation_fraction": 0.0,
+        "total_pair_rows": 1008,
+        "total_primary_pair_rows": 504,
+        "total_exploratory_pair_rows": 504,
+        "total_positive_lift_rows": 36,
+        "total_primary_positive_lift_rows": 9,
+        "total_exploratory_positive_lift_rows": 27,
+        "total_multichannel_pair_rows": 504,
+        "total_multichannel_positive_lift_rows": 23,
+        "total_multichannel_strong_candidate_rows": 0,
+        "fraction_runs_below_control_tol": 0.8968253968253969,
+        "fraction_runs_collapsed_overall": 0.8968253968253969,
+        "control_tol": 0.05,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "control_type": "conditional_target_shuffle",
+        "n_runs": 252,
+        "n_valid_runs": 252,
+        "median_max_baseline_eps_test": 1.0,
+        "median_max_augmented_eps_test": 0.0,
+        "mean_max_augmented_eps_test": 0.239484126984127,
+        "max_augmented_eps_test": 1.08,
+        "median_max_conditional_lift": 0.0,
+        "mean_max_conditional_lift": 0.03674603174603174,
+        "max_conditional_lift": 1.0,
+        "max_primary_conditional_lift": 1.0,
+        "max_exploratory_conditional_lift": 1.0,
+        "median_max_bic_improvement": -140.6966868805216,
+        "max_bic_improvement": -124.67797890814744,
+        "median_max_ll_improvement": -2.9337219026576804,
+        "max_ll_improvement": 3.641842674412146,
+        "median_eps_saturation_fraction": 0.0,
+        "max_eps_saturation_fraction": 0.0,
+        "total_pair_rows": 1008,
+        "total_primary_pair_rows": 504,
+        "total_exploratory_pair_rows": 504,
+        "total_positive_lift_rows": 24,
+        "total_primary_positive_lift_rows": 18,
+        "total_exploratory_positive_lift_rows": 6,
+        "total_multichannel_pair_rows": 504,
+        "total_multichannel_positive_lift_rows": 10,
+        "total_multichannel_strong_candidate_rows": 0,
+        "fraction_runs_below_control_tol": 0.9365079365079365,
+        "fraction_runs_collapsed_overall": 0.9365079365079365,
+        "control_tol": 0.05,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "control_type": "phase_randomized_eeg_control",
+        "n_runs": 252,
+        "n_valid_runs": 252,
+        "median_max_baseline_eps_test": 1.0,
+        "median_max_augmented_eps_test": 0.0,
+        "mean_max_augmented_eps_test": 0.31746031746031744,
+        "max_augmented_eps_test": 1.0,
+        "median_max_conditional_lift": 0.0,
+        "mean_max_conditional_lift": 0.031746031746031744,
+        "max_conditional_lift": 1.0,
+        "max_primary_conditional_lift": 1.0,
+        "max_exploratory_conditional_lift": 0.0,
+        "median_max_bic_improvement": -140.5699769395801,
+        "max_bic_improvement": -123.50908371783726,
+        "median_max_ll_improvement": -2.9534859308926116,
+        "max_ll_improvement": 17.307728329432393,
+        "median_eps_saturation_fraction": 0.0,
+        "max_eps_saturation_fraction": 0.0,
+        "total_pair_rows": 1008,
+        "total_primary_pair_rows": 504,
+        "total_exploratory_pair_rows": 504,
+        "total_positive_lift_rows": 9,
+        "total_primary_positive_lift_rows": 9,
+        "total_exploratory_positive_lift_rows": 0,
+        "total_multichannel_pair_rows": 504,
+        "total_multichannel_positive_lift_rows": 6,
+        "total_multichannel_strong_candidate_rows": 0,
+        "fraction_runs_below_control_tol": 0.9523809523809523,
+        "fraction_runs_collapsed_overall": 0.9523809523809523,
+        "control_tol": 0.05,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "control_type": "subject_mismatch",
+        "n_runs": 252,
+        "n_valid_runs": 252,
+        "median_max_baseline_eps_test": 1.0,
+        "median_max_augmented_eps_test": 0.0,
+        "mean_max_augmented_eps_test": 0.32142857142857145,
+        "max_augmented_eps_test": 1.0,
+        "median_max_conditional_lift": 0.0,
+        "mean_max_conditional_lift": 0.09523809523809523,
+        "max_conditional_lift": 1.0,
+        "max_primary_conditional_lift": 1.0,
+        "max_exploratory_conditional_lift": 1.0,
+        "median_max_bic_improvement": -139.46110759607882,
+        "max_bic_improvement": 394.2100446419663,
+        "median_max_ll_improvement": -1.846992455704708,
+        "max_ll_improvement": 269.2826377598685,
+        "median_eps_saturation_fraction": 0.0,
+        "max_eps_saturation_fraction": 0.0,
+        "total_pair_rows": 1008,
+        "total_primary_pair_rows": 504,
+        "total_exploratory_pair_rows": 504,
+        "total_positive_lift_rows": 28,
+        "total_primary_positive_lift_rows": 12,
+        "total_exploratory_positive_lift_rows": 16,
+        "total_multichannel_pair_rows": 504,
+        "total_multichannel_positive_lift_rows": 21,
+        "total_multichannel_strong_candidate_rows": 0,
+        "fraction_runs_below_control_tol": 0.8849206349206349,
+        "fraction_runs_collapsed_overall": 0.8849206349206349,
+        "control_tol": 0.05,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "control_type": "sync_break_control",
+        "n_runs": 252,
+        "n_valid_runs": 252,
+        "median_max_baseline_eps_test": 1.0,
+        "median_max_augmented_eps_test": 0.0,
+        "mean_max_augmented_eps_test": 0.19047619047619047,
+        "max_augmented_eps_test": 1.0,
+        "median_max_conditional_lift": 0.0,
+        "mean_max_conditional_lift": 0.0,
+        "max_conditional_lift": 0.0,
+        "max_primary_conditional_lift": 0.0,
+        "max_exploratory_conditional_lift": 0.0,
+        "median_max_bic_improvement": -144.94961360829802,
+        "max_bic_improvement": -126.80253949920716,
+        "median_max_ll_improvement": -4.133126570229479,
+        "max_ll_improvement": 1.3333345289993304,
+        "median_eps_saturation_fraction": 0.0,
+        "max_eps_saturation_fraction": 0.0,
+        "total_pair_rows": 1008,
+        "total_primary_pair_rows": 504,
+        "total_exploratory_pair_rows": 504,
+        "total_positive_lift_rows": 0,
+        "total_primary_positive_lift_rows": 0,
+        "total_exploratory_positive_lift_rows": 0,
+        "total_multichannel_pair_rows": 504,
+        "total_multichannel_positive_lift_rows": 0,
+        "total_multichannel_strong_candidate_rows": 0,
+        "fraction_runs_below_control_tol": 1.0,
+        "fraction_runs_collapsed_overall": 1.0,
+        "control_tol": 0.05,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "control_type": "timestamp_jitter_control",
+        "n_runs": 252,
+        "n_valid_runs": 252,
+        "median_max_baseline_eps_test": 1.0,
+        "median_max_augmented_eps_test": 0.0,
+        "mean_max_augmented_eps_test": 0.09523809523809523,
+        "max_augmented_eps_test": 1.0,
+        "median_max_conditional_lift": 0.0,
+        "mean_max_conditional_lift": 0.0,
+        "max_conditional_lift": 0.0,
+        "max_primary_conditional_lift": 0.0,
+        "max_exploratory_conditional_lift": 0.0,
+        "median_max_bic_improvement": -139.58669021962942,
+        "max_bic_improvement": -124.56529571327428,
+        "median_max_ll_improvement": -0.4913329013470502,
+        "max_ll_improvement": 4.965471802059255,
+        "median_eps_saturation_fraction": 0.0,
+        "max_eps_saturation_fraction": 0.0,
+        "total_pair_rows": 1008,
+        "total_primary_pair_rows": 504,
+        "total_exploratory_pair_rows": 504,
+        "total_positive_lift_rows": 0,
+        "total_primary_positive_lift_rows": 0,
+        "total_exploratory_positive_lift_rows": 0,
+        "total_multichannel_pair_rows": 504,
+        "total_multichannel_positive_lift_rows": 0,
+        "total_multichannel_strong_candidate_rows": 0,
+        "fraction_runs_below_control_tol": 1.0,
+        "fraction_runs_collapsed_overall": 1.0,
+        "control_tol": 0.05,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "control_type": "window_permutation_control",
+        "n_runs": 252,
+        "n_valid_runs": 252,
+        "median_max_baseline_eps_test": 1.0,
+        "median_max_augmented_eps_test": 0.0,
+        "mean_max_augmented_eps_test": 0.21123015873015874,
+        "max_augmented_eps_test": 1.09,
+        "median_max_conditional_lift": 0.0,
+        "mean_max_conditional_lift": 0.036190476190476197,
+        "max_conditional_lift": 1.0,
+        "max_primary_conditional_lift": 1.0,
+        "max_exploratory_conditional_lift": 1.0,
+        "median_max_bic_improvement": -141.87642077711712,
+        "max_bic_improvement": -119.3136182621297,
+        "median_max_ll_improvement": -3.3272768030107045,
+        "max_ll_improvement": 4.004624063401934,
+        "median_eps_saturation_fraction": 0.0,
+        "max_eps_saturation_fraction": 0.0,
+        "total_pair_rows": 1008,
+        "total_primary_pair_rows": 504,
+        "total_exploratory_pair_rows": 504,
+        "total_positive_lift_rows": 23,
+        "total_primary_positive_lift_rows": 14,
+        "total_exploratory_positive_lift_rows": 9,
+        "total_multichannel_pair_rows": 504,
+        "total_multichannel_positive_lift_rows": 7,
+        "total_multichannel_strong_candidate_rows": 0,
+        "fraction_runs_below_control_tol": 0.9246031746031746,
+        "fraction_runs_collapsed_overall": 0.9246031746031746,
+        "control_tol": 0.05,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "control_type": "within_subject_eeg_shuffle",
+        "n_runs": 252,
+        "n_valid_runs": 252,
+        "median_max_baseline_eps_test": 1.0,
+        "median_max_augmented_eps_test": 0.0,
+        "mean_max_augmented_eps_test": 0.32936507936507936,
+        "max_augmented_eps_test": 1.0,
+        "median_max_conditional_lift": 0.0,
+        "mean_max_conditional_lift": 0.03968253968253968,
+        "max_conditional_lift": 1.0,
+        "max_primary_conditional_lift": 1.0,
+        "max_exploratory_conditional_lift": 1.0,
+        "median_max_bic_improvement": -139.6986294830981,
+        "max_bic_improvement": -123.0321906847348,
+        "median_max_ll_improvement": -2.311521025091224,
+        "max_ll_improvement": 2.6929727423148506,
+        "median_eps_saturation_fraction": 0.0,
+        "max_eps_saturation_fraction": 0.0,
+        "total_pair_rows": 1008,
+        "total_primary_pair_rows": 504,
+        "total_exploratory_pair_rows": 504,
+        "total_positive_lift_rows": 10,
+        "total_primary_positive_lift_rows": 8,
+        "total_exploratory_positive_lift_rows": 2,
+        "total_multichannel_pair_rows": 504,
+        "total_multichannel_positive_lift_rows": 6,
+        "total_multichannel_strong_candidate_rows": 0,
+        "fraction_runs_below_control_tol": 0.9603174603174603,
+        "fraction_runs_collapsed_overall": 0.9603174603174603,
+        "control_tol": 0.05,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "control_type": "within_subject_qrng_shuffle",
+        "n_runs": 252,
+        "n_valid_runs": 252,
+        "median_max_baseline_eps_test": 1.0,
+        "median_max_augmented_eps_test": 0.0,
+        "mean_max_augmented_eps_test": 0.3412698412698413,
+        "max_augmented_eps_test": 1.0,
+        "median_max_conditional_lift": 0.0,
+        "mean_max_conditional_lift": 0.09523809523809523,
+        "max_conditional_lift": 1.0,
+        "max_primary_conditional_lift": 1.0,
+        "max_exploratory_conditional_lift": 1.0,
+        "median_max_bic_improvement": -140.5577028285652,
+        "max_bic_improvement": -119.34129475256486,
+        "median_max_ll_improvement": -1.854109808579551,
+        "max_ll_improvement": 13.451109972200356,
+        "median_eps_saturation_fraction": 0.0,
+        "max_eps_saturation_fraction": 0.0,
+        "total_pair_rows": 1008,
+        "total_primary_pair_rows": 504,
+        "total_exploratory_pair_rows": 504,
+        "total_positive_lift_rows": 29,
+        "total_primary_positive_lift_rows": 10,
+        "total_exploratory_positive_lift_rows": 19,
+        "total_multichannel_pair_rows": 504,
+        "total_multichannel_positive_lift_rows": 20,
+        "total_multichannel_strong_candidate_rows": 0,
+        "fraction_runs_below_control_tol": 0.9047619047619048,
+        "fraction_runs_collapsed_overall": 0.9047619047619048,
+        "control_tol": 0.05,
+        "passed": true,
+        "reason": "ok"
+      }
+    ],
+    "interpretation": "All required negative controls passed under the corrected control-specific classification."
+  },
+  "gates_diagnostics": {
+    "status": "primary_lead_bic_limited",
+    "can_claim_empirical_cdr": false,
+    "passed_gates": [
+      "F2",
+      "F3",
+      "F6",
+      "F7",
+      "F9",
+      "F10",
+      "F11",
+      "F12"
+    ],
+    "failed_gates": [
+      "F8"
+    ],
+    "warning_gates": [],
+    "not_evaluated_gates": [
+      "F1",
+      "F5"
+    ],
+    "gates": [
+      {
+        "gate": "F1",
+        "name": "Injection recovery",
+        "passed": false,
+        "status": "NOT_EVALUATED",
+        "value": 0.0,
+        "threshold": 0.05,
+        "reason": "not_evaluated_in_metrics; reserved for runner-level injection test",
+        "details": {}
+      },
+      {
+        "gate": "F2",
+        "name": "Controls collapse",
+        "passed": true,
+        "status": "PASS",
+        "value": 0.8849206349206349,
+        "threshold": 0.75,
+        "reason": "ok",
+        "details": {
+          "failed_control_types": [],
+          "required_control_types": [
+            "conditional_target_shuffle",
+            "within_subject_eeg_shuffle",
+            "within_subject_qrng_shuffle",
+            "circular_qrng_shift",
+            "subject_mismatch",
+            "sync_break_control"
+          ],
+          "control_subject_fraction_threshold": 0.6,
+          "discovery_subject_effect_fraction": 0.1
+        }
+      },
+      {
+        "gate": "F3",
+        "name": "Holdout generalization",
+        "passed": true,
+        "status": "PASS",
+        "value": 6.068517392463946,
+        "threshold": 0.0,
+        "reason": "ok",
+        "details": {
+          "selected_primary_lead": {
+            "window_seconds": "30",
+            "lag_windows": "5",
+            "lag_seconds": "150",
+            "lag_label": "p5",
+            "lag_direction": "future_target",
+            "alignment_scope": "primary",
+            "family": "QRNG_next",
+            "baseline_model": "E2_QRNG_next_given_QRNG",
+            "augmented_model": "E6_QRNG_next_given_QRNG_MCEEG",
+            "valid": "True",
+            "primary": "True",
+            "multichannel": "True",
+            "baseline_eps_test": "0.0",
+            "augmented_eps_test": "1.0",
+            "conditional_lift": "1.0",
+            "baseline_ll_test": "-5735.436874371776",
+            "augmented_ll_test": "-5729.368356979312",
+            "ll_improvement": "6.068517392463946",
+            "baseline_bic_test": "11488.915011937048",
+            "augmented_bic_test": "11621.108082700091",
+            "bic_improvement": "-132.19307076304358",
+            "baseline_aic_test": "11474.873748743552",
+            "augmented_aic_test": "11494.736713958624",
+            "aic_improvement": "-19.86296521507211",
+            "n_subjects_evaluated": "10",
+            "n_subjects_positive_lift": "1",
+            "fraction_positive_lift": "0.1",
+            "reason": "ok"
+          }
+        }
+      },
+      {
+        "gate": "F5",
+        "name": "Sensitivity stability",
+        "passed": false,
+        "status": "NOT_EVALUATED",
+        "value": 0.0,
+        "threshold": 0.12,
+        "reason": "not_evaluated_in_metrics; use phase3_2e_gate_sensitivity.py",
+        "details": {}
+      },
+      {
+        "gate": "F6",
+        "name": "Conditional lift",
+        "passed": true,
+        "status": "PASS",
+        "value": 1.0,
+        "threshold": 0.03,
+        "reason": "ok",
+        "details": {
+          "selected_primary_lead": {
+            "window_seconds": "30",
+            "lag_windows": "5",
+            "lag_seconds": "150",
+            "lag_label": "p5",
+            "lag_direction": "future_target",
+            "alignment_scope": "primary",
+            "family": "QRNG_next",
+            "baseline_model": "E2_QRNG_next_given_QRNG",
+            "augmented_model": "E6_QRNG_next_given_QRNG_MCEEG",
+            "valid": "True",
+            "primary": "True",
+            "multichannel": "True",
+            "baseline_eps_test": "0.0",
+            "augmented_eps_test": "1.0",
+            "conditional_lift": "1.0",
+            "baseline_ll_test": "-5735.436874371776",
+            "augmented_ll_test": "-5729.368356979312",
+            "ll_improvement": "6.068517392463946",
+            "baseline_bic_test": "11488.915011937048",
+            "augmented_bic_test": "11621.108082700091",
+            "bic_improvement": "-132.19307076304358",
+            "baseline_aic_test": "11474.873748743552",
+            "augmented_aic_test": "11494.736713958624",
+            "aic_improvement": "-19.86296521507211",
+            "n_subjects_evaluated": "10",
+            "n_subjects_positive_lift": "1",
+            "fraction_positive_lift": "0.1",
+            "reason": "ok"
+          },
+          "augmented_eps_test": 1.0
+        }
+      },
+      {
+        "gate": "F7",
+        "name": "Adaptive subject consistency",
+        "passed": true,
+        "status": "PASS",
+        "value": 0.1,
+        "threshold": 0.1,
+        "reason": "ok",
+        "details": {
+          "selected_primary_lead": {
+            "window_seconds": "30",
+            "lag_windows": "5",
+            "lag_seconds": "150",
+            "lag_label": "p5",
+            "lag_direction": "future_target",
+            "alignment_scope": "primary",
+            "family": "QRNG_next",
+            "baseline_model": "E2_QRNG_next_given_QRNG",
+            "augmented_model": "E6_QRNG_next_given_QRNG_MCEEG",
+            "valid": "True",
+            "primary": "True",
+            "multichannel": "True",
+            "baseline_eps_test": "0.0",
+            "augmented_eps_test": "1.0",
+            "conditional_lift": "1.0",
+            "baseline_ll_test": "-5735.436874371776",
+            "augmented_ll_test": "-5729.368356979312",
+            "ll_improvement": "6.068517392463946",
+            "baseline_bic_test": "11488.915011937048",
+            "augmented_bic_test": "11621.108082700091",
+            "bic_improvement": "-132.19307076304358",
+            "baseline_aic_test": "11474.873748743552",
+            "augmented_aic_test": "11494.736713958624",
+            "aic_improvement": "-19.86296521507211",
+            "n_subjects_evaluated": "10",
+            "n_subjects_positive_lift": "1",
+            "fraction_positive_lift": "0.1",
+            "reason": "ok"
+          },
+          "passed": true,
+          "n_subjects_evaluated": 10,
+          "n_subjects_positive_lift": 1,
+          "fraction_positive_lift": 0.1,
+          "required_positive_subjects": 1,
+          "required_positive_fraction": 0.1
+        }
+      },
+      {
+        "gate": "F8",
+        "name": "Complexity penalty / BIC",
+        "passed": false,
+        "status": "FAIL",
+        "value": -132.19307076304358,
+        "threshold": 0.0,
+        "reason": "primary_lead_not_favored_by_official_BIC",
+        "details": {
+          "selected_primary_lead": {
+            "window_seconds": "30",
+            "lag_windows": "5",
+            "lag_seconds": "150",
+            "lag_label": "p5",
+            "lag_direction": "future_target",
+            "alignment_scope": "primary",
+            "family": "QRNG_next",
+            "baseline_model": "E2_QRNG_next_given_QRNG",
+            "augmented_model": "E6_QRNG_next_given_QRNG_MCEEG",
+            "valid": "True",
+            "primary": "True",
+            "multichannel": "True",
+            "baseline_eps_test": "0.0",
+            "augmented_eps_test": "1.0",
+            "conditional_lift": "1.0",
+            "baseline_ll_test": "-5735.436874371776",
+            "augmented_ll_test": "-5729.368356979312",
+            "ll_improvement": "6.068517392463946",
+            "baseline_bic_test": "11488.915011937048",
+            "augmented_bic_test": "11621.108082700091",
+            "bic_improvement": "-132.19307076304358",
+            "baseline_aic_test": "11474.873748743552",
+            "augmented_aic_test": "11494.736713958624",
+            "aic_improvement": "-19.86296521507211",
+            "n_subjects_evaluated": "10",
+            "n_subjects_positive_lift": "1",
+            "fraction_positive_lift": "0.1",
+            "reason": "ok"
+          },
+          "ll_improvement": 6.068517392463946,
+          "aic_improvement": -19.86296521507211,
+          "next_module": "phase3_2e_gate_sensitivity.py"
+        }
+      },
+      {
+        "gate": "F9",
+        "name": "Registered lag localization",
+        "passed": true,
+        "status": "PASS",
+        "value": 1.0,
+        "threshold": 1.0,
+        "reason": "ok",
+        "details": {
+          "selected_lag": 5,
+          "primary_lags": [
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      },
+      {
+        "gate": "F10",
+        "name": "Registered window localization",
+        "passed": true,
+        "status": "PASS",
+        "value": 1.0,
+        "threshold": 0.03,
+        "reason": "ok",
+        "details": {
+          "selected_window": 30,
+          "primary_windows": [
+            30,
+            60
+          ]
+        }
+      },
+      {
+        "gate": "F11",
+        "name": "Registration-based multiple-comparison guard",
+        "passed": true,
+        "status": "PASS",
+        "value": 1.0,
+        "threshold": 1.0,
+        "reason": "ok",
+        "details": {
+          "n_valid_tests": 84,
+          "n_positive_tests": 1,
+          "n_primary_positive_tests": 1
+        }
+      },
+      {
+        "gate": "F12",
+        "name": "Epsilon saturation diagnostic",
+        "passed": true,
+        "status": "PASS",
+        "value": 0.0,
+        "threshold": 0.95,
+        "reason": "ok",
+        "details": {
+          "model": {
+            "available": true,
+            "epsilon_column_used": "eps_test",
+            "eps_saturation_value": 2.0,
+            "eps_saturation_warning_fraction": 0.95,
+            "n_model_rows": 147,
+            "n_saturated_rows": 0,
+            "saturation_fraction": 0.0,
+            "warning": false,
+            "diagnostic_only": true
+          },
+          "pair": {
+            "available": true,
+            "eps_saturation_value": 2.0,
+            "eps_saturation_warning_fraction": 0.95,
+            "n_valid_pair_rows": 84,
+            "n_either_saturated_rows": 0,
+            "either_saturation_fraction": 0.0,
+            "warning": false,
+            "diagnostic_only": true
+          },
+          "diagnostic_only": true
+        }
+      }
+    ]
+  },
+  "gate_sensitivity_diagnostics": {
+    "available": true,
+    "status": "gate_sensitivity_completed",
+    "official_gate_statuses": {
+      "F7": "PASS",
+      "F8": "FAIL",
+      "F12": "PASS"
+    },
+    "f7_subject_consistency": {
+      "available": true,
+      "reason": "ok",
+      "selected_primary_lead": {
+        "window_seconds": "30",
+        "lag_windows": "5",
+        "lag_seconds": "150",
+        "lag_label": "p5",
+        "lag_direction": "future_target",
+        "alignment_scope": "primary",
+        "family": "QRNG_next",
+        "baseline_model": "E2_QRNG_next_given_QRNG",
+        "augmented_model": "E6_QRNG_next_given_QRNG_MCEEG",
+        "valid": "True",
+        "primary": "True",
+        "multichannel": "True",
+        "baseline_eps_test": "0.0",
+        "augmented_eps_test": "1.0",
+        "conditional_lift": "1.0",
+        "baseline_ll_test": "-5735.436874371776",
+        "augmented_ll_test": "-5729.368356979312",
+        "ll_improvement": "6.068517392463946",
+        "baseline_bic_test": "11488.915011937048",
+        "augmented_bic_test": "11621.108082700091",
+        "bic_improvement": "-132.19307076304358",
+        "baseline_aic_test": "11474.873748743552",
+        "augmented_aic_test": "11494.736713958624",
+        "aic_improvement": "-19.86296521507211",
+        "n_subjects_evaluated": "10",
+        "n_subjects_positive_lift": "1",
+        "fraction_positive_lift": "0.1",
+        "reason": "ok"
+      },
+      "n_subjects_evaluated": 10,
+      "n_subjects_positive_lift": 1,
+      "observed_fraction_positive_lift": 0.1,
+      "official_required_subjects": 1,
+      "official_required_fraction": 0.1,
+      "official_passed_by_data": true,
+      "fraction_distance_to_official": 0.0,
+      "subject_count_distance_to_official": 0,
+      "strictest_fraction_passed": 0.1,
+      "strictest_subject_count_passed": 1,
+      "interpretation": "The selected primary lead satisfies the adaptive F7 rule."
+    },
+    "f8_complexity_penalty": {
+      "available": true,
+      "reason": "ok",
+      "selected_primary_lead": {
+        "window_seconds": "30",
+        "lag_windows": "5",
+        "lag_seconds": "150",
+        "lag_label": "p5",
+        "lag_direction": "future_target",
+        "alignment_scope": "primary",
+        "family": "QRNG_next",
+        "baseline_model": "E2_QRNG_next_given_QRNG",
+        "augmented_model": "E6_QRNG_next_given_QRNG_MCEEG",
+        "valid": "True",
+        "primary": "True",
+        "multichannel": "True",
+        "baseline_eps_test": "0.0",
+        "augmented_eps_test": "1.0",
+        "conditional_lift": "1.0",
+        "baseline_ll_test": "-5735.436874371776",
+        "augmented_ll_test": "-5729.368356979312",
+        "ll_improvement": "6.068517392463946",
+        "baseline_bic_test": "11488.915011937048",
+        "augmented_bic_test": "11621.108082700091",
+        "bic_improvement": "-132.19307076304358",
+        "baseline_aic_test": "11474.873748743552",
+        "augmented_aic_test": "11494.736713958624",
+        "aic_improvement": "-19.86296521507211",
+        "n_subjects_evaluated": "10",
+        "n_subjects_positive_lift": "1",
+        "fraction_positive_lift": "0.1",
+        "reason": "ok"
+      },
+      "official_threshold": 0.0,
+      "official_bic_improvement": -132.19307076304358,
+      "official_passed_by_data": false,
+      "distance_to_official_threshold": -132.19307076304358,
+      "aic_improvement": -19.86296521507211,
+      "heldout_ll_improvement": 6.068517392463946,
+      "aic_positive": false,
+      "heldout_ll_positive": true,
+      "observed_complexity_penalty": 144.33010554797147,
+      "critical_complexity_penalty_scale": 0.08409219087624006,
+      "baseline_n_params": 2,
+      "augmented_n_params": 18,
+      "parameter_delta": 16,
+      "baseline_n_test": 8272,
+      "augmented_n_test": 8272,
+      "baseline_model_score": {
+        "model": "E2_QRNG_next_given_QRNG",
+        "label": "QRNG self-transition baseline",
+        "family": "QRNG_next",
+        "window_seconds": "30",
+        "lag_windows": "5",
+        "lag_seconds": "150",
+        "lag_label": "p5",
+        "lag_direction": "future_target",
+        "alignment_scope": "primary",
+        "valid": "True",
+        "primary": "True",
+        "multichannel": "False",
+        "n_rows_total": "27597",
+        "n_rows_model": "27547",
+        "n_ref": "13770",
+        "n_calib": "5505",
+        "n_test": "8272",
+        "n_current_states": "2",
+        "n_target_states": "2",
+        "n_params": "2",
+        "eps_train": "0.0",
+        "eps_calib": "1.0",
+        "eps_candidate": "1.0",
+        "eps_test": "0.0",
+        "eps_saturated": "False",
+        "ll_train": "-9543.75914366742",
+        "ll_calib": "-3815.1866899023576",
+        "ll_calib_eps0": "-3816.511362097163",
+        "ll_calib_gain_from_eps": "1.3246721948053164",
+        "ll_test": "-5735.436874371776",
+        "ll_test_eps0": "-5735.436874371776",
+        "ll_test_gain_from_eps": "0.0",
+        "bic_test": "11488.915011937048",
+        "aic_test": "11474.873748743552",
+        "transitions_per_current_state": "6885.0",
+        "reason": "ok"
+      },
+      "augmented_model_score": {
+        "model": "E6_QRNG_next_given_QRNG_MCEEG",
+        "label": "QRNG transition conditioned by multichannel EEG",
+        "family": "QRNG_next",
+        "window_seconds": "30",
+        "lag_windows": "5",
+        "lag_seconds": "150",
+        "lag_label": "p5",
+        "lag_direction": "future_target",
+        "alignment_scope": "primary",
+        "valid": "True",
+        "primary": "True",
+        "multichannel": "True",
+        "n_rows_total": "27597",
+        "n_rows_model": "27547",
+        "n_ref": "13770",
+        "n_calib": "5505",
+        "n_test": "8272",
+        "n_current_states": "18",
+        "n_target_states": "2",
+        "n_params": "18",
+        "eps_train": "0.0",
+        "eps_calib": "1.0",
+        "eps_candidate": "1.0",
+        "eps_test": "1.0",
+        "eps_saturated": "False",
+        "ll_train": "-9535.6101178055",
+        "ll_calib": "-3808.60287476768",
+        "ll_calib_eps0": "-3819.035124843731",
+        "ll_calib_gain_from_eps": "10.432250076051332",
+        "ll_test": "-5729.368356979312",
+        "ll_test_eps0": "-5739.849772308474",
+        "ll_test_gain_from_eps": "10.481415329161791",
+        "bic_test": "11621.108082700091",
+        "aic_test": "11494.736713958624",
+        "transitions_per_current_state": "765.0",
+        "reason": "ok"
+      },
+      "interpretation": "The selected primary lead fails official BIC, while held-out likelihood and/or AIC provide weaker support. Complexity-scaled scenarios are diagnostic only and do not replace official BIC."
+    },
+    "f12_epsilon_saturation": {
+      "available": true,
+      "reason": "ok",
+      "official_eps_saturation_value": 2.0,
+      "official_warning_fraction": 0.95,
+      "official_saturation_fraction": 0.0,
+      "official_warning_by_data": false,
+      "distance_to_warning_fraction": -0.95,
+      "max_model_epsilon": 1.0,
+      "max_baseline_pair_epsilon": 1.0,
+      "max_augmented_pair_epsilon": 1.0,
+      "metrics_model_saturation_summary": {
+        "available": true,
+        "epsilon_column_used": "eps_test",
+        "eps_saturation_value": 2.0,
+        "eps_saturation_warning_fraction": 0.95,
+        "n_model_rows": 147,
+        "n_saturated_rows": 0,
+        "saturation_fraction": 0.0,
+        "warning": false,
+        "diagnostic_only": true
+      },
+      "metrics_pair_saturation_summary": {
+        "available": true,
+        "eps_saturation_value": 2.0,
+        "eps_saturation_warning_fraction": 0.95,
+        "n_valid_pair_rows": 84,
+        "n_either_saturated_rows": 0,
+        "either_saturation_fraction": 0.0,
+        "warning": false,
+        "diagnostic_only": true
+      },
+      "diagnostic_only": true,
+      "interpretation": "F12 does not raise an official diagnostic saturation warning. Exploratory threshold scenarios remain diagnostic only."
+    },
+    "f7_rows": 10,
+    "f8_rows": 9,
+    "f12_rows": 70,
+    "interpretation": "F7/F8/F12 sensitivity diagnostics completed without changing official gates. F7 uses the adaptive selected-lead rule, F8 preserves BIC as official while reporting weaker complexity sensitivities, and F12 remains diagnostic."
+  },
+  "multiple_comparison_guard": {
+    "available": true,
+    "enabled": true,
+    "guard_type": "registered_primary_region",
+    "n_valid_tests": 84,
+    "n_positive_lift_tests": 1,
+    "n_primary_positive_lift_tests": 1,
+    "n_exploratory_positive_lift_tests": 0,
+    "n_strong_candidate_tests": 0,
+    "n_primary_strong_candidate_tests": 0
+  },
+  "final_interpretation": {
+    "status": "primary_lead_bic_limited",
+    "scientific_classification": "surrogate_primary_localized_predictive_lead_bic_limited",
+    "headline": "A registered primary localized predictive lead was detected; only the current official global BIC gate remains unsatisfied.",
+    "surrogate": true,
+    "can_claim_empirical_cdr": false,
+    "failed_gates": [
+      "F8"
+    ],
+    "warning_gates": [],
+    "not_evaluated_gates": [
+      "F1",
+      "F5"
+    ],
+    "f8_failure_meaning": "Lack of global BIC parsimony support; not proof that the localized predictive structure is absent.",
+    "sensitivity_completed": true,
+    "recommendation": "Preserve the Phase III.2E v2 result as BIC-limited. A future v3 may prospectively re-evaluate F8 using effective sample size, effective complexity, state-density correction or subject-level selection, before any real-data analysis.",
+    "future_v3_f8_review": {
+      "allowed": true,
+      "prospective_only": true,
+      "must_precede_real_data_analysis": true,
+      "must_preserve_current_v2_result": true
+    }
+  }
+}

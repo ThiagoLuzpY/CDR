@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" role="img" aria-label="Fórmulas centrais da CDR">
+  <rect width="920" height="220" fill="#102033"/>
+  <text x="40" y="48" fill="#f0c987" font-family="Georgia, serif" font-size="20">Núcleo operacional da CDR</text>
+  <text x="40" y="100" fill="#f4efe6" font-family="Georgia, serif" font-size="22">Δχ(I'; I) = log [ P0(I'|I) / Πk P0(I'k|I) ]</text>
+  <text x="40" y="146" fill="#f4efe6" font-family="Georgia, serif" font-size="22">Pε(I'|I) ∝ P0(I'|I) · exp(ε Δχ)</text>
+  <text x="40" y="190" fill="#d7e4ef" font-family="sans-serif" font-size="15">H0: ε = 0. H1: ε &gt; 0. O kernel P0 é pré-registrado antes do teste.</text>
+</svg>

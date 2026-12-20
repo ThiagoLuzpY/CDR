@@ -1,0 +1,37 @@
+==============================================================================
+Phase III.2E — Synchronization Validation Summary
+==============================================================================
+
+status: sync_valid
+sync_valid: True
+protocol_only: False
+input_file: data\raw\phase3_2e\synchronized\phase3_2e_synchronized_input.csv
+input_exists: True
+
+schema_status: schema_valid
+schema_valid: True
+
+n_rows: 27597
+n_subjects: 10
+n_sessions: 10
+n_windows: 2848
+
+min_sync_quality: 0.9849868015959592
+mean_sync_quality: 0.9930010368948892
+max_clock_drift_ms_abs: 10.013198404040686
+max_eeg_qrng_gap_ms: 10.0
+median_eeg_qrng_gap_ms: 2.0
+
+n_failures: 1
+n_errors: 0
+n_warnings: 1
+
+can_proceed_to_empirical_cdr: True
+
+interpretation:
+The synchronized EEG–QRNG input passed synchronization validation. The dataset can proceed to empirical synchronized CDR, subject to later windowing, feature, control and gate checks.
+
+error_count: 0
+warning_count: 1
+
+==============================================================================

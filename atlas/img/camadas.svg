@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 280" role="img" aria-label="Três camadas do projeto">
+  <rect width="920" height="280" fill="#102033"/>
+  <rect x="24" y="36" width="270" height="208" rx="16" fill="#1d3b57"/>
+  <rect x="325" y="36" width="270" height="208" rx="16" fill="#24543f"/>
+  <rect x="626" y="36" width="270" height="208" rx="16" fill="#5a3d24"/>
+  <text x="159" y="78" text-anchor="middle" fill="#f4efe6" font-family="Georgia, serif" font-size="22">PODIUA</text>
+  <text x="460" y="78" text-anchor="middle" fill="#f4efe6" font-family="Georgia, serif" font-size="22">TSQP</text>
+  <text x="761" y="78" text-anchor="middle" fill="#f4efe6" font-family="Georgia, serif" font-size="22">CDR</text>
+  <text x="159" y="128" text-anchor="middle" fill="#d7e4ef" font-family="sans-serif" font-size="15">Informação como</text>
+  <text x="159" y="152" text-anchor="middle" fill="#d7e4ef" font-family="sans-serif" font-size="15">fundamento anterior</text>
+  <text x="159" y="176" text-anchor="middle" fill="#d7e4ef" font-family="sans-serif" font-size="15">à consciência</text>
+  <text x="460" y="128" text-anchor="middle" fill="#d7e4ef" font-family="sans-serif" font-size="15">Ontologia dos seres</text>
+  <text x="460" y="152" text-anchor="middle" fill="#d7e4ef" font-family="sans-serif" font-size="15">quânticos projetados</text>
+  <text x="460" y="176" text-anchor="middle" fill="#d7e4ef" font-family="sans-serif" font-size="15">MQC, Φ, EQEP</text>
+  <text x="761" y="128" text-anchor="middle" fill="#d7e4ef" font-family="sans-serif" font-size="15">Teste operacional</text>
+  <text x="761" y="152" text-anchor="middle" fill="#d7e4ef" font-family="sans-serif" font-size="15">falsificável de</text>
+  <text x="761" y="176" text-anchor="middle" fill="#d7e4ef" font-family="sans-serif" font-size="15">seleção informacional</text>
+  <text x="159" y="214" text-anchor="middle" fill="#f0c987" font-family="sans-serif" font-size="13">camada conceitual</text>
+  <text x="460" y="214" text-anchor="middle" fill="#f0c987" font-family="sans-serif" font-size="13">camada teórica</text>
+  <text x="761" y="214" text-anchor="middle" fill="#f0c987" font-family="sans-serif" font-size="13">camada empírica</text>
+</svg>

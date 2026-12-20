@@ -1,0 +1,171 @@
+==============================================================================
+Phase III.2E — Negative Controls Summary
+Synchronized EEG–QRNG protocol version
+==============================================================================
+
+status: controls_passed
+protocol_only: False
+overall_passed: True
+n_control_runs: 2268
+n_valid_control_runs: 2268
+n_control_pair_rows: 9072
+n_control_types: 9
+failed_control_types: []
+can_proceed_to_metrics: True
+can_proceed_to_empirical_cdr: True
+can_claim_empirical_cdr: False
+
+interpretation:
+Required synchronized negative controls passed. This permits metrics and gate evaluation, but does not by itself establish a positive empirical claim, especially for surrogate data.
+
+required_control_types: ['within_subject_qrng_shuffle', 'within_subject_eeg_shuffle', 'circular_qrng_shift', 'subject_mismatch', 'conditional_target_shuffle', 'sync_break_control']
+all_required_present: True
+control_subject_fraction_threshold: 0.6
+discovery_subject_effect_fraction: 0.1
+required_control_fraction: 0.75
+
+Control: circular_qrng_shift
+------------------------------------------------------------------------------
+Runs: 252/252
+Max lift: 1.0
+Max primary lift: 1.0
+Max exploratory lift: 1.0
+Max BIC improvement: -91.53528550919371
+Max LL improvement: 17.62783072450361
+Total pair rows: 1008
+Total primary positive lift rows: 9
+Total exploratory positive lift rows: 27
+Total multichannel positive lift rows: 23
+Fraction collapsed overall: 0.8968253968253969
+Passed: True
+Reason: ok
+
+Control: conditional_target_shuffle
+------------------------------------------------------------------------------
+Runs: 252/252
+Max lift: 1.0
+Max primary lift: 1.0
+Max exploratory lift: 1.0
+Max BIC improvement: -124.67797890814744
+Max LL improvement: 3.641842674412146
+Total pair rows: 1008
+Total primary positive lift rows: 18
+Total exploratory positive lift rows: 6
+Total multichannel positive lift rows: 10
+Fraction collapsed overall: 0.9365079365079365
+Passed: True
+Reason: ok
+
+Control: phase_randomized_eeg_control
+------------------------------------------------------------------------------
+Runs: 252/252
+Max lift: 1.0
+Max primary lift: 1.0
+Max exploratory lift: 0.0
+Max BIC improvement: -123.50908371783726
+Max LL improvement: 17.307728329432393
+Total pair rows: 1008
+Total primary positive lift rows: 9
+Total exploratory positive lift rows: 0
+Total multichannel positive lift rows: 6
+Fraction collapsed overall: 0.9523809523809523
+Passed: True
+Reason: ok
+
+Control: subject_mismatch
+------------------------------------------------------------------------------
+Runs: 252/252
+Max lift: 1.0
+Max primary lift: 1.0
+Max exploratory lift: 1.0
+Max BIC improvement: 394.2100446419663
+Max LL improvement: 269.2826377598685
+Total pair rows: 1008
+Total primary positive lift rows: 12
+Total exploratory positive lift rows: 16
+Total multichannel positive lift rows: 21
+Fraction collapsed overall: 0.8849206349206349
+Passed: True
+Reason: ok
+
+Control: sync_break_control
+------------------------------------------------------------------------------
+Runs: 252/252
+Max lift: 0.0
+Max primary lift: 0.0
+Max exploratory lift: 0.0
+Max BIC improvement: -126.80253949920716
+Max LL improvement: 1.3333345289993304
+Total pair rows: 1008
+Total primary positive lift rows: 0
+Total exploratory positive lift rows: 0
+Total multichannel positive lift rows: 0
+Fraction collapsed overall: 1.0
+Passed: True
+Reason: ok
+
+Control: timestamp_jitter_control
+------------------------------------------------------------------------------
+Runs: 252/252
+Max lift: 0.0
+Max primary lift: 0.0
+Max exploratory lift: 0.0
+Max BIC improvement: -124.56529571327428
+Max LL improvement: 4.965471802059255
+Total pair rows: 1008
+Total primary positive lift rows: 0
+Total exploratory positive lift rows: 0
+Total multichannel positive lift rows: 0
+Fraction collapsed overall: 1.0
+Passed: True
+Reason: ok
+
+Control: window_permutation_control
+------------------------------------------------------------------------------
+Runs: 252/252
+Max lift: 1.0
+Max primary lift: 1.0
+Max exploratory lift: 1.0
+Max BIC improvement: -119.3136182621297
+Max LL improvement: 4.004624063401934
+Total pair rows: 1008
+Total primary positive lift rows: 14
+Total exploratory positive lift rows: 9
+Total multichannel positive lift rows: 7
+Fraction collapsed overall: 0.9246031746031746
+Passed: True
+Reason: ok
+
+Control: within_subject_eeg_shuffle
+------------------------------------------------------------------------------
+Runs: 252/252
+Max lift: 1.0
+Max primary lift: 1.0
+Max exploratory lift: 1.0
+Max BIC improvement: -123.0321906847348
+Max LL improvement: 2.6929727423148506
+Total pair rows: 1008
+Total primary positive lift rows: 8
+Total exploratory positive lift rows: 2
+Total multichannel positive lift rows: 6
+Fraction collapsed overall: 0.9603174603174603
+Passed: True
+Reason: ok
+
+Control: within_subject_qrng_shuffle
+------------------------------------------------------------------------------
+Runs: 252/252
+Max lift: 1.0
+Max primary lift: 1.0
+Max exploratory lift: 1.0
+Max BIC improvement: -119.34129475256486
+Max LL improvement: 13.451109972200356
+Total pair rows: 1008
+Total primary positive lift rows: 10
+Total exploratory positive lift rows: 19
+Total multichannel positive lift rows: 20
+Fraction collapsed overall: 0.9047619047619048
+Passed: True
+Reason: ok
+
+==============================================================================
