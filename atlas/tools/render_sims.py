@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 IMG = ROOT / "img" / "termos"
-OUT = ROOT / "video"
+OUT = ROOT / "__cursor" / "assets" / "video"
 W, H, FPS, SECONDS = 1280, 720, 24, 6.5
 FRAMES = int(FPS * SECONDS)
 FONT = ImageFont.truetype("/usr/share/fonts/truetype/macos/Inter-Regular.ttf", 22)
@@ -530,7 +530,7 @@ def p4_frames(photos: dict[str, np.ndarray]):
 
 
 def main() -> None:
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     names = list(CAPTIONS)
     photos = {name: plate(name) for name in names}
     for name in names:

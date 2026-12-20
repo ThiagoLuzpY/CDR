@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "video"
+OUT = ROOT / "__cursor" / "assets" / "video"
 W, H, FPS = 1280, 720, 24
 FONT = ImageFont.truetype("/usr/share/fonts/truetype/macos/Inter-Regular.ttf", 22)
 SERIF = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoSerif-Regular.ttf", 32)
@@ -265,6 +265,7 @@ def program_frames():
 
 
 def main():
+    OUT.mkdir(parents=True, exist_ok=True)
     for name, (fn, alias) in SCENES.items():
         print("render", name, flush=True)
         encode(OUT / f"{name}.mp4", frames_for(fn))

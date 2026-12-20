@@ -101,7 +101,7 @@ window.ATLAS = {
     publications: {
       teoria: {
         group: "tsqp", theory: "tsqp", title: "Teoria dos Seres Quânticos Projetados", kicker: "PDF principal · português",
-        image: "img/tsqp-acervo.jpg", detail: "img/capa-tsqp.jpg", video: "video/mqc.mp4", pdf: "archive/teoria-tsqp.pdf",
+        image: "img/tsqp-acervo.jpg", detail: "img/capa-tsqp.jpg", video: "/__cursor/assets/video/mqc.mp4", pdf: "archive/teoria-tsqp.pdf",
         lead: "Livro de entrada da TSQP. Apresenta a projeção consciente, a matriz e o lugar da consciência na arquitetura.",
         videoLead: "A matriz gira em volume: cada esfera é um estado e cada fio dourado é um acoplamento.",
         highlights: [["Consciência estrutural", "A consciência entra como parte da arquitetura, não só como observadora."], ["EQP e EQEP", "O livro formula a equação do estado projetado e a evolução consciente."], ["Fronteira de rigor", "O texto separa a formulação teórica dos testes ainda em aberto."]],
@@ -111,7 +111,7 @@ window.ATLAS = {
       },
       p1: {
         group: "tsqp", theory: "tsqp", title: "P1 · Consciência de fase quântica", kicker: "Módulo TSQP · inglês",
-        image: "img/p1-fase.jpg", detail: "img/hero-projecao.jpg", video: "video/cfq.mp4", pdf: "archive/p1.pdf",
+        image: "img/p1-fase.jpg", detail: "img/hero-projecao.jpg", video: "/__cursor/assets/video/cfq.mp4", pdf: "archive/p1.pdf",
         lead: "Define a CFQ como variável causal e projetiva, com γ(Ψc), κn3 e o kernel K(x,y).",
         videoLead: "As duas ondas de fase começam separadas e se aproximam até ficarem coerentes.",
         highlights: [["CFQ causal", "A consciência de fase deixa de ser só observadora e passa a variável de projeção."], ["EQP", "A equação junta intencionalidade, coerência, código dimensional e o kernel fenomenológico."], ["Estabilidade", "Variações bruscas de γ podem tornar a projeção instável."]],
@@ -121,7 +121,7 @@ window.ATLAS = {
       },
       p2: {
         group: "tsqp", theory: "tsqp", title: "P2 · Matriz Quântica Consciente", kicker: "Módulo TSQP · inglês",
-        image: "img/p2-matriz.jpg", detail: "img/p2-acoplamento.jpg", video: "video/mqc.mp4", pdf: "archive/p2.pdf",
+        image: "img/p2-matriz.jpg", detail: "img/p2-acoplamento.jpg", video: "/__cursor/assets/video/mqc.mp4", pdf: "archive/p2.pdf",
         lead: "Formaliza a MQC como substrato informacional não local e auto-regulado.",
         videoLead: "A matriz quântica consciente gira. As esferas são estados; os fios são acoplamentos.",
         highlights: [["Substrato", "A MQC organiza a projeção fenomenológica em espaço de Hilbert multidimensional."], ["Operador Ac", "O acesso consciente é tratado por operadores hermitianos."], ["Estabilidade", "A projeção fica estável quando α, γ e κn3 permanecem compatíveis."]],
@@ -131,7 +131,7 @@ window.ATLAS = {
       },
       p3: {
         group: "tsqp", theory: "tsqp", title: "P3 · Formalismo holográfico", kicker: "Módulo TSQP · inglês",
-        image: "img/p3-holografia.jpg", detail: "img/p3-borda.jpg", video: "video/holografia.mp4", pdf: "archive/p3.pdf",
+        image: "img/p3-holografia.jpg", detail: "img/p3-borda.jpg", video: "/__cursor/assets/video/holografia.mp4", pdf: "archive/p3.pdf",
         lead: "Liga a dinâmica informacional consciente à dualidade AdS/CFT.",
         videoLead: "A luz sai do volume, o bulk, e chega à borda onde a informação é lida.",
         highlights: [["Interface", "A CFQ aparece como interface entre estados de dimensão superior e a realidade 3D."], ["HCP", "Os operadores de projeção holográfica consciente atuam entre o bulk AdS e a borda CFT."], ["Predições", "O artigo aponta testes indiretos por simulação, interferometria e espectroscopia."]],
@@ -141,7 +141,7 @@ window.ATLAS = {
       },
       p4: {
         group: "tsqp", theory: "tsqp", title: "P4 · Aplicações cosmológicas", kicker: "Módulo TSQP · inglês",
-        image: "img/p4-cosmos.jpg", detail: "img/p4-cosmos.jpg", video: "video/p4.mp4", pdf: "archive/p4.pdf",
+        image: "img/p4-cosmos.jpg", detail: "img/p4-cosmos.jpg", video: "/__cursor/assets/video/p4.mp4", pdf: "archive/p4.pdf",
         lead: "Leva a MQC e a CFQ a questões de cosmologia, gravidade quântica e física informacional.",
         videoLead: "O campo gira e a projeção se abre. É uma figura da hipótese, não uma medida.",
         highlights: [["Matéria e energia escuras", "O artigo as trata como fenômenos informacionais, em chave teórica."], ["Curvatura", "O colapso consciente é ligado a uma curvatura gravitacional quântica."], ["Simulação", "TensorFlow Quantum e Qiskit aparecem como vias de predição numérica."]],
@@ -151,7 +151,7 @@ window.ATLAS = {
       },
       p5: {
         group: "tsqp", theory: "tsqp", title: "P5 · Consolidação da TSQP", kicker: "Módulo TSQP · inglês",
-        image: "img/p5-sintese.jpg", detail: "img/tsqp-matriz.jpg", video: "video/sqp.mp4", pdf: "archive/p5.pdf",
+        image: "img/p5-sintese.jpg", detail: "img/tsqp-matriz.jpg", video: "/__cursor/assets/video/sqp.mp4", pdf: "archive/p5.pdf",
         lead: "Fecha a unificação da TSQP e consolida as estruturas dos módulos anteriores.",
         videoLead: "A figura de luz imagina o ser projetado, ligado à matriz e à fase.",
         highlights: [["Revisão", "P5 retoma α, γ e κn3 depois de P1 a P4."], ["EQP definitiva", "A equação do estado projetado ganha a forma integral consolidada."], ["EQEP", "A evolução consciente é apresentada como generalização não unitária de Schrödinger."]],
@@ -161,7 +161,7 @@ window.ATLAS = {
       },
       cdr: {
         group: "cdr", theory: "cdr", title: "Core Distinguishability Relativity", kicker: "CDR · teoria",
-        image: "img/cdr-teoria.jpg", detail: "img/cdr-repeso.jpg", video: "video/p0.mp4", pdf: "archive/cdr.pdf",
+        image: "img/cdr-teoria.jpg", detail: "img/cdr-repeso.jpg", video: "/__cursor/assets/video/p0.mp4", pdf: "archive/cdr.pdf",
         lead: "Texto canônico da CDR. Define Δχ, o kernel reponderado, H0 e H1.",
         videoLead: "Um estado percorre o kernel P₀. Os arcos são as transições esperadas antes do teste.",
         highlights: [["Pré-registro", "O kernel de referência é fixado antes do teste."], ["Não circularidade", "Δχ depende só de P0 e da transição candidata."], ["Falseabilidade", "Controles negativos, BIC e identificabilidade fazem parte da teoria."]],
@@ -171,7 +171,7 @@ window.ATLAS = {
       },
       cruzada: {
         group: "cdr", theory: "cdr", title: "Validação empírica entre domínios", kicker: "CDR · segunda publicação",
-        image: "img/cdr-dominios.jpg", detail: "img/cdr-oito-dominios.jpg", video: "video/cruzada.mp4", pdf: "archive/validacao-cruzada.pdf",
+        image: "img/cdr-dominios.jpg", detail: "img/cdr-oito-dominios.jpg", video: "/__cursor/assets/video/cruzada.mp4", pdf: "archive/validacao-cruzada.pdf",
         lead: "Aplica a CDR a sistemas estruturados, ao baseline de RNG e à primeira análise conjunta EEG + RNG.",
         videoLead: "Cada trecho mostra um domínio: energia, fMRI, mobilidade, ecologia, proteína, EEG e RNG.",
         highlights: [["Fase I", "O estimador recupera estrutura quando ela é injetada."], ["Domínios estruturados", "Energia, mobilidade, ecologia e proteína ficam perto de ε ≈ 0."], ["EEG + RNG", "A análise conjunta permaneceu estável e falsificável, com ε conjunto fraco."]],
@@ -181,7 +181,7 @@ window.ATLAS = {
       },
       eeg: {
         group: "cdr", theory: "cdr", title: "Protocolo condicional EEG–QRNG", kicker: "CDR · terceira publicação",
-        image: "img/cdr-eeg.jpg", detail: "img/eeg-relogio.jpg", video: "video/sincronizacao.mp4", pdf: "archive/eeg-qrng.pdf",
+        image: "img/cdr-eeg.jpg", detail: "img/eeg-relogio.jpg", video: "/__cursor/assets/video/sincronizacao.mp4", pdf: "archive/eeg-qrng.pdf",
         lead: "Relata o nulo da Fase III.1, as pistas condicionais da III.2A–D e o alvo substituto da III.2E.",
         videoLead: "O EEG e o QRNG avançam juntos somente quando compartilham o mesmo relógio.",
         highlights: [["III.1", "O modelo conjunto mais rico não superou o melhor baseline de um só domínio."], ["III.2A–D", "Houve pistas exploratórias, sem candidato forte e sem aquisição conjunta."], ["III.2E", "O protocolo rodou em entrada substituta e ficou limitado pelo BIC."]],
@@ -191,7 +191,7 @@ window.ATLAS = {
       },
       podiua: {
         group: "podiua", theory: "podiua", title: "PODIUA v1.1", kicker: "Publicação única · inglês",
-        image: "img/podiua-acervo.jpg", detail: "img/podiua-ordem.jpg", video: "video/i0.mp4", pdf: "archive/podiua.pdf",
+        image: "img/podiua-acervo.jpg", detail: "img/podiua-ordem.jpg", video: "/__cursor/assets/video/i0.mp4", pdf: "archive/podiua.pdf",
         lead: "Revisão filosófica do princípio segundo o qual a informação é a condição anterior à consciência, à projeção, à realidade e à matéria.",
         videoLead: "A onda de ordem atravessa o escuro. Ainda não há estrela nem matéria.",
         highlights: [["Anterioridade", "A informação não está dentro do universo como um objeto entre outros."], ["Neutralidade", "O texto não identifica informação com Deus, energia, campo ou computação."], ["Limite da versão", "Extensões empíricas e matemáticas ficam para trabalhos posteriores."]],
@@ -329,7 +329,7 @@ window.ATLAS = {
     publications: {
       teoria: {
         group: "tsqp", theory: "tsqp", title: "Theory of Projected Quantum Beings", kicker: "Main PDF · Portuguese",
-        image: "img/tsqp-acervo.jpg", detail: "img/capa-tsqp.jpg", video: "video/mqc.mp4", pdf: "archive/teoria-tsqp.pdf",
+        image: "img/tsqp-acervo.jpg", detail: "img/capa-tsqp.jpg", video: "/__cursor/assets/video/mqc.mp4", pdf: "archive/teoria-tsqp.pdf",
         lead: "Entry book for TSQP. It presents conscious projection, the matrix, and the place of consciousness in the architecture.",
         videoLead: "The matrix rotates in volume: each sphere is a state and each gold thread is a coupling.",
         highlights: [["Structural consciousness", "Consciousness enters as part of the architecture, not only as an observer."], ["EQP and EQEP", "The book formulates the projected-state equation and conscious evolution."], ["Rigor boundary", "The text separates the theoretical formulation from tests that remain open."]],
@@ -339,7 +339,7 @@ window.ATLAS = {
       },
       p1: {
         group: "tsqp", theory: "tsqp", title: "P1 · Quantum phase consciousness", kicker: "TSQP module · English",
-        image: "img/p1-fase.jpg", detail: "img/hero-projecao.jpg", video: "video/cfq.mp4", pdf: "archive/p1.pdf",
+        image: "img/p1-fase.jpg", detail: "img/hero-projecao.jpg", video: "/__cursor/assets/video/cfq.mp4", pdf: "archive/p1.pdf",
         lead: "Defines CFQ as a causal and projective variable, with γ(Ψc), κn3, and the kernel K(x,y).",
         videoLead: "The two phase waves start apart and move together until they become coherent.",
         highlights: [["Causal CFQ", "Phase consciousness stops being only an observer and becomes a projection variable."], ["EQP", "The equation joins intentionality, coherence, dimensional code, and the phenomenological kernel."], ["Stability", "Abrupt changes in γ can make the projection unstable."]],
@@ -349,7 +349,7 @@ window.ATLAS = {
       },
       p2: {
         group: "tsqp", theory: "tsqp", title: "P2 · Quantum Conscious Matrix", kicker: "TSQP module · English",
-        image: "img/p2-matriz.jpg", detail: "img/p2-acoplamento.jpg", video: "video/mqc.mp4", pdf: "archive/p2.pdf",
+        image: "img/p2-matriz.jpg", detail: "img/p2-acoplamento.jpg", video: "/__cursor/assets/video/mqc.mp4", pdf: "archive/p2.pdf",
         lead: "Formalizes the MQC as a non-local, self-regulating informational substrate.",
         videoLead: "The quantum conscious matrix rotates. Spheres are states; threads are couplings.",
         highlights: [["Substrate", "The MQC organizes phenomenological projection in a multidimensional Hilbert space."], ["Ac operator", "Conscious access is treated with Hermitian operators."], ["Stability", "Projection stays stable when α, γ, and κn3 remain compatible."]],
@@ -359,7 +359,7 @@ window.ATLAS = {
       },
       p3: {
         group: "tsqp", theory: "tsqp", title: "P3 · Holographic formalism", kicker: "TSQP module · English",
-        image: "img/p3-holografia.jpg", detail: "img/p3-borda.jpg", video: "video/holografia.mp4", pdf: "archive/p3.pdf",
+        image: "img/p3-holografia.jpg", detail: "img/p3-borda.jpg", video: "/__cursor/assets/video/holografia.mp4", pdf: "archive/p3.pdf",
         lead: "Links conscious informational dynamics to AdS/CFT duality.",
         videoLead: "Light leaves the volume, the bulk, and reaches the boundary where information is read.",
         highlights: [["Interface", "CFQ appears as the interface between higher-dimensional states and 3D reality."], ["HCP", "Conscious holographic projection operators act between the AdS bulk and the CFT boundary."], ["Predictions", "The paper points to indirect tests by simulation, interferometry, and spectroscopy."]],
@@ -369,7 +369,7 @@ window.ATLAS = {
       },
       p4: {
         group: "tsqp", theory: "tsqp", title: "P4 · Cosmological applications", kicker: "TSQP module · English",
-        image: "img/p4-cosmos.jpg", detail: "img/dominios.jpg", video: "video/p4.mp4", pdf: "archive/p4.pdf",
+        image: "img/p4-cosmos.jpg", detail: "img/dominios.jpg", video: "/__cursor/assets/video/p4.mp4", pdf: "archive/p4.pdf",
         lead: "Carries the MQC and CFQ into cosmology, quantum gravity, and informational physics.",
         videoLead: "The field rotates and the projection opens. It is a figure of the hypothesis, not a measurement.",
         highlights: [["Dark matter and dark energy", "The paper treats them as informational phenomena, in a theoretical key."], ["Curvature", "Conscious collapse is linked to quantum gravitational curvature."], ["Simulation", "TensorFlow Quantum and Qiskit appear as routes to numerical prediction."]],
@@ -379,7 +379,7 @@ window.ATLAS = {
       },
       p5: {
         group: "tsqp", theory: "tsqp", title: "P5 · TSQP consolidation", kicker: "TSQP module · English",
-        image: "img/p5-sintese.jpg", detail: "img/tsqp-matriz.jpg", video: "video/sqp.mp4", pdf: "archive/p5.pdf",
+        image: "img/p5-sintese.jpg", detail: "img/tsqp-matriz.jpg", video: "/__cursor/assets/video/sqp.mp4", pdf: "archive/p5.pdf",
         lead: "Closes the unification of TSQP and consolidates the structures of the earlier modules.",
         videoLead: "The figure of light imagines the projected being, tied to the matrix and the phase.",
         highlights: [["Review", "P5 returns to α, γ, and κn3 after P1 through P4."], ["Definitive EQP", "The projected-state equation receives its consolidated integral form."], ["EQEP", "Conscious evolution is presented as a non-unitary generalization of Schrödinger."]],
@@ -389,7 +389,7 @@ window.ATLAS = {
       },
       cdr: {
         group: "cdr", theory: "cdr", title: "Core Distinguishability Relativity", kicker: "CDR · theory",
-        image: "img/cdr-teoria.jpg", detail: "img/cdr-repeso.jpg", video: "video/p0.mp4", pdf: "archive/cdr.pdf",
+        image: "img/cdr-teoria.jpg", detail: "img/cdr-repeso.jpg", video: "/__cursor/assets/video/p0.mp4", pdf: "archive/cdr.pdf",
         lead: "Canonical CDR text. It defines Δχ, the reweighted kernel, H0, and H1.",
         videoLead: "A state travels the P₀ kernel. The arcs are the transitions expected before the test.",
         highlights: [["Pre-registration", "The reference kernel is fixed before the test."], ["Non-circularity", "Δχ depends only on P0 and the candidate transition."], ["Falsifiability", "Negative controls, BIC, and identifiability are part of the theory."]],
@@ -399,7 +399,7 @@ window.ATLAS = {
       },
       cruzada: {
         group: "cdr", theory: "cdr", title: "Cross-domain empirical validation", kicker: "CDR · second publication",
-        image: "img/cdr-dominios.jpg", detail: "img/cdr-oito-dominios.jpg", video: "video/cruzada.mp4", pdf: "archive/validacao-cruzada.pdf",
+        image: "img/cdr-dominios.jpg", detail: "img/cdr-oito-dominios.jpg", video: "/__cursor/assets/video/cruzada.mp4", pdf: "archive/validacao-cruzada.pdf",
         lead: "Applies CDR to structured systems, the RNG baseline, and the first joint EEG + RNG analysis.",
         videoLead: "Each segment shows one domain: energy, fMRI, mobility, ecology, protein, EEG, and RNG.",
         highlights: [["Phase I", "The estimator recovers structure when that structure is injected."], ["Structured domains", "Energy, mobility, ecology, and protein remain near ε ≈ 0."], ["EEG + RNG", "The joint analysis stayed stable and falsifiable, with a weak joint ε."]],
@@ -409,7 +409,7 @@ window.ATLAS = {
       },
       eeg: {
         group: "cdr", theory: "cdr", title: "Conditional EEG–QRNG protocol", kicker: "CDR · third publication",
-        image: "img/cdr-eeg.jpg", detail: "img/eeg-relogio.jpg", video: "video/sincronizacao.mp4", pdf: "archive/eeg-qrng.pdf",
+        image: "img/cdr-eeg.jpg", detail: "img/eeg-relogio.jpg", video: "/__cursor/assets/video/sincronizacao.mp4", pdf: "archive/eeg-qrng.pdf",
         lead: "Reports the Phase III.1 null, the conditional leads of III.2A–D, and the surrogate target of III.2E.",
         videoLead: "EEG and QRNG advance together only when they share the same clock.",
         highlights: [["III.1", "The richer joint model did not outperform the strongest single-domain baseline."], ["III.2A–D", "There were exploratory leads, with no strong candidate and no joint acquisition."], ["III.2E", "The protocol ran on surrogate input and remained limited by BIC."]],
@@ -419,7 +419,7 @@ window.ATLAS = {
       },
       podiua: {
         group: "podiua", theory: "podiua", title: "PODIUA v1.1", kicker: "Single publication · English",
-        image: "img/podiua-acervo.jpg", detail: "img/podiua-ordem.jpg", video: "video/i0.mp4", pdf: "archive/podiua.pdf",
+        image: "img/podiua-acervo.jpg", detail: "img/podiua-ordem.jpg", video: "/__cursor/assets/video/i0.mp4", pdf: "archive/podiua.pdf",
         lead: "Philosophical revision of the principle that information is the condition prior to consciousness, projection, reality, and matter.",
         videoLead: "The wave of order crosses the dark. There is still no star and no matter.",
         highlights: [["Priority", "Information is not inside the universe as one object among others."], ["Neutrality", "The text does not identify information with God, energy, field, or computation."], ["Version limit", "Empirical and mathematical extensions are reserved for later work."]],

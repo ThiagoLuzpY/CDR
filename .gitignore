@@ -5,3 +5,4 @@ __pycache__/
 data/raw/
 data/downloads/
 *.zip
+atlas/__cursor/assets/

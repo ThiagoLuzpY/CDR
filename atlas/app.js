@@ -219,7 +219,7 @@ function home() {
       <h2>${c.homeVideoTitle}</h2>
       <p class="muted">${c.homeVideoLead}</p>
       <video controls playsinline preload="metadata" poster="img/hero-projecao.jpg">
-        <source src="video/programa.mp4" type="video/mp4">
+        <source src="/__cursor/assets/video/programa.mp4" type="video/mp4">
       </video>
       <p class="legend">${g().legendLabel}: ${c.homeVideoLead}</p>
     </section>
