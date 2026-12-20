@@ -4,18 +4,20 @@ Este repositório reúne os documentos do projeto, o código da última validaç
 
 ## Como ler
 
-1. `Teoria dos Seres Quânticos Projetados.pdf`
-2. `P1` a `P5`
-3. `Core Distinguishability Relativity (CDR).pdf`
-4. `CROSS-DOMAIN EMPIRICAL VALIDATION OF CORE DISTINGUISHABILITY RELATIVITY (CDR).pdf`
-5. `Conditional EEG–QRNG Protocol Validation Of Core Distinguishability Relativity (CDR).pdf`
-6. `PODIUA - A Theory of Information as Ontological Ground - v1.1.pdf`
+Os PDFs estão em `teoria/`, nesta ordem. O índice com o título original de cada arquivo está em `teoria/README.md`.
 
-O atlas em `atlas/index.html` apresenta PODIUA, TSQP e CDR em português e em inglês. Os vídeos ficam em `atlas/__cursor/assets/video/` e são gerados de novo com `python3 atlas/tools/render_sims.py` e `python3 atlas/tools/render_scenes.py`. P1 a P5 ficam dentro da TSQP, com o PDF principal. A CDR abre as três publicações. O glossário abre cada termo com foto, simulação, vídeo e legenda. Um tour percorre as páginas principais.
+1. `teoria/01-teoria-seres-quanticos-projetados.pdf`
+2. `teoria/02-p1-consciencia-de-fase.pdf` a `teoria/06-p5-seres-quanticos-projetados.pdf`
+3. `teoria/07-cdr.pdf`
+4. `teoria/08-validacao-cruzada.pdf`
+5. `teoria/09-eeg-qrng.pdf`
+6. `teoria/10-podiua.pdf`
+
+O atlas em `atlas/index.html` apresenta PODIUA, TSQP e CDR em português e em inglês. As cópias que o site abre ficam em `atlas/archive/` e têm o mesmo conteúdo. Os vídeos versionados ficam em `media/videos/`. Para o atlas local, copie-os com `python3 atlas/tools/sync_assets.py`. Eles podem ser gerados de novo com `python3 atlas/tools/render_sims.py` e `python3 atlas/tools/render_scenes.py`. P1 a P5 ficam dentro da TSQP, com o PDF principal. A CDR abre as três publicações. O glossário abre cada termo com foto, simulação, vídeo e legenda. Um tour percorre as páginas principais.
 
 ## O que já está no repositório
 
-- Os dez PDFs do projeto
+- Os dez PDFs do projeto, em `teoria/`
 - `analysis/`: cópia do código publicado em [cdr-phase3.2-Regime-Lag-Conditional-EEG-RNG](https://github.com/ThiagoLuzpY/cdr-phase3.2-Regime-Lag-Conditional-EEG-RNG)
 - `protocol/fase-iii-2e-v3-congelado.md`: alvo e regras travados antes de dado sincronizado real
 - `docs/busca-dados-sincronizados.md`: busca pública de 19 de dezembro de 2026

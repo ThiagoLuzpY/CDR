@@ -289,6 +289,10 @@ def main():
 
     domains = [scene_energy, scene_fmri, scene_mobility, scene_ecology, kept("proteina"), kept("eeg"), kept("rng")]
     encode(OUT / "cruzada.mp4", (frame for fn in domains for frame in frames_for(fn, 0.9)))
+    keep = ROOT.parent / "media" / "videos"
+    keep.mkdir(parents=True, exist_ok=True)
+    for src in OUT.glob("*.mp4"):
+        (keep / src.name).write_bytes(src.read_bytes())
     print("ok", flush=True)
 
 

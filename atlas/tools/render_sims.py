@@ -544,6 +544,10 @@ def main() -> None:
         if alias == "eeg-publicacao":
             continue
         (OUT / f"{alias}.mp4").write_bytes((OUT / f"{source}.mp4").read_bytes())
+    keep = ROOT.parent / "media" / "videos"
+    keep.mkdir(parents=True, exist_ok=True)
+    for src in OUT.glob("*.mp4"):
+        (keep / src.name).write_bytes(src.read_bytes())
     print("ok", flush=True)
 
 
