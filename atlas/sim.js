@@ -13,7 +13,7 @@ function fitCanvas(canvas, ctx) {
 
 function paintLabel(ctx, text) {
   ctx.fillStyle = "rgba(236,214,164,0.95)";
-  ctx.font = "16px Source Sans 3, sans-serif";
+  ctx.font = "16px sans-serif";
   ctx.fillText(text, 18, 28);
 }
 
@@ -114,7 +114,7 @@ window.startHomeSim = function startHomeSim() {
       }
       ctx.stroke();
       ctx.fillStyle = "#e4c48a";
-      ctx.font = "20px Source Sans 3, sans-serif";
+      ctx.font = "20px sans-serif";
       const ms = Math.floor(t * 1000) % 1000;
       ctx.fillText(`00:00:0${Math.floor(t) % 10}.${String(ms).padStart(3, "0")}`, w * 0.52, cy - 24);
       for (let i = 0; i < 8; i++) {
@@ -128,7 +128,7 @@ window.startHomeSim = function startHomeSim() {
     ctx.font = "22px Cormorant Garamond, serif";
     ctx.fillText(stages[stage][0], 18, h - 36);
     ctx.fillStyle = "#d5e2ee";
-    ctx.font = "15px Source Sans 3, sans-serif";
+    ctx.font = "15px sans-serif";
     ctx.fillText(stages[stage][1], 18, h - 14);
     if (!reduce) requestAnimationFrame(draw);
   }
@@ -143,7 +143,10 @@ window.startTermSim = function startTermSim(kind) {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pt = simLang();
   let alive = true;
+  let paused = false;
+  let frozen = 0;
   stopTermSim = () => { alive = false; };
+  window.setTermSimPaused = (value) => { paused = value; };
   fitCanvas(canvas, ctx);
 
   const nodes = [];
@@ -169,11 +172,23 @@ window.startTermSim = function startTermSim(kind) {
     return [cx + point[0] * scale, cy + point[1] * scale, scale, depth];
   }
 
+  let lastTime = 0;
+  let simTime = 0;
+  window.setTermSimPaused = (value) => { paused = value; };
+
   function draw(time) {
     if (!alive) return;
+    if (!paused) {
+      if (lastTime) simTime += time - lastTime;
+    }
+    lastTime = time;
+    if (paused) {
+      if (!reduce) requestAnimationFrame(draw);
+      return;
+    }
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
-    const t = time / 1000;
+    const t = simTime / 1000;
     ctx.fillStyle = "#071018";
     ctx.fillRect(0, 0, w, h);
     const cx = w / 2;
@@ -419,7 +434,7 @@ window.startTermSim = function startTermSim(kind) {
       if (kind === "clock") {
         const ms = Math.floor(t * 1000) % 1000;
         ctx.fillStyle = "#e4c48a";
-        ctx.font = "22px Source Sans 3, sans-serif";
+        ctx.font = "22px sans-serif";
         ctx.fillText(`00:00:${String(Math.floor(t) % 60).padStart(2, "0")}.${String(ms).padStart(3, "0")}`, narrow ? 24 : w * 0.54, narrow ? h - 70 : 78);
         paintLabel(ctx, pt ? "EEG à esquerda, QRNG à direita, mesmo relógio." : "EEG on the left, QRNG on the right, same clock.");
       } else {

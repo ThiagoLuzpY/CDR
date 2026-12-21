@@ -89,6 +89,7 @@ function termOf(id) {
   if (!base && !extra) return null;
   const loc = extra ? extra[lang] : null;
   const source = sourceOf(id);
+  const media = window.TERM_MEDIA && window.TERM_MEDIA[id];
   return {
     id,
     group: (extra && extra.group) || (base && base.group),
@@ -96,9 +97,10 @@ function termOf(id) {
     status: (extra && extra.status) || "fundamento",
     symbol: (extra && extra.symbol) || "",
     related: (extra && extra.related) || [],
-    image: (base && base.image) || (extra && extra.image),
-    video: base && base.video,
-    sim: base && base.sim,
+    image: (media && media.image) || (base && base.image) || (extra && extra.image),
+    video: media ? media.video : (base && base.video),
+    sim: media ? media.sim : (base && base.sim),
+    media,
     legend: source ? source.split(/(?<=\.)\s/)[0] : ((base && base.legend) || (loc && loc.intuitive) || ""),
     title: loc ? (loc.acronym && loc.acronym !== loc.title ? `${loc.title} · ${loc.acronym}` : loc.title) : base.title,
     loc,
@@ -143,7 +145,7 @@ function termLinks(ids) {
 function termCard(id) {
   const term = termOf(id);
   if (!term) return "";
-  return `<a class="card" href="#/glossario/${id}"><img src="${term.image}" alt="${escapeHtml(term.title)}"><h3>${escapeHtml(term.title)}</h3>${statusPill(term.status)}<p class="muted">${escapeHtml(term.legend)}</p></a>`;
+  return `<a class="card" href="#/glossario/${id}"><img src="${term.image}" alt="${escapeHtml(term.title)}" loading="lazy"><h3>${escapeHtml(term.title)}</h3>${statusPill(term.status)}<p class="muted">${escapeHtml(term.legend)}</p></a>`;
 }
 
 function matchesTerm(id) {
@@ -173,8 +175,13 @@ function glossary(id) {
             ${term.symbol ? `<p><strong>${lang === "pt" ? "Símbolo" : "Symbol"}.</strong> ${escapeHtml(term.symbol)}</p>` : ""}
             ${sourceHtml(term.source)}
           </div>` : ""}
-        <figure><img src="${term.image}" alt="${escapeHtml(term.title)}"></figure>
-        ${term.video || term.source ? "" : `<p class="legend">${gloss.legendLabel}: ${escapeHtml(term.legend)}</p>`}
+        <figure>
+          <button type="button" class="image-open" data-enlarge="${term.image}" aria-label="${lang === "pt" ? "Ampliar imagem" : "Enlarge image"}">
+            <img src="${term.image}" alt="${escapeHtml(term.media ? (lang === "pt" ? term.media.altPt : term.media.altEn) : term.title)}">
+          </button>
+        </figure>
+        ${term.media ? `<p class="legend">${escapeHtml(lang === "pt" ? term.media.captionPt : term.media.captionEn)}</p><p class="muted">${escapeHtml(lang === "pt" ? term.media.kindPt : term.media.kindEn)}</p>` : ""}
+        ${term.video || term.source || term.media ? "" : `<p class="legend">${gloss.legendLabel}: ${escapeHtml(term.legend)}</p>`}
         ${term.source ? "" : loc ? `
           <div class="ficha">
             <p><strong>${lang === "pt" ? "Definição intuitiva" : "Intuitive definition"}.</strong> ${loc.intuitive}</p>
@@ -189,15 +196,19 @@ function glossary(id) {
           <section class="section">
             <h2>${gloss.simLabel}</h2>
             <canvas id="term-sim" class="term-sim" data-sim="${term.sim}"></canvas>
+            <div class="sim-controls">
+              <button type="button" class="btn" data-sim-pause>${lang === "pt" ? "Pausar" : "Pause"}</button>
+              <button type="button" class="btn" data-sim-restart>${lang === "pt" ? "Reiniciar" : "Restart"}</button>
+            </div>
           </section>` : ""}
         ${term.video ? `
           <section class="section film">
             <h2>${t().videoTitle}</h2>
-            <video controls playsinline preload="metadata" poster="${term.image}">
+            <video controls playsinline muted preload="metadata" poster="${term.image}">
               <source src="${term.video}" type="video/mp4">
             </video>
-            <p class="legend">${gloss.legendLabel}: ${term.legend}</p>
-          </section>` : ""}
+            <p class="legend">${gloss.legendLabel}: ${escapeHtml(term.media ? (lang === "pt" ? term.media.videoPt : term.media.videoEn) : term.legend)}</p>
+          </section>` : term.media && term.media.noVideoPt ? `<p class="muted">${escapeHtml(lang === "pt" ? term.media.noVideoPt : term.media.noVideoEn)}</p>` : ""}
         ${related.length ? `<section class="section"><h2>${k().related}</h2><div class="grid">${related.map(termCard).join("")}</div></section>` : ""}
         <div class="actions">
           <a class="btn" href="#/glossario">${gloss.backGlossary}</a>
@@ -777,8 +788,37 @@ function pageTitle() {
 }
 
 function bindPage() {
+  if (window.stopTermSimExtra) window.stopTermSimExtra();
   const sim = stage.querySelector("#term-sim");
   if (sim && window.startTermSim) window.startTermSim(sim.dataset.sim);
+  const pauseBtn = stage.querySelector("[data-sim-pause]");
+  const restartBtn = stage.querySelector("[data-sim-restart]");
+  let simPaused = false;
+  if (pauseBtn) {
+    pauseBtn.addEventListener("click", () => {
+      simPaused = !simPaused;
+      if (window.setTermSimPaused) window.setTermSimPaused(simPaused);
+      pauseBtn.textContent = simPaused ? (lang === "pt" ? "Continuar" : "Resume") : (lang === "pt" ? "Pausar" : "Pause");
+    });
+  }
+  if (restartBtn && sim) {
+    restartBtn.addEventListener("click", () => {
+      simPaused = false;
+      if (pauseBtn) pauseBtn.textContent = lang === "pt" ? "Pausar" : "Pause";
+      if (window.startTermSim) window.startTermSim(sim.dataset.sim);
+    });
+  }
+  stage.querySelectorAll("[data-enlarge]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const viewer = document.createElement("div");
+      viewer.className = "lightbox";
+      viewer.innerHTML = `<button type="button" class="btn" data-close-lightbox>${lang === "pt" ? "Fechar" : "Close"}</button><img src="${btn.dataset.enlarge}" alt="">`;
+      viewer.addEventListener("click", (event) => {
+        if (event.target === viewer || event.target.closest("[data-close-lightbox]")) viewer.remove();
+      });
+      document.body.appendChild(viewer);
+    });
+  });
   if (stage.querySelector("#home-sim") && window.startHomeSim) window.startHomeSim();
   stage.querySelectorAll("[data-tour]").forEach((btn) => {
     btn.addEventListener("click", () => {

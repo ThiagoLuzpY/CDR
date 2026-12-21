@@ -4,7 +4,7 @@ Object.assign(window.TERM_BANK.items, {
   podiua: {
     group: "podiua", cats: ["filosofico"], status: "fundamento", symbol: "PODIUA",
     related: ["i0", "consciencia", "projecao", "realidade", "materia"],
-    image: "img/podiua-sequencia.jpg",
+    image: "assets/termos/podiua/podiua/imagem.webp",
     pt: {
       title: "PODIUA",
       acronym: "Primary Ontological Dynamic Informational Universally Active Principle",
@@ -54,7 +54,7 @@ Object.assign(window.TERM_BANK.items, {
   condicao: {
     group: "podiua", cats: ["filosofico"], status: "fundamento", symbol: "",
     related: ["i0", "dependencia", "feedback"],
-    image: "img/i0-conceito.jpg",
+    image: "assets/termos/podiua/condicao/imagem.webp",
     pt: {
       title: "Condição ontológica",
       acronym: "",
@@ -79,7 +79,7 @@ Object.assign(window.TERM_BANK.items, {
   dependencia: {
     group: "podiua", cats: ["filosofico"], status: "fundamento", symbol: "⇒ₒ",
     related: ["i0", "condicao", "consciencia", "projecao", "realidade", "materia"],
-    image: "img/podiua-sequencia.jpg",
+    image: "assets/termos/podiua/dependencia/imagem.webp",
     pt: {
       title: "Dependência ontológica",
       acronym: "",
@@ -129,7 +129,7 @@ Object.assign(window.TERM_BANK.items, {
   acesso: {
     group: "podiua", cats: ["filosofico"], status: "fundamento", symbol: "A(C, I₀)",
     related: ["consciencia", "i0", "projecao"],
-    image: "img/termos/termo-acesso.svg",
+    image: "assets/termos/podiua/acesso/imagem.webp",
     pt: {
       title: "Acesso ontológico",
       acronym: "",
@@ -179,7 +179,7 @@ Object.assign(window.TERM_BANK.items, {
   premanifesta: {
     group: "podiua", cats: ["filosofico"], status: "fundamento", symbol: "",
     related: ["projecao", "realidade", "estabilizacao"],
-    image: "img/termos/termo-premanifesta.svg",
+    image: "assets/termos/podiua/premanifesta/imagem.webp",
     pt: {
       title: "Configuração pré-manifesta",
       acronym: "",
@@ -229,7 +229,7 @@ Object.assign(window.TERM_BANK.items, {
   fenomenal: {
     group: "podiua", cats: ["filosofico"], status: "fundamento", symbol: "",
     related: ["realidade", "compartilhada", "consciencia"],
-    image: "img/termos/termo-fenomenal.svg",
+    image: "assets/termos/podiua/fenomenal/imagem.webp",
     pt: {
       title: "Realidade fenomenal",
       acronym: "",
@@ -254,7 +254,7 @@ Object.assign(window.TERM_BANK.items, {
   formal: {
     group: "podiua", cats: ["filosofico", "matematico"], status: "fundamento", symbol: "",
     related: ["realidade", "fisica"],
-    image: "img/termos/termo-formal.svg",
+    image: "assets/termos/podiua/formal/imagem.webp",
     pt: {
       title: "Realidade formal",
       acronym: "",
@@ -279,7 +279,7 @@ Object.assign(window.TERM_BANK.items, {
   fisica: {
     group: "podiua", cats: ["filosofico", "fisico"], status: "fundamento", symbol: "",
     related: ["realidade", "materia", "estabilizacao"],
-    image: "img/termos/termo-fisica.svg",
+    image: "assets/termos/podiua/fisica/imagem.webp",
     pt: {
       title: "Realidade física",
       acronym: "",
@@ -304,7 +304,7 @@ Object.assign(window.TERM_BANK.items, {
   compartilhada: {
     group: "podiua", cats: ["filosofico"], status: "fundamento", symbol: "",
     related: ["realidade", "coletiva", "multiagente", "materia"],
-    image: "img/termos/termo-compartilhada.svg",
+    image: "assets/termos/podiua/compartilhada/imagem.webp",
     pt: {
       title: "Realidade compartilhada",
       acronym: "",
@@ -354,7 +354,7 @@ Object.assign(window.TERM_BANK.items, {
   estabilizacao: {
     group: "podiua", cats: ["filosofico"], status: "fundamento", symbol: "Stb(M)",
     related: ["materia", "projecao", "fisica"],
-    image: "img/termos/termo-estabilizacao.svg",
+    image: "assets/termos/podiua/estabilizacao/imagem.webp",
     pt: {
       title: "Estabilização",
       acronym: "",
@@ -379,7 +379,7 @@ Object.assign(window.TERM_BANK.items, {
   coletiva: {
     group: "podiua", cats: ["filosofico"], status: "fundamento", symbol: "",
     related: ["compartilhada", "multiagente"],
-    image: "img/termos/termo-coletiva.svg",
+    image: "assets/termos/podiua/coletiva/imagem.webp",
     pt: {
       title: "Coerência coletiva",
       acronym: "",
@@ -404,7 +404,7 @@ Object.assign(window.TERM_BANK.items, {
   multiagente: {
     group: "podiua", cats: ["filosofico"], status: "fundamento", symbol: "",
     related: ["compartilhada", "coletiva", "projecao"],
-    image: "img/termos/termo-multiagente.svg",
+    image: "assets/termos/podiua/multiagente/imagem.webp",
     pt: {
       title: "Projeção multiagente",
       acronym: "",
@@ -429,7 +429,7 @@ Object.assign(window.TERM_BANK.items, {
   feedback: {
     group: "podiua", cats: ["filosofico"], status: "fundamento", symbol: "",
     related: ["i0", "consciencia", "materia", "condicao"],
-    image: "img/termos/termo-feedback.svg",
+    image: "assets/termos/podiua/feedback/imagem.webp",
     pt: {
       title: "Feedback sem fundamentação recíproca",
       acronym: "",
