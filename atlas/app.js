@@ -3,8 +3,16 @@ const nav = document.getElementById("nav");
 const sky = document.getElementById("sky");
 let lang = localStorage.getItem("cdr-lang") || "pt";
 let current = "";
+let glossaryQuery = "";
+let glossaryTheory = "todos";
+let glossaryCat = "todos";
+let podiuaDomain = "i0";
+let podiuaPath = "ontologia";
+let mapFocus = "";
 
 function t() { return window.ATLAS[lang]; }
+function k() { return window.KNOW[lang]; }
+function g() { return window.GLOSSARY[lang]; }
 
 function route() {
   const raw = (location.hash || "#/inicio").replace(/^#\/?/, "");
@@ -13,6 +21,8 @@ function route() {
 }
 
 function setLang(next) {
+  const y = window.scrollY;
+  const hash = location.hash;
   lang = next;
   localStorage.setItem("cdr-lang", lang);
   document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
@@ -22,11 +32,15 @@ function setLang(next) {
   document.querySelectorAll("[data-i18n]").forEach((node) => {
     node.textContent = t()[node.dataset.i18n];
   });
-  render(true);
+  render(true, true);
+  if ((location.hash || "#/inicio") === (hash || "#/inicio")) window.scrollTo(0, y);
 }
 
 function navHtml(active) {
-  return t().nav.map(([id, label]) => `<a class="${active === id ? "active" : ""}" href="#/${id}">${label}</a>`).join("");
+  const extra = lang === "pt"
+    ? [["linha", "Linha do tempo"], ["mapa", "Mapa"], ["arquitetura", "Arquitetura"]]
+    : [["linha", "Timeline"], ["mapa", "Map"], ["arquitetura", "Architecture"]];
+  return t().nav.concat(extra).map(([id, label]) => `<a class="${active === id ? "active" : ""}" href="#/${id}">${label}</a>`).join("");
 }
 
 function rising(items, kind) {
@@ -39,7 +53,37 @@ function rising(items, kind) {
   }).join("")}</ol>`;
 }
 
-function g() { return window.GLOSSARY[lang]; }
+function statusPill(status) {
+  const label = k().statuses[status] || status;
+  return `<span class="status status-${status}">${k().statusLabel}: ${label}</span>`;
+}
+
+function termOf(id) {
+  const base = g().terms[id];
+  const extra = window.TERM_BANK && window.TERM_BANK.items[id];
+  if (!base && !extra) return null;
+  const loc = extra ? extra[lang] : null;
+  return {
+    id,
+    group: (extra && extra.group) || (base && base.group),
+    cats: (extra && extra.cats) || [],
+    status: (extra && extra.status) || "fundamento",
+    symbol: (extra && extra.symbol) || "",
+    related: (extra && extra.related) || [],
+    image: (base && base.image) || (extra && extra.image),
+    video: base && base.video,
+    sim: base && base.sim,
+    legend: (base && base.legend) || (loc && loc.intuitive) || "",
+    title: loc ? (loc.acronym && loc.acronym !== loc.title ? `${loc.title} · ${loc.acronym}` : loc.title) : base.title,
+    loc,
+    body: base && base.body
+  };
+}
+
+function allTermIds() {
+  const ids = new Set([...Object.keys(g().terms), ...Object.keys(window.TERM_BANK.items)]);
+  return [...ids];
+}
 
 function videoBlock(pub) {
   const c = t();
@@ -56,60 +100,97 @@ function videoBlock(pub) {
 
 function termLinks(ids) {
   if (!ids || !ids.length) return "";
-  const gloss = g();
   return `
     <section class="section">
-      <h2>${gloss.termsTitle}</h2>
+      <h2>${g().termsTitle}</h2>
       <div class="grid">
         ${ids.map((id) => {
-          const term = gloss.terms[id];
+          const term = termOf(id);
+          if (!term) return "";
           return `<a class="card" href="#/glossario/${id}"><img src="${term.image}" alt="${term.title}"><h3>${term.title}</h3><p class="muted">${term.legend}</p></a>`;
         }).join("")}
       </div>
     </section>`;
 }
 
+function termCard(id) {
+  const term = termOf(id);
+  if (!term) return "";
+  return `<a class="card" href="#/glossario/${id}"><img src="${term.image}" alt="${term.title}"><h3>${term.title}</h3>${statusPill(term.status)}<p class="muted">${term.legend}</p></a>`;
+}
+
+function matchesTerm(id) {
+  const term = termOf(id);
+  if (!term) return false;
+  if (glossaryTheory !== "todos" && term.group !== glossaryTheory) return false;
+  if (glossaryCat !== "todos" && !(term.cats || []).includes(glossaryCat)) return false;
+  const q = glossaryQuery.trim().toLowerCase();
+  if (!q) return true;
+  const blob = [term.title, term.legend, term.symbol, term.loc && term.loc.intuitive, term.loc && term.loc.technical].join(" ").toLowerCase();
+  return blob.includes(q);
+}
+
 function glossary(id) {
   const gloss = g();
-  if (id && gloss.terms[id]) {
-    const term = gloss.terms[id];
+  if (id && termOf(id)) {
+    const term = termOf(id);
+    const loc = term.loc;
+    const related = (term.related || []).filter((rid) => termOf(rid));
     return `
       <article class="page essay">
         <p class="kicker">${gloss.title}</p>
         <h1>${term.title}</h1>
+        ${statusPill(term.status)}
         <figure><img src="${term.image}" alt="${term.title}"></figure>
-        <p class="legend">${gloss.legendLabel}: ${term.legend}</p>
-        <section class="section">
-          <h2>${gloss.simLabel}</h2>
-          <canvas id="term-sim" class="term-sim" data-sim="${term.sim}"></canvas>
-        </section>
-        <section class="section film">
-          <h2>${t().videoTitle}</h2>
-          <video controls playsinline preload="metadata" poster="${term.image}">
-            <source src="${term.video}" type="video/mp4">
-          </video>
-          <p class="legend">${gloss.legendLabel}: ${term.legend}</p>
-        </section>
-        <div class="prose">${term.body.map((paragraph) => `<p>${paragraph}</p>`).join("")}</div>
-        <div class="actions"><a class="btn" href="#/glossario">${gloss.backGlossary}</a></div>
+        ${term.video ? "" : `<p class="legend">${gloss.legendLabel}: ${term.legend}</p>`}
+        ${loc ? `
+          <div class="ficha">
+            <p><strong>${lang === "pt" ? "Definição intuitiva" : "Intuitive definition"}.</strong> ${loc.intuitive}</p>
+            <p><strong>${lang === "pt" ? "Definição técnica" : "Technical definition"}.</strong> ${loc.technical}</p>
+            <p><strong>${lang === "pt" ? "Função" : "Function"}.</strong> ${loc.role}</p>
+            ${term.symbol ? `<p><strong>${lang === "pt" ? "Símbolo" : "Symbol"}.</strong> ${term.symbol}</p>` : ""}
+            ${loc.equation ? `<p class="formula">${loc.equation}</p>` : ""}
+            <p><strong>${lang === "pt" ? "Diferenças" : "Differences"}.</strong> ${loc.differs}</p>
+            <p><strong>${lang === "pt" ? "Referências" : "References"}.</strong> ${loc.refs}</p>
+          </div>` : `<div class="prose">${(term.body || []).map((paragraph) => `<p>${paragraph}</p>`).join("")}</div>`}
+        ${term.sim ? `
+          <section class="section">
+            <h2>${gloss.simLabel}</h2>
+            <canvas id="term-sim" class="term-sim" data-sim="${term.sim}"></canvas>
+          </section>` : ""}
+        ${term.video ? `
+          <section class="section film">
+            <h2>${t().videoTitle}</h2>
+            <video controls playsinline preload="metadata" poster="${term.image}">
+              <source src="${term.video}" type="video/mp4">
+            </video>
+            <p class="legend">${gloss.legendLabel}: ${term.legend}</p>
+          </section>` : ""}
+        ${related.length ? `<section class="section"><h2>${k().related}</h2><div class="grid">${related.map(termCard).join("")}</div></section>` : ""}
+        <div class="actions">
+          <a class="btn" href="#/glossario">${gloss.backGlossary}</a>
+          <a class="btn" href="#/mapa/${id}">${k().mapTitle}</a>
+        </div>
       </article>`;
   }
+  const ids = allTermIds().filter(matchesTerm);
   return `
     <section class="page">
       <h1>${gloss.title}</h1>
       <p class="lead">${gloss.lead}</p>
-      ${gloss.groups.map(([group, title]) => `
-        <section class="section">
-          <h2>${title}</h2>
-          <div class="grid">
-            ${Object.entries(gloss.terms).filter(([, term]) => term.group === group).map(([key, term]) => `
-              <a class="card" href="#/glossario/${key}">
-                <img src="${term.image}" alt="${term.title}">
-                <h3>${term.title}</h3>
-                <p class="muted">${term.legend}</p>
-              </a>`).join("")}
-          </div>
-        </section>`).join("")}
+      <div class="filters">
+        <label>${k().search}<input id="gloss-q" type="search" value="${glossaryQuery.replace(/"/g, "&quot;")}"></label>
+        <div class="chips">
+          <button type="button" class="chip ${glossaryTheory === "todos" ? "active" : ""}" data-theory="todos">${k().filterAll}</button>
+          ${gloss.groups.map(([group, title]) => `<button type="button" class="chip ${glossaryTheory === group ? "active" : ""}" data-theory="${group}">${title}</button>`).join("")}
+        </div>
+        <div class="chips">
+          <button type="button" class="chip ${glossaryCat === "todos" ? "active" : ""}" data-cat="todos">${k().filterAll}</button>
+          ${k().filters.map(([cat, title]) => `<button type="button" class="chip ${glossaryCat === cat ? "active" : ""}" data-cat="${cat}">${title}</button>`).join("")}
+        </div>
+      </div>
+      <p class="muted">${ids.length} ${lang === "pt" ? "termos" : "terms"}</p>
+      ${ids.length ? `<div class="grid">${ids.map(termCard).join("")}</div>` : `<p class="limit">${lang === "pt" ? "Nenhum termo corresponde a esta busca e a estes filtros." : "No term matches this search and these filters."}</p>`}
     </section>`;
 }
 
@@ -196,8 +277,18 @@ function startReel() {
   }, 2800);
 }
 
+function layerBlock(rows) {
+  return `
+    <section class="section" id="camadas">
+      <h2>${k().layers}</h2>
+      <nav class="layer-nav">${rows.map((row, index) => `<a href="#camada-${index}">${row[0]}</a>`).join("")}</nav>
+      ${rows.map((row, index) => `<article class="panel" id="camada-${index}"><h3>${row[0]}</h3><p>${row[1]}</p></article>`).join("")}
+    </section>`;
+}
+
 function home() {
   const c = t();
+  const know = k();
   return `
     <section class="page hero">
       <div>
@@ -206,7 +297,8 @@ function home() {
         <p class="lead">${c.homeLead}</p>
         <div class="actions">
           <a class="btn primary" href="#/teorias">${c.homePrimary}</a>
-          <a class="btn" href="#/acervo">${c.homeSecondary}</a>
+          <a class="btn" href="#/resultados">${know.resultsLink}</a>
+          <a class="btn" href="#/acervo">${know.papersLink}</a>
           <button class="btn" type="button" data-tour="start">${c.tourStart}</button>
         </div>
       </div>
@@ -215,6 +307,21 @@ function home() {
         <figcaption>${c.homeSimLabel}</figcaption>
       </figure>
     </section>
+    <section class="section">
+      <h2>${know.whatTitle}</h2>
+      <p class="lead">${know.what}</p>
+    </section>
+    <section class="section">
+      <h2>${know.relationTitle}</h2>
+      <figure class="diagram"><img src="img/arquitetura-integrada.svg" alt="${know.archTitle}"><figcaption>${lang === "pt" ? "Em tela estreita, deslize o diagrama para ver TSQP e CDR." : "On a narrow screen, slide the diagram to see TSQP and CDR."}</figcaption></figure>
+      <p>${know.relation}</p>
+      <p class="limit">${know.synthesis}</p>
+      <div class="actions">
+        <a class="btn" href="#/arquitetura">${know.archTitle}</a>
+        <a class="btn" href="#/linha">${know.timelineTitle}</a>
+        <a class="btn" href="#/mapa">${know.mapTitle}</a>
+      </div>
+    </section>
     <section class="section film">
       <h2>${c.homeVideoTitle}</h2>
       <p class="muted">${c.homeVideoLead}</p>
@@ -222,6 +329,19 @@ function home() {
         <source src="/__cursor/assets/video/programa.mp4" type="video/mp4">
       </video>
       <p class="legend">${g().legendLabel}: ${c.homeVideoLead}</p>
+    </section>
+    <section class="section">
+      <h2>${know.startTitle}</h2>
+      <p class="muted">${lang === "pt" ? "A sequência pedagógica é PODIUA → TSQP → CDR. Ela não é a cronologia documental." : "The pedagogical sequence is PODIUA → TSQP → CDR. It is not the documentary chronology."}</p>
+      <div class="grid">
+        ${know.reading.map(([title, role, short, learn, href]) => `
+          <a class="card" href="${href}">
+            <h3>${title}</h3>
+            <p><strong>${know.role}.</strong> ${role}</p>
+            <p class="muted">${short}</p>
+            <p><strong>${know.learn}.</strong> ${learn}</p>
+          </a>`).join("")}
+      </div>
     </section>
     <section class="section">
       <h2>${c.sequenceTitle}</h2>
@@ -238,10 +358,57 @@ function home() {
     </section>`;
 }
 
+function podiuaExplorer() {
+  const domains = {
+    i0: termOf("i0"),
+    consciencia: termOf("consciencia"),
+    projecao: termOf("projecao"),
+    realidade: termOf("realidade"),
+    materia: termOf("materia")
+  };
+  const currentDomain = domains[podiuaDomain] || domains.i0;
+  const pathText = podiuaPath === "acesso"
+    ? (lang === "pt"
+      ? "Via de acesso: Realidade/Matéria → Consciência → Informação. Essa via não inverte a hierarquia de fundamentação."
+      : "Access path: Reality/Matter → Consciousness → Information. This path does not reverse the grounding hierarchy.")
+    : (lang === "pt"
+      ? "Hierarquia ontológica: I₀ ⇒ₒ C ⇒ₒ P ⇒ₒ R ⇒ₒ M. A seta indica dependência, não uma cadeia temporal."
+      : "Ontological hierarchy: I₀ ⇒ₒ C ⇒ₒ P ⇒ₒ R ⇒ₒ M. The arrow marks dependence, not a temporal chain.");
+  return `
+    <section class="section" id="dominios">
+      <h2>${lang === "pt" ? "Arquitetura clicável da PODIUA" : "Clickable PODIUA architecture"}</h2>
+      <p class="limit">${lang === "pt" ? "Modelo visual conceitual da arquitetura ontológica da PODIUA — não representa uma simulação física ou uma validação experimental." : "Conceptual visual model of the PODIUA ontological architecture — it is not a physical simulation or an experimental validation."}</p>
+      <div class="chips">
+        ${[["i0", "I₀"], ["consciencia", "C"], ["projecao", "P"], ["realidade", "R"], ["materia", "M"]].map(([id, label]) => `<button type="button" class="chip ${podiuaDomain === id ? "active" : ""}" data-domain="${id}">${label}</button>`).join("")}
+        <button type="button" class="chip ${podiuaPath === "ontologia" ? "active" : ""}" data-path="ontologia">${lang === "pt" ? "Hierarquia" : "Hierarchy"}</button>
+        <button type="button" class="chip ${podiuaPath === "acesso" ? "active" : ""}" data-path="acesso">${lang === "pt" ? "Via de acesso" : "Access path"}</button>
+      </div>
+      <p>${pathText}</p>
+      <article class="panel">
+        <h3>${currentDomain.title}</h3>
+        ${statusPill(currentDomain.status)}
+        <p>${currentDomain.loc.technical}</p>
+        <p><strong>${lang === "pt" ? "O que não significa" : "What it does not mean"}.</strong> ${currentDomain.loc.differs}</p>
+        <a class="btn" href="#/glossario/${currentDomain.id}">${g().openTerm}</a>
+      </article>
+      <figure><img src="img/podiua-sequencia.jpg" alt="I0, C, P, R, M"></figure>
+      <article class="panel">
+        <h3>${lang === "pt" ? "Três notações, três funções" : "Three notations, three functions"}</h3>
+        <p class="formula">I₀ ⇒ₒ C ⇒ₒ P ⇒ₒ R ⇒ₒ M</p>
+        <p>${lang === "pt" ? "Dependência ontológica." : "Ontological dependence."}</p>
+        <p class="formula">${lang === "pt" ? "Realidade/Matéria → Consciência → Informação" : "Reality/Matter → Consciousness → Information"}</p>
+        <p>${lang === "pt" ? "Via de acesso mediado pela consciência." : "Access path mediated by consciousness."}</p>
+        <p class="formula">I₀ → A(C, I₀) → K(P) → Mnf(R) → Stb(M)</p>
+        <p>${lang === "pt" ? "Percurso conceitual de acesso, configuração, manifestação e estabilização. Nenhuma dessas notações é uma equação física validada." : "Conceptual path of access, configuration, manifestation, and stabilization. None of these notations is a validated physical equation."}</p>
+      </article>
+    </section>`;
+}
+
 function theoryHub(id) {
   const c = t();
   const item = c.theories[id];
   const main = c.publications[item.main];
+  const layers = id === "podiua" ? k().layersPodiua : id === "tsqp" ? k().layersTsqp : k().layersCdr;
   return `
     <article class="page essay">
       <div class="split">
@@ -256,6 +423,10 @@ function theoryHub(id) {
           ${rising(item.steps.map((step) => [step, ""]), "compact")}
         </div>
       </div>
+      ${layerBlock(layers)}
+      ${id === "podiua" ? podiuaExplorer() : ""}
+      ${id === "tsqp" ? `<section class="section"><h2>${k().evoTitle}</h2><p>${k().evoLead}</p><figure><img src="img/tsqp-evolucao.jpg" alt="P1 P2 P3 P4 P5"></figure><a class="btn" href="#/evolucao">${k().evoTitle}</a></section>` : ""}
+      ${id === "cdr" ? `<section class="section"><p class="limit">${lang === "pt" ? "Relativity, na CDR, significa relatividade ao kernel de referência. Não é a relatividade de Einstein. ε não mede consciência." : "Relativity, in CDR, means relativity to the reference kernel. It is not Einstein's relativity. ε does not measure consciousness."}</p><a class="btn" href="#/resultados">${k().phasesTitle}</a></section>` : ""}
       ${videoBlock(main)}
       <div class="prose">
         ${item.body.map((paragraph) => `<p>${paragraph}</p>`).join("")}
@@ -271,6 +442,7 @@ function theoryHub(id) {
       </section>
       <div class="actions">
         <a class="btn" href="#/teorias">${c.nav[1][1]}</a>
+        <a class="btn" href="#/arquitetura">${k().archTitle}</a>
         <a class="btn primary" href="${main.pdf}" target="_blank" rel="noopener">${c.openArchive}</a>
       </div>
     </article>`;
@@ -278,6 +450,7 @@ function theoryHub(id) {
 
 function theories(id) {
   const c = t();
+  if (id === "evolucao") return evolution();
   if (id && c.theories[id]) return theoryHub(id);
   return `
     <section class="page">
@@ -295,6 +468,10 @@ function theories(id) {
             </a>`;
         }).join("")}
       </div>
+      <div class="actions">
+        <a class="btn" href="#/evolucao">${k().evoTitle}</a>
+        <a class="btn" href="#/arquitetura">${k().archTitle}</a>
+      </div>
     </section>`;
 }
 
@@ -302,18 +479,16 @@ function publication(id) {
   const c = t();
   const pub = c.publications[id];
   if (!pub) return archive("");
+  const meta = k().documents.find((row) => row[0] === id);
   return `
     <article class="page essay viewer">
       <p class="kicker">${pub.kicker}</p>
       <h1>${pub.title}</h1>
       <p class="lead">${pub.lead}</p>
+      ${meta ? `<p class="muted">${meta[2]} · ${meta[3]} · ${meta[4]} · ${meta[5]} · ${meta[6]} ${lang === "pt" ? "páginas" : "pages"}</p><p>${meta[7]}</p>${meta[8] ? `<p><a href="${meta[8]}" target="_blank" rel="noopener">Zenodo</a></p>` : `<p class="limit">${k().pendingZenodo}</p>`}` : ""}
       <div class="split">
-        <figure>
-          <img src="${pub.image}" alt="${pub.title}">
-        </figure>
-        <figure>
-          <img src="${pub.detail}" alt="${pub.title}">
-        </figure>
+        <figure><img src="${pub.image}" alt="${pub.title}"></figure>
+        <figure><img src="${pub.detail}" alt="${pub.title}"></figure>
       </div>
       ${videoBlock(pub)}
       ${highlightBlock(pub)}
@@ -345,6 +520,19 @@ function archive(id) {
           <p class="muted">${text}</p>
           ${pubCards(c.publicationsOrder.filter((key) => c.publications[key].group === group))}
         </section>`).join("")}
+      <section class="section">
+        <h2>${k().docsTitle}</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>${lang === "pt" ? "Documento" : "Document"}</th><th>${lang === "pt" ? "Data" : "Date"}</th><th>${lang === "pt" ? "Páginas" : "Pages"}</th><th>Zenodo</th></tr></thead>
+            <tbody>
+              ${k().documents.map((row) => `<tr><td><a href="#/acervo/${row[0]}">${row[1]}</a></td><td>${row[3]}</td><td>${row[6]}</td><td>${row[8] ? `<a href="${row[8]}" target="_blank" rel="noopener">${row[8].split("zenodo.")[1]}</a>` : (lang === "pt" ? "Pendente" : "Pending")}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+        <p class="limit">${k().pendingZenodo}</p>
+        <p><a href="https://github.com/ThiagoLuzpY/cdr-phase3.2-Regime-Lag-Conditional-EEG-RNG" target="_blank" rel="noopener">GitHub · cdr-phase3.2-Regime-Lag-Conditional-EEG-RNG</a></p>
+      </section>
     </section>`;
 }
 
@@ -354,7 +542,7 @@ function results() {
     <section class="page split">
       <figure>
         <img src="img/dominios.jpg" alt="${c.resultsTitle}">
-        <figcaption>${c.resultsTitle}</figcaption>
+        <figcaption>${lang === "pt" ? "Domínios já analisados" : "Domains already analyzed"}</figcaption>
       </figure>
       <div>
         <h1>${c.resultsTitle}</h1>
@@ -362,7 +550,21 @@ function results() {
       </div>
     </section>
     <section class="section">
-      ${rising(c.results.map((row) => [row[0], row[1], row[2]]))}
+      <h2>${k().phasesTitle}</h2>
+      <div class="phase-grid">
+        ${k().phases.map(([title, status, text]) => `
+          <article class="panel">
+            <h3>${title}</h3>
+            ${statusPill(status)}
+            <p>${text}</p>
+          </article>`).join("")}
+      </div>
+    </section>
+    <section class="section">
+      <h2>${k().nextTitle}</h2>
+      ${statusPill("pendente")}
+      <p>${k().nextText}</p>
+      <a class="btn" href="#/protocolo">${c.protocolTitle}</a>
     </section>`;
 }
 
@@ -377,42 +579,197 @@ function protocol() {
       <div>
         <h1>${c.protocolTitle}</h1>
         <p class="lead">${c.protocolLead}</p>
+        ${statusPill("pendente")}
         ${rising(c.protocolPoints.map((item, index) => [String(index + 1).padStart(2, "0"), item, ""]))}
         <p class="formula">${c.protocolCmd}</p>
+        <p>${k().nextText}</p>
       </div>
+    </section>`;
+}
+
+function timeline() {
+  return `
+    <section class="page">
+      <h1>${k().timelineTitle}</h1>
+      <p class="lead">${k().timelineLead}</p>
+      ${rising(k().timeline.map((row) => [row[0], row[1], row[2]]))}
+      <p class="limit">${k().conceptTimeline}</p>
+      <p class="muted">${lang === "pt" ? "A ordem de leitura continua PODIUA → TSQP → CDR." : "The reading order remains PODIUA → TSQP → CDR."}</p>
+    </section>`;
+}
+
+function architecture() {
+  return `
+    <section class="page">
+      <h1>${k().archTitle}</h1>
+      <figure class="diagram"><img src="img/arquitetura-integrada.svg" alt="${k().archTitle}"><figcaption>${lang === "pt" ? "Em tela estreita, deslize o diagrama para ver TSQP e CDR." : "On a narrow screen, slide the diagram to see TSQP and CDR."}</figcaption></figure>
+      <p class="lead">${k().relation}</p>
+      <p class="limit">${k().synthesis}</p>
+      <div class="grid">
+        ${k().relations.map(([title, kind, text]) => `<article class="panel"><p class="kicker">${kind}</p><h3>${title}</h3><p>${text}</p></article>`).join("")}
+      </div>
+      <section class="section">
+        <h2>${lang === "pt" ? "O que não se identifica" : "What is not identified"}</h2>
+        <ul class="plain">
+          <li>I₀ ≠ MQC</li>
+          <li>${lang === "pt" ? "Consciência ontológica ≠ CFQ" : "Ontological consciousness ≠ CFQ"}</li>
+          <li>${lang === "pt" ? "Projeção da PODIUA ≠ P_c, EQP, EQEP ou HCP" : "PODIUA projection ≠ P_c, EQP, EQEP, or HCP"}</li>
+          <li>χ ≠ ${lang === "pt" ? "consciência" : "consciousness"}</li>
+          <li>ε ≠ ${lang === "pt" ? "intensidade de consciência" : "intensity of consciousness"}</li>
+        </ul>
+      </section>
+    </section>`;
+}
+
+function evolution() {
+  return `
+    <section class="page">
+      <h1>${k().evoTitle}</h1>
+      <p class="lead">${k().evoLead}</p>
+      <figure><img src="img/tsqp-evolucao.jpg" alt="P1 P2 P3 P4 P5"></figure>
+      <div class="grid">
+        ${k().evolution.map(([mark, title, text]) => `<article class="panel"><p class="kicker">${mark}</p><h3>${title}</h3><p>${text}</p><a class="btn" href="#/acervo/${mark.toLowerCase()}">${t().openDoc}</a></article>`).join("")}
+      </div>
+      <section class="section">
+        <h2>${lang === "pt" ? "Comparação P1–P5" : "Comparison P1–P5"}</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>${lang === "pt" ? "Elemento" : "Element"}</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th></tr></thead>
+            <tbody>${k().compare.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody>
+          </table>
+        </div>
+      </section>
+      <p class="limit">${lang === "pt" ? "O PDF de P4 trata aplicações cosmológicas. O PDF de P5 trata a consolidação da TSQP. Uma nota posterior que descreveu P4 como módulo só de simulação e P5 como física da vida não coincide com os títulos e o conteúdo desses PDFs." : "The P4 PDF treats cosmological applications. The P5 PDF treats the consolidation of TSQP. A later note that described P4 as a simulation-only module and P5 as a physics of life does not match the titles and content of those PDFs."}</p>
+    </section>`;
+}
+
+function conceptMap(id) {
+  const focus = id && termOf(id) ? id : (mapFocus && termOf(mapFocus) ? mapFocus : "i0");
+  const term = termOf(focus);
+  const nodes = ["i0", "consciencia", "projecao", "realidade", "materia", "mqc", "cfq", "pc", "p0", "deltachi", "epsilon"];
+  return `
+    <section class="page">
+      <h1>${k().mapTitle}</h1>
+      <p class="lead">${k().mapLead}</p>
+      <p class="limit">${k().synthesis}</p>
+      <div class="map">
+        ${nodes.map((nid) => {
+          const node = termOf(nid);
+          return `<a class="map-node ${nid === focus ? "active" : ""}" href="#/mapa/${nid}">${node.title}</a>`;
+        }).join("")}
+      </div>
+      <article class="panel">
+        <h2>${term.title}</h2>
+        ${statusPill(term.status)}
+        <p>${term.loc ? term.loc.technical : term.legend}</p>
+        ${term.loc && term.loc.equation ? `<p class="formula">${term.loc.equation}</p>` : ""}
+        <p>${term.loc ? term.loc.differs : ""}</p>
+        <p class="muted">${term.loc ? term.loc.refs : ""}</p>
+        <div class="actions">
+          <a class="btn primary" href="#/glossario/${focus}">${g().openTerm}</a>
+        </div>
+        <div class="chips">${(term.related || []).filter((rid) => termOf(rid)).map((rid) => `<a class="chip" href="#/mapa/${rid}">${termOf(rid).title}</a>`).join("")}</div>
+      </article>
     </section>`;
 }
 
 function view() {
   const { page, id } = route();
   if (page === "teorias") return theories(id);
+  if (page === "evolucao") return evolution();
   if (page === "glossario") return glossary(id);
   if (page === "acervo") return archive(id);
   if (page === "resultados") return results();
   if (page === "protocolo") return protocol();
+  if (page === "linha") return timeline();
+  if (page === "mapa") return conceptMap(id);
+  if (page === "arquitetura") return architecture();
   return home();
 }
 
-function render(instant) {
+function pageTitle() {
+  const { page, id } = route();
+  const names = {
+    inicio: lang === "pt" ? "Início" : "Home",
+    teorias: lang === "pt" ? "Teorias" : "Theories",
+    glossario: lang === "pt" ? "Glossário" : "Glossary",
+    acervo: lang === "pt" ? "Acervo" : "Archive",
+    resultados: lang === "pt" ? "Resultados" : "Results",
+    protocolo: lang === "pt" ? "Protocolo" : "Protocol",
+    linha: k().timelineTitle,
+    mapa: k().mapTitle,
+    arquitetura: k().archTitle,
+    evolucao: k().evoTitle
+  };
+  const term = page === "glossario" && id ? termOf(id) : null;
+  return `${term ? term.title : (names[page] || names.inicio)} · Atlas CDR`;
+}
+
+function bindPage() {
+  const sim = stage.querySelector("#term-sim");
+  if (sim && window.startTermSim) window.startTermSim(sim.dataset.sim);
+  if (stage.querySelector("#home-sim") && window.startHomeSim) window.startHomeSim();
+  stage.querySelectorAll("[data-tour]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.tour === "start") tourIndex = 0;
+      if (btn.dataset.tour === "next") tourIndex = Math.min(TOUR.length - 1, tourIndex + 1);
+      if (btn.dataset.tour === "prev") tourIndex = Math.max(0, tourIndex - 1);
+      if (btn.dataset.tour === "end") tourIndex = -1;
+      if (tourIndex >= 0 && location.hash !== TOUR[tourIndex]) location.hash = TOUR[tourIndex];
+      else render(true);
+    });
+  });
+  const search = stage.querySelector("#gloss-q");
+  if (search) {
+    search.addEventListener("input", () => {
+      glossaryQuery = search.value;
+      const y = window.scrollY;
+      render(true, true);
+      window.scrollTo(0, y);
+      const again = stage.querySelector("#gloss-q");
+      if (again) {
+        again.focus();
+        again.setSelectionRange(again.value.length, again.value.length);
+      }
+    });
+  }
+  stage.querySelectorAll("[data-theory]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      glossaryTheory = btn.dataset.theory;
+      render(true, true);
+    });
+  });
+  stage.querySelectorAll("[data-cat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      glossaryCat = btn.dataset.cat;
+      render(true, true);
+    });
+  });
+  stage.querySelectorAll("[data-domain]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      podiuaDomain = btn.dataset.domain;
+      render(true, true);
+    });
+  });
+  stage.querySelectorAll("[data-path]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      podiuaPath = btn.dataset.path;
+      render(true, true);
+    });
+  });
+}
+
+function render(instant, keepScroll) {
   const { page } = route();
   nav.innerHTML = navHtml(page);
+  document.title = pageTitle();
+  const meta = document.querySelector('meta[name="description"]');
+  if (meta) meta.setAttribute("content", k().what);
   const paint = () => {
     stage.innerHTML = view() + tourBar();
     startReel();
-    const sim = stage.querySelector("#term-sim");
-    if (sim && window.startTermSim) window.startTermSim(sim.dataset.sim);
-    if (stage.querySelector("#home-sim") && window.startHomeSim) window.startHomeSim();
-    stage.querySelectorAll("[data-tour]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (btn.dataset.tour === "start") tourIndex = 0;
-        if (btn.dataset.tour === "next") tourIndex = Math.min(TOUR.length - 1, tourIndex + 1);
-        if (btn.dataset.tour === "prev") tourIndex = Math.max(0, tourIndex - 1);
-        if (btn.dataset.tour === "end") tourIndex = -1;
-        if (tourIndex >= 0 && location.hash !== TOUR[tourIndex]) location.hash = TOUR[tourIndex];
-        else render(true);
-      });
-    });
-    window.scrollTo({ top: 0, behavior: instant ? "auto" : "smooth" });
+    bindPage();
+    if (!keepScroll) window.scrollTo({ top: 0, behavior: instant ? "auto" : "smooth" });
   };
   const existing = stage.querySelector(".page");
   if (!instant && existing && current) {

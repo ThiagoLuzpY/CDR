@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Fisher">
+  <rect width="640" height="360" fill="#071018"/>
+  <circle cx="140" cy="112" r="42" fill="none" stroke="#7fd0d6" stroke-width="3"/>
+  <circle cx="320" cy="168" r="58" fill="none" stroke="#e4c48a" stroke-width="3"/>
+  <circle cx="500" cy="210" r="34" fill="none" stroke="#9ad7c2" stroke-width="3"/>
+  <path d="M182 112 C 240 112, 250 150, 262 160" fill="none" stroke="#e4c48a" stroke-width="2"/>
+  <path d="M378 170 C 430 170, 450 196, 466 204" fill="none" stroke="#7fd0d6" stroke-width="2"/>
+  <text x="36" y="312" fill="#f6f0e6" font-family="Georgia, serif" font-size="30">Fisher</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-label="PODIUA TSQP CDR">
+  <rect width="1200" height="640" fill="#071018"/>
+  <text x="200" y="56" text-anchor="middle" fill="#e4c48a" font-family="Georgia, serif" font-size="36">PODIUA</text>
+  <text x="600" y="56" text-anchor="middle" fill="#e4c48a" font-family="Georgia, serif" font-size="36">TSQP</text>
+  <text x="1000" y="56" text-anchor="middle" fill="#e4c48a" font-family="Georgia, serif" font-size="36">CDR</text>
+  <g fill="none" stroke="#e4c48a" stroke-width="2">
+    <circle cx="200" cy="120" r="28"/><circle cx="200" cy="200" r="28"/><circle cx="200" cy="280" r="28"/><circle cx="200" cy="360" r="28"/><circle cx="200" cy="440" r="28"/>
+    <path d="M200 148 V172 M200 228 V252 M200 308 V332 M200 388 V412"/>
+  </g>
+  <g fill="#f6f0e6" font-family="Georgia, serif" font-size="28" text-anchor="middle">
+    <text x="200" y="130">I₀</text><text x="200" y="210">C</text><text x="200" y="290">P</text><text x="200" y="370">R</text><text x="200" y="450">M</text>
+  </g>
+  <g fill="none" stroke="#7fd0d6" stroke-width="2">
+    <circle cx="600" cy="120" r="28"/><circle cx="600" cy="200" r="28"/><circle cx="600" cy="280" r="28"/><circle cx="600" cy="360" r="28"/>
+    <path d="M600 148 V172 M600 228 V252 M600 308 V332"/>
+    <circle cx="440" cy="470" r="24"/><circle cx="520" cy="470" r="24"/><circle cx="600" cy="470" r="24"/><circle cx="680" cy="470" r="24"/><circle cx="760" cy="470" r="24"/>
+    <path d="M464 470 H496 M544 470 H576 M624 470 H656 M704 470 H736"/>
+  </g>
+  <g fill="#f6f0e6" font-family="Georgia, serif" font-size="24" text-anchor="middle">
+    <text x="600" y="128">CFQ</text><text x="600" y="208">MQC</text><text x="600" y="288">EQP</text><text x="600" y="368">Pc</text>
+    <text x="440" y="478">P1</text><text x="520" y="478">P2</text><text x="600" y="478">P3</text><text x="680" y="478">P4</text><text x="760" y="478">P5</text>
+  </g>
+  <g fill="none" stroke="#7fd0d6" stroke-width="2">
+    <circle cx="1000" cy="120" r="28"/><circle cx="1000" cy="210" r="28"/><circle cx="1000" cy="300" r="28"/><circle cx="1000" cy="390" r="28"/>
+    <path d="M1000 148 V182 M1000 238 V272 M1000 328 V362"/>
+  </g>
+  <g fill="#f6f0e6" font-family="Georgia, serif" font-size="28" text-anchor="middle">
+    <text x="1000" y="130">P₀</text><text x="1000" y="220">Δχ</text><text x="1000" y="310">ε</text><text x="1000" y="400">Pε</text>
+    <text x="1000" y="470" fill="#e4c48a" font-size="24">H₀  ε = 0</text>
+    <text x="1000" y="508" fill="#e4c48a" font-size="24">H₁  ε &gt; 0</text>
+  </g>
+</svg>

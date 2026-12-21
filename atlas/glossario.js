@@ -1,7 +1,7 @@
 window.GLOSSARY = {
   pt: {
     title: "Glossário",
-    lead: "Cada termo abre uma página própria, com foto, simulação, vídeo e legenda do que a cena mostra.",
+    lead: "O glossário é pesquisável. Cada termo abre definição intuitiva, definição técnica, função, símbolo, limites, referências e estado epistemológico. Os termos que já tinham foto, simulação e vídeo continuam com esses recursos.",
     legendLabel: "Legenda",
     simLabel: "Simulação",
     openTerm: "Abrir o termo",
@@ -40,7 +40,7 @@ window.GLOSSARY = {
   },
   en: {
     title: "Glossary",
-    lead: "Each term opens its own page, with a photo, a simulation, a video, and a caption of what the scene shows.",
+    lead: "The glossary is searchable. Each term opens an intuitive definition, a technical definition, its function, symbol, limits, references, and epistemic status. Terms that already had a photo, a simulation, and a video keep those resources.",
     legendLabel: "Caption",
     simLabel: "Simulation",
     openTerm: "Open the term",
@@ -80,9 +80,9 @@ window.GLOSSARY = {
 };
 
 window.PAGE_TERMS = {
-  podiua: ["i0", "consciencia", "projecao", "realidade", "materia"],
-  tsqp: ["cfq", "mqc", "phi", "kappa", "eqep", "sqp"],
-  cdr: ["p0", "deltachi", "epsilon", "sincronizacao"],
+  podiua: ["podiua", "i0", "consciencia", "projecao", "realidade", "materia", "dependencia", "compartilhada"],
+  tsqp: ["tsqp", "cfq", "mqc", "eqp", "eqep", "pc", "ac", "kappa", "sqp"],
+  cdr: ["cdr", "p0", "deltachi", "epsilon", "pe", "h0", "h1", "sincronizacao"],
   teoria: ["cfq", "mqc", "phi", "sqp", "eqep"],
   p1: ["cfq", "phi", "kappa"],
   p2: ["mqc", "cfq"],
