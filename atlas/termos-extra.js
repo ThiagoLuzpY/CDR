@@ -32,7 +32,7 @@ Object.assign(window.TERM_BANK.items, {
   p4: {
     group: "tsqp", cats: ["matematico"], status: "simulacao", symbol: "P4",
     related: ["mqc", "cfq", "eqp"],
-    image: "img/p4-cosmos.jpg",
+    image: "img/p4-simulacao.jpg",
     pt: { title: "P4 · Simulações e testes computacionais", acronym: "P4" },
     en: { title: "P4 · Simulations and computational tests", acronym: "P4" }
   },
@@ -67,7 +67,7 @@ Object.assign(window.TERM_BANK.items, {
   "tsqp-simulacao": {
     group: "tsqp", cats: ["experimental"], status: "simulacao", symbol: "",
     related: ["eqp", "p4"],
-    image: "img/p4-cosmos.jpg",
+    image: "img/p4-simulacao.jpg",
     pt: { title: "Simulação e validação experimental", acronym: "" },
     en: { title: "Simulation and experimental validation", acronym: "" }
   },

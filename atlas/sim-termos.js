@@ -137,18 +137,23 @@
       }
       label(ctx, lang ? "Configuração abstrata. Ainda não é matéria." : "Abstract configuration. It is not yet matter.");
     } else if (kind === "fenomenal") {
-      const shift = Math.sin(t * 0.7) * Math.min(80, w * 0.08);
-      ctx.fillStyle = "#1b3344";
+      const close = (Math.sin(t * 0.45) + 1) / 2;
+      const scale = 0.72 + close * 0.45;
+      ctx.fillStyle = "#3a2a1c";
+      ctx.fillRect(40, h * 0.62, w - 80, 18);
+      ctx.fillStyle = "#c4a46a";
       ctx.beginPath();
-      ctx.moveTo(30, h - 60);
-      ctx.lineTo(cx + shift, 80);
-      ctx.lineTo(w - 30, h - 60);
-      ctx.closePath();
+      ctx.ellipse(w * 0.38, h * 0.58, 54 * scale, 28 * scale, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = "#e4c48a";
-      ctx.lineWidth = 3;
-      ctx.strokeRect(40 + shift, h - 170, 150, 80);
-      label(ctx, lang ? "A mesma cena, vista de outro ponto." : "The same scene, seen from another point.");
+      ctx.fillStyle = "#8d9398";
+      ctx.beginPath();
+      ctx.ellipse(w * 0.58, h * 0.6, 36 * scale, 26 * scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#d7eef2";
+      ctx.strokeRect(w * 0.46, h * 0.28, 28 * scale, 70 * scale);
+      label(ctx, close > 0.55
+        ? (lang ? "Perspectiva subjetiva da mesma cena." : "Subjective viewpoint of the same scene.")
+        : (lang ? "Vista compartilhada. A percepção não cria a cena." : "Shared view. Perception does not create the scene."));
     } else if (kind === "formal") {
       ctx.strokeStyle = "rgba(127,208,214,0.7)";
       ctx.lineWidth = 2;
@@ -199,17 +204,38 @@
       });
       label(ctx, lang ? "Perspectivas diferentes. Os mesmos elementos permanecem." : "Different perspectives. The same elements remain.");
     } else if (kind === "estabilizacao") {
-      const amp = (1 - Math.min(1, u * 1.1)) * Math.min(70, h * 0.18);
-      ctx.strokeStyle = "#7fd0d6";
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      for (let x = 36; x < w - 36; x += 4) {
-        const y = cy + Math.sin(x / 32 + t * 3) * amp;
-        if (x === 36) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+      const settle = Math.min(1, u * 1.15);
+      const amp = (1 - settle) * Math.min(28, h * 0.08);
+      const nodes = [];
+      for (let row = 0; row < 4; row++) {
+        for (let col = 0; col < 5; col++) {
+          const baseX = cx - 120 + col * 60;
+          const baseY = cy - 78 + row * 52;
+          const jitterX = Math.sin(t * 3 + row * 1.7 + col) * amp;
+          const jitterY = Math.cos(t * 2.4 + col * 1.3 + row) * amp;
+          nodes.push([baseX + jitterX, baseY + jitterY]);
+        }
       }
-      ctx.stroke();
-      label(ctx, lang ? "A variação diminui até a forma ficar estável." : "Variation decreases until the form stays stable.");
+      ctx.strokeStyle = settle > 0.85 ? "#e4c48a" : "#7fd0d6";
+      ctx.lineWidth = 2;
+      nodes.forEach((point, i) => {
+        const col = i % 5;
+        const row = Math.floor(i / 5);
+        if (col < 4) {
+          ctx.beginPath();
+          ctx.moveTo(point[0], point[1]);
+          ctx.lineTo(nodes[i + 1][0], nodes[i + 1][1]);
+          ctx.stroke();
+        }
+        if (row < 3) {
+          ctx.beginPath();
+          ctx.moveTo(point[0], point[1]);
+          ctx.lineTo(nodes[i + 5][0], nodes[i + 5][1]);
+          ctx.stroke();
+        }
+      });
+      nodes.forEach((point) => node(ctx, point[0], point[1], 5, settle > 0.85 ? "#e4c48a" : "#7fd0d6"));
+      label(ctx, lang ? "A mesma estrutura oscila menos até ficar estável. Metáfora conceitual." : "The same structure oscillates less until it stays stable. Conceptual metaphor.");
     } else if (kind === "coletiva") {
       for (let i = 0; i < 5; i++) {
         const a = (i / 5) * Math.PI * 2 + 0.4;

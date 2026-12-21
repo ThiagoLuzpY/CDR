@@ -29,14 +29,14 @@ window.startHomeSim = function startHomeSim() {
   fitCanvas(canvas, ctx);
   const stages = pt
     ? [
-        ["PODIUA", "I₀ é a informação antes da matéria."],
-        ["TSQP", "A fase e a matriz organizam a projeção."],
+        ["PODIUA", "I₀ fundamenta. Não é campo nem onda."],
+        ["TSQP", "A fase e a matriz são proposta teórica."],
         ["CDR", "O kernel testa o que resta além de Markov."],
         ["Limite", "EEG e QRNG ainda precisam do mesmo relógio."]
       ]
     : [
-        ["PODIUA", "I₀ is information before matter."],
-        ["TSQP", "Phase and matrix organize projection."],
+        ["PODIUA", "I₀ grounds. It is not a field or a wave."],
+        ["TSQP", "Phase and matrix are a theoretical proposal."],
         ["CDR", "The kernel tests what remains beyond Markov."],
         ["Limit", "EEG and QRNG still need the same clock."]
       ];

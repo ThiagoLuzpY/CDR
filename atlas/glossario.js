@@ -1,7 +1,7 @@
 window.GLOSSARY = {
   pt: {
     title: "Glossário",
-    lead: "O glossário é pesquisável. Cada termo abre definição intuitiva, definição técnica, função, símbolo, limites, referências e estado epistemológico. Os termos que já tinham foto, simulação e vídeo continuam com esses recursos.",
+    lead: "O glossário é pesquisável. Cada termo abre o texto aprovado, a imagem, a simulação e, quando houver processo, o vídeo. A representação indica se é conceitual, matemática, teórica ou documentada.",
     legendLabel: "Legenda",
     simLabel: "Simulação",
     openTerm: "Abrir o termo",
@@ -40,7 +40,7 @@ window.GLOSSARY = {
   },
   en: {
     title: "Glossary",
-    lead: "The glossary is searchable. Each term opens an intuitive definition, a technical definition, its function, symbol, limits, references, and epistemic status. Terms that already had a photo, a simulation, and a video keep those resources.",
+    lead: "The glossary is searchable. Each term opens the approved text, the image, the simulation, and, when there is a process, the video. The representation states whether it is conceptual, mathematical, theoretical, or documented.",
     legendLabel: "Caption",
     simLabel: "Simulation",
     openTerm: "Open the term",

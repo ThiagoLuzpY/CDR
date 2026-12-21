@@ -50,37 +50,68 @@
   scenes.tsqp = function (ctx, w, h, t) {
     clear(ctx, w, h);
     const u = (t % 10) / 10;
-    const labels = pt() ? ["estado", "CFQ", "projeção", "projetado"] : ["state", "CFQ", "projection", "projected"];
+    const labels = pt()
+      ? ["estado informacional", "CFQ proposta", "projeção", "estado projetado"]
+      : ["informational state", "proposed CFQ", "projection", "projected state"];
     labels.forEach((label, i) => {
-      const on = u > i * 0.2;
-      const x = 70 + i * ((w - 140) / 3);
-      ctx.strokeStyle = on ? GOLD : TEAL;
-      ctx.lineWidth = 3;
-      ctx.strokeRect(x - 46, h / 2 - 36, 92, 72);
-      ctx.fillStyle = on ? GOLD : TEAL;
-      ctx.font = "20px 'Noto Sans', sans-serif";
-      ctx.fillText(label, x - 40, h / 2 + 8);
+      if (u < i * 0.2) return;
+      const x = 36 + i * ((w - 72) / 4);
+      ctx.strokeStyle = i % 2 ? TEAL : GOLD;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(x + 48, h * 0.42, 28, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = GOLD;
+      ctx.font = "14px 'Noto Sans', sans-serif";
+      ctx.fillText(label, x, h * 0.68);
+      if (i && u > i * 0.2) {
+        ctx.beginPath();
+        ctx.moveTo(x - 18, h * 0.42);
+        ctx.lineTo(x - 4, h * 0.42);
+        ctx.stroke();
+      }
     });
     caption(ctx, pt() ? "Modelo conceitual da TSQP. Não é entidade observada." : "Conceptual TSQP model. Not an observed entity.");
   };
 
   scenes.ontoquantica = function (ctx, w, h, t) {
     clear(ctx, w, h);
-    const u = (Math.sin(t * 0.6) + 1) / 2;
+    const u = (t % 8) / 8;
     ctx.strokeStyle = GOLD;
-    ctx.strokeRect(80, 90, 220, 220);
-    ctx.strokeStyle = TEAL;
-    ctx.beginPath();
-    ctx.moveTo(w - 280, h / 2);
-    ctx.lineTo(w - 80, 120 + u * 40);
-    ctx.lineTo(w - 80, h - 120 - u * 40);
-    ctx.closePath();
-    ctx.stroke();
-    ctx.strokeStyle = "rgba(228,196,138,0.7)";
-    ctx.beginPath();
-    ctx.moveTo(300, 200);
-    ctx.lineTo(w - 280, h / 2);
-    ctx.stroke();
+    for (let i = 0; i < 7; i++) {
+      const ang = (i / 7) * Math.PI * 2 + t * 0.2;
+      const x = w * 0.24 + Math.cos(ang) * 54;
+      const y = h * 0.46 + Math.sin(ang) * 40;
+      ctx.beginPath();
+      ctx.arc(x, y, 7, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(w * 0.24, h * 0.46);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    }
+    ctx.fillStyle = GOLD;
+    ctx.font = "16px 'Noto Sans', sans-serif";
+    ctx.fillText(pt() ? "estado n" : "state n", w * 0.18, h * 0.72);
+    if (u > 0.35) {
+      ctx.strokeStyle = TEAL;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.4, h * 0.46);
+      ctx.lineTo(w * 0.58, h * 0.46);
+      ctx.stroke();
+    }
+    if (u > 0.55) {
+      ctx.strokeStyle = TEAL;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.76, h * 0.28);
+      ctx.lineTo(w * 0.9, h * 0.5);
+      ctx.lineTo(w * 0.76, h * 0.64);
+      ctx.lineTo(w * 0.62, h * 0.5);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.fillStyle = TEAL;
+      ctx.fillText(pt() ? "projeção 3D" : "3D projection", w * 0.66, h * 0.72);
+    }
     caption(ctx, pt() ? "O estado original e a projeção permanecem distintos." : "The original state and the projection remain distinct.");
   };
 
@@ -99,32 +130,112 @@
     caption(ctx, pt() ? "Região de compatibilidade, não uma partícula." : "A region of compatibility, not a particle.");
   };
 
-  function bulkBoundary(ctx, w, h, t, text) {
+  function bulkBoundary(ctx, w, h, t, text, mode) {
     clear(ctx, w, h);
-    ctx.strokeStyle = TEAL;
-    ctx.beginPath();
-    ctx.ellipse(w * 0.34, h / 2, 120, 80, 0, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.strokeStyle = GOLD;
-    ctx.beginPath();
-    ctx.ellipse(w * 0.72, h / 2, 36, 110, 0, 0, Math.PI * 2);
-    ctx.stroke();
-    const pulse = (Math.sin(t) + 1) / 2;
-    ctx.fillStyle = GOLD;
-    ctx.beginPath();
-    ctx.arc(w * 0.34 + pulse * 40, h / 2, 6, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(w * 0.72, h / 2 - 40 + pulse * 80, 6, 0, Math.PI * 2);
-    ctx.fill();
+    const u = (t % 8) / 8;
+    ctx.lineWidth = 2;
+    ctx.font = "16px 'Noto Sans', sans-serif";
+    if (mode === "bulk") {
+      for (let k = 0; k < 5; k++) {
+        ctx.strokeStyle = TEAL;
+        ctx.beginPath();
+        ctx.ellipse(w * 0.42, h * 0.48, 150 - k * 22, 96 - k * 12, 0.2, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      const x = w * 0.22 + u * w * 0.42;
+      ctx.fillStyle = GOLD;
+      ctx.beginPath();
+      ctx.arc(x, h * 0.48, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = TEAL;
+      ctx.fillText("bulk", w * 0.38, h * 0.78);
+      if (u > 0.55) {
+        ctx.strokeStyle = GOLD;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.78, h * 0.22);
+        ctx.lineTo(w * 0.78, h * 0.74);
+        ctx.stroke();
+        ctx.fillStyle = GOLD;
+        ctx.fillText("boundary", w * 0.72, h * 0.8);
+      }
+    } else if (mode === "boundary") {
+      ctx.strokeStyle = GOLD;
+      ctx.strokeRect(w * 0.18, h * 0.22, w * 0.64, h * 0.5);
+      for (let i = 0; i < 8; i++) {
+        const on = ((Math.floor(t * 2) + i) % 4) < 2;
+        ctx.fillStyle = on ? GOLD : TEAL;
+        ctx.beginPath();
+        ctx.arc(w * 0.26 + i * (w * 0.07), h * 0.46 + Math.sin(t + i) * 18, 7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = GOLD;
+      ctx.fillText("boundary", w * 0.42, h * 0.8);
+    } else if (mode === "adscft") {
+      ctx.strokeStyle = TEAL;
+      ctx.beginPath();
+      ctx.ellipse(w * 0.28, h * 0.46, 100, 72, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = TEAL;
+      ctx.fillText("AdS", w * 0.24, h * 0.74);
+      ctx.strokeStyle = GOLD;
+      ctx.strokeRect(w * 0.62, h * 0.24, 160, 200);
+      ctx.fillStyle = GOLD;
+      ctx.fillText("CFT", w * 0.68, h * 0.74);
+      ctx.strokeStyle = "rgba(228,196,138,0.7)";
+      ctx.beginPath();
+      ctx.moveTo(w * 0.4, h * 0.46);
+      ctx.lineTo(w * 0.62, h * 0.46);
+      ctx.stroke();
+      ctx.fillStyle = INK;
+      ctx.fillText("Z_grav = Z_CFT", w * 0.4, h * 0.4);
+    } else if (mode === "hcp") {
+      ctx.strokeStyle = TEAL;
+      ctx.strokeRect(w * 0.08, h * 0.28, 150, 150);
+      ctx.fillStyle = TEAL;
+      ctx.fillText("bulk", w * 0.12, h * 0.7);
+      ctx.fillStyle = GOLD;
+      ctx.font = "22px 'Noto Sans', sans-serif";
+      ctx.fillText("HCP", w * 0.44, h * 0.48);
+      ctx.strokeStyle = GOLD;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.32, h * 0.46);
+      ctx.lineTo(w * 0.42, h * 0.46);
+      ctx.moveTo(w * 0.54, h * 0.46);
+      ctx.lineTo(w * 0.66, h * 0.46);
+      ctx.stroke();
+      ctx.strokeRect(w * 0.68, h * 0.28, 150, 150);
+      ctx.font = "16px 'Noto Sans', sans-serif";
+      ctx.fillText("boundary", w * 0.7, h * 0.7);
+    } else {
+      ctx.strokeStyle = TEAL;
+      ctx.beginPath();
+      ctx.ellipse(w * 0.3, h * 0.46, 110, 80, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = GOLD;
+      ctx.beginPath();
+      ctx.ellipse(w * 0.72, h * 0.46, 70, 90, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      for (let i = 0; i < 4; i++) {
+        const y = h * 0.32 + i * 28;
+        ctx.strokeStyle = "rgba(127,208,214,0.55)";
+        ctx.beginPath();
+        ctx.moveTo(w * 0.42, y);
+        ctx.lineTo(w * 0.64, y + Math.sin(t + i) * 8);
+        ctx.stroke();
+      }
+      ctx.fillStyle = TEAL;
+      ctx.fillText("volume", w * 0.24, h * 0.76);
+      ctx.fillStyle = GOLD;
+      ctx.fillText("fronteira", w * 0.66, h * 0.76);
+    }
     caption(ctx, text);
   }
 
-  scenes.erhq = (ctx, w, h, t) => bulkBoundary(ctx, w, h, t, pt() ? "Correspondência proposta. Não é mecanismo comprovado." : "Proposed correspondence. Not a proven mechanism.");
-  scenes.hcp = (ctx, w, h, t) => bulkBoundary(ctx, w, h, t, pt() ? "HCP é extensão proposta pela TSQP, não AdS/CFT original." : "HCP is a TSQP extension, not original AdS/CFT.");
-  scenes.bulk = (ctx, w, h, t) => bulkBoundary(ctx, w, h, t, pt() ? "Domínio volumétrico didático." : "Didactic volumetric domain.");
-  scenes.boundary = (ctx, w, h, t) => bulkBoundary(ctx, w, h, t, pt() ? "A fronteira delimita o bulk." : "The boundary delimits the bulk.");
-  scenes.adscft = (ctx, w, h, t) => bulkBoundary(ctx, w, h, t, pt() ? "Formalismo estabelecido. Separado da HCP." : "Established formalism. Separate from HCP.");
+  scenes.erhq = (ctx, w, h, t) => bulkBoundary(ctx, w, h, t, pt() ? "Correspondência proposta. Não é mecanismo comprovado." : "Proposed correspondence. Not a proven mechanism.", "erhq");
+  scenes.hcp = (ctx, w, h, t) => bulkBoundary(ctx, w, h, t, pt() ? "HCP é extensão proposta pela TSQP, não AdS/CFT original." : "HCP is a TSQP extension, not original AdS/CFT.", "hcp");
+  scenes.bulk = (ctx, w, h, t) => bulkBoundary(ctx, w, h, t, pt() ? "Domínio volumétrico didático. A vista segue até a fronteira." : "Didactic volumetric domain. The view travels toward the boundary.", "bulk");
+  scenes.boundary = (ctx, w, h, t) => bulkBoundary(ctx, w, h, t, pt() ? "A fronteira delimita o bulk e traz graus de liberdade." : "The boundary delimits the bulk and carries degrees of freedom.", "boundary");
+  scenes.adscft = (ctx, w, h, t) => bulkBoundary(ctx, w, h, t, pt() ? "Formalismo estabelecido. Separado da HCP." : "Established formalism. Separate from HCP.", "adscft");
 
   scenes.colinearidade = function (ctx, w, h, t) {
     clear(ctx, w, h);
@@ -179,7 +290,12 @@
 
   scenes.alfa = function (ctx, w, h, t) {
     clear(ctx, w, h);
-    plot(ctx, w, h, (u) => 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(u * 6 + t)), GOLD, 90, h - 70);
+    const alpha = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(t * 0.8));
+    plot(ctx, w, h * 0.72, (u) => 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(u * 6 + t)), GOLD, 70, h * 0.62);
+    ctx.fillStyle = GOLD;
+    ctx.font = "20px 'Noto Sans', sans-serif";
+    ctx.fillText("α(t) = " + alpha.toFixed(2), 40, 48);
+    ctx.fillText("φ = α × γ × κ = " + (alpha * 0.62 * 0.55).toFixed(2), 40, h * 0.78);
     caption(ctx, pt() ? "α(t) é parâmetro teórico. Não há instrumento que o meça." : "α(t) is a theoretical parameter. No instrument measures it.");
   };
 
@@ -209,26 +325,53 @@
   scenes.psin = function (ctx, w, h, t) {
     clear(ctx, w, h);
     ctx.strokeStyle = GOLD;
-    ctx.strokeRect(70, 120, 200, 200);
+    for (let i = 0; i < 8; i++) {
+      const ang = t * 0.3 + i * 0.8;
+      ctx.beginPath();
+      ctx.arc(w * 0.28 + Math.cos(ang) * 60, h * 0.46 + Math.sin(ang * 1.3) * 42, 6, 0, Math.PI * 2);
+      ctx.stroke();
+    }
     ctx.strokeStyle = TEAL;
-    const s = 70 + ((Math.sin(t * 0.5) + 1) / 2) * 30;
-    ctx.strokeRect(w - 280, h / 2 - s / 2, s, s);
+    ctx.beginPath();
+    ctx.moveTo(w * 0.72, h * 0.28);
+    ctx.lineTo(w * 0.86, h * 0.5);
+    ctx.lineTo(w * 0.72, h * 0.66);
+    ctx.lineTo(w * 0.58, h * 0.5);
+    ctx.closePath();
+    ctx.stroke();
     ctx.fillStyle = GOLD;
-    ctx.font = "26px 'Noto Sans', sans-serif";
-    ctx.fillText("Ψₙ", 140, 230);
-    ctx.fillText("Ψ₃", w - 250, h / 2 + 8);
+    ctx.font = "22px 'Noto Sans', sans-serif";
+    ctx.fillText("Ψₙ", w * 0.24, h * 0.74);
+    ctx.fillText("Ψ₃", w * 0.7, h * 0.74);
     caption(ctx, pt() ? "A vista 3D é uma projeção didática." : "The 3D view is a didactic projection.");
   };
 
   scenes.pc = function (ctx, w, h, t) {
     clear(ctx, w, h);
     const u = (t % 8) / 8;
+    ctx.strokeStyle = GOLD;
+    ctx.strokeRect(40, h * 0.32, 150, 90);
     ctx.fillStyle = GOLD;
-    ctx.font = "26px 'Noto Sans', sans-serif";
-    ctx.fillText("|ΨMQC⟩", 60, h / 2);
-    ctx.fillText("Pc", w / 2 - 16, h / 2);
-    if (u > 0.45) ctx.fillText("|φ⟩", w - 140, h / 2);
-    caption(ctx, pt() ? "Operador proposto. Sem propriedades extras inventadas." : "Proposed operator. No extra properties invented.");
+    ctx.font = "22px 'Noto Sans', sans-serif";
+    ctx.fillText("|ΨMQC⟩", 62, h * 0.32 + 52);
+    if (u > 0.3) {
+      ctx.strokeStyle = TEAL;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.42, h * 0.32);
+      ctx.lineTo(w * 0.58, h * 0.46);
+      ctx.lineTo(w * 0.42, h * 0.6);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.fillStyle = TEAL;
+      ctx.fillText("Pc", w * 0.46, h * 0.48);
+    }
+    if (u > 0.6) {
+      ctx.strokeStyle = TEAL;
+      ctx.strokeRect(w - 190, h * 0.32, 150, 90);
+      ctx.fillStyle = TEAL;
+      ctx.fillText("|φ⟩", w - 140, h * 0.32 + 52);
+    }
+    caption(ctx, pt() ? "Entrada, operador proposto e saída. Sem propriedades extras." : "Input, proposed operator, and output. No extra properties.");
   };
 
   scenes.ac = function (ctx, w, h, t) {
@@ -251,16 +394,8 @@
   };
 
   scenes.projetado = function (ctx, w, h, t) {
-    clear(ctx, w, h);
-    ctx.strokeStyle = GOLD;
-    ctx.strokeRect(70, 150, 200, 160);
-    ctx.strokeStyle = TEAL;
-    if ((t % 8) > 3) ctx.strokeRect(w - 270, 150, 200, 160);
-    ctx.fillStyle = GOLD;
-    ctx.font = "24px 'Noto Sans', sans-serif";
-    ctx.fillText("entrada", 120, 240);
-    if ((t % 8) > 3) ctx.fillText("|φ⟩", w - 200, 240);
-    caption(ctx, pt() ? "O estado projetado é a saída da operação proposta." : "The projected state is the output of the proposed operation.");
+    scenes.pc(ctx, w, h, t);
+    caption(ctx, pt() ? "O estado projetado |φ⟩ é a saída. A entrada permanece distinta." : "The projected state |φ⟩ is the output. The input stays distinct.");
   };
 
   scenes.informacional = function (ctx, w, h, t) {
@@ -367,10 +502,18 @@
   scenes.pe = function (ctx, w, h, t) {
     clear(ctx, w, h);
     const eps = (Math.sin(t * 0.5) + 1) / 2;
-    const raw = [0.2, 0.3, 0.4, 0.1].map((p, i) => p * Math.exp(eps * (i - 1.5) * 0.4));
+    const base = [0.2, 0.3, 0.4, 0.1];
+    const raw = base.map((p, i) => p * Math.exp(eps * (i - 1.5) * 0.4));
     const z = raw.reduce((a, b) => a + b, 0);
-    bars(ctx, raw.map((p) => p / z), 80, h - 80, GOLD);
-    caption(ctx, pt() ? "ε muda Pε e a soma continua 1. Demonstração." : "ε changes Pε and the sum stays 1. Demonstration.");
+    const shifted = raw.map((p) => p / z);
+    bars(ctx, base, 70, h - 90, TEAL);
+    bars(ctx, shifted, w / 2 + 20, h - 90, GOLD);
+    ctx.fillStyle = TEAL;
+    ctx.font = "22px 'Noto Sans', sans-serif";
+    ctx.fillText("P₀", 70, 78);
+    ctx.fillStyle = GOLD;
+    ctx.fillText("Pε   ε = " + eps.toFixed(2), w / 2 + 20, 78);
+    caption(ctx, pt() ? "ε muda Pε. Cada distribuição soma 1. Demonstração." : "ε changes Pε. Each distribution sums to 1. Demonstration.");
   };
   scenes.chi = function (ctx, w, h, t) {
     clear(ctx, w, h);
@@ -398,14 +541,27 @@
   scenes.estado = function (ctx, w, h, t) {
     clear(ctx, w, h);
     const step = Math.floor(t % 8) % 4;
+    const patterns = [
+      [1, 0, 0, 1],
+      [0, 1, 1, 0],
+      [1, 1, 0, 0],
+      [0, 0, 1, 1],
+    ];
     for (let i = 0; i < 4; i++) {
+      const x = 40 + i * ((w - 60) / 4);
       ctx.strokeStyle = i === step ? GOLD : TEAL;
-      ctx.strokeRect(50 + i * ((w - 80) / 4), h / 2 - 40, 70, 80);
+      ctx.strokeRect(x, h * 0.28, 120, 150);
+      patterns[i].forEach((bit, k) => {
+        ctx.fillStyle = bit ? GOLD : TEAL;
+        ctx.beginPath();
+        ctx.arc(x + 36 + (k % 2) * 48, h * 0.38 + Math.floor(k / 2) * 52, 10, 0, Math.PI * 2);
+        ctx.fill();
+      });
       ctx.fillStyle = GOLD;
-      ctx.font = "20px 'Noto Sans', sans-serif";
-      ctx.fillText("I" + i, 70 + i * ((w - 80) / 4), h / 2 + 8);
+      ctx.font = "18px 'Noto Sans', sans-serif";
+      ctx.fillText("I_t+" + i, x + 28, h * 0.28 + 176);
     }
-    caption(ctx, pt() ? "O sistema percorre estados discretos." : "The system moves through discrete states.");
+    caption(ctx, pt() ? "Cada estado é uma configuração de componentes. Demonstração." : "Each state is a component configuration. Demonstration.");
   };
   scenes.theta = function (ctx, w, h, t) {
     clear(ctx, w, h);
@@ -467,11 +623,17 @@
   scenes.h1 = (ctx, w, h, t) => pairCurves(ctx, w, h, t, 0.66, pt() ? "H₁: ε > 0. Hipótese, não resultado confirmado." : "H₁: ε > 0. A hypothesis, not a confirmed result.");
   scenes.mda = function (ctx, w, h, t) {
     clear(ctx, w, h);
-    const shown = 1 + Math.floor(((t % 8) / 8) * 6);
-    for (let i = 0; i < shown; i++) {
+    const layers = pt()
+      ? ["referência", "parâmetros", "hipótese", "identificabilidade", "controles", "decisão"]
+      : ["reference", "parameters", "hypothesis", "identifiability", "controls", "decision"];
+    const shown = 1 + Math.floor(((t % 8) / 8) * layers.length);
+    layers.slice(0, shown).forEach((label, i) => {
       ctx.strokeStyle = i % 2 ? GOLD : TEAL;
-      ctx.strokeRect(w / 2 - 160, 70 + i * 48, 320, 36);
-    }
+      ctx.strokeRect(w / 2 - 170, 36 + i * 42, 340, 32);
+      ctx.fillStyle = GOLD;
+      ctx.font = "16px 'Noto Sans', sans-serif";
+      ctx.fillText(label, w / 2 - 150, 58 + i * 42);
+    });
     caption(ctx, pt() ? "A avaliação depende das camadas do procedimento." : "The evaluation depends on the procedure layers.");
   };
   scenes.identificabilidade = function (ctx, w, h, t) {
