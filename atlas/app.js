@@ -58,11 +58,37 @@ function statusPill(status) {
   return `<span class="status status-${status}">${k().statusLabel}: ${label}</span>`;
 }
 
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function sourceOf(id) {
+  const item = window.TEXTOS_FONTE && window.TEXTOS_FONTE[id];
+  return item ? item.pt : "";
+}
+
+function sourceHtml(text) {
+  return text.split(/\n\s*\n/).map((block) => {
+    const clean = block.trim();
+    if (!clean) return "";
+    const lines = clean.split("\n").map((line) => line.trim()).filter(Boolean);
+    if (lines.length === 1 && /[=:]/.test(lines[0]) && lines[0].length < 140 && !/[.!?]$/.test(lines[0])) {
+      return `<p class="formula">${escapeHtml(lines[0])}</p>`;
+    }
+    return `<p>${lines.map(escapeHtml).join("<br>")}</p>`;
+  }).join("");
+}
+
 function termOf(id) {
   const base = g().terms[id];
   const extra = window.TERM_BANK && window.TERM_BANK.items[id];
   if (!base && !extra) return null;
   const loc = extra ? extra[lang] : null;
+  const source = sourceOf(id);
   return {
     id,
     group: (extra && extra.group) || (base && base.group),
@@ -73,9 +99,10 @@ function termOf(id) {
     image: (base && base.image) || (extra && extra.image),
     video: base && base.video,
     sim: base && base.sim,
-    legend: (base && base.legend) || (loc && loc.intuitive) || "",
+    legend: source ? source.split(/(?<=\.)\s/)[0] : ((base && base.legend) || (loc && loc.intuitive) || ""),
     title: loc ? (loc.acronym && loc.acronym !== loc.title ? `${loc.title} · ${loc.acronym}` : loc.title) : base.title,
     loc,
+    source,
     body: base && base.body
   };
 }
@@ -107,7 +134,7 @@ function termLinks(ids) {
         ${ids.map((id) => {
           const term = termOf(id);
           if (!term) return "";
-          return `<a class="card" href="#/glossario/${id}"><img src="${term.image}" alt="${term.title}"><h3>${term.title}</h3><p class="muted">${term.legend}</p></a>`;
+          return `<a class="card" href="#/glossario/${id}"><img src="${term.image}" alt="${escapeHtml(term.title)}"><h3>${escapeHtml(term.title)}</h3><p class="muted">${escapeHtml(term.legend)}</p></a>`;
         }).join("")}
       </div>
     </section>`;
@@ -116,7 +143,7 @@ function termLinks(ids) {
 function termCard(id) {
   const term = termOf(id);
   if (!term) return "";
-  return `<a class="card" href="#/glossario/${id}"><img src="${term.image}" alt="${term.title}"><h3>${term.title}</h3>${statusPill(term.status)}<p class="muted">${term.legend}</p></a>`;
+  return `<a class="card" href="#/glossario/${id}"><img src="${term.image}" alt="${escapeHtml(term.title)}"><h3>${escapeHtml(term.title)}</h3>${statusPill(term.status)}<p class="muted">${escapeHtml(term.legend)}</p></a>`;
 }
 
 function matchesTerm(id) {
@@ -126,7 +153,7 @@ function matchesTerm(id) {
   if (glossaryCat !== "todos" && !(term.cats || []).includes(glossaryCat)) return false;
   const q = glossaryQuery.trim().toLowerCase();
   if (!q) return true;
-  const blob = [term.title, term.legend, term.symbol, term.loc && term.loc.intuitive, term.loc && term.loc.technical].join(" ").toLowerCase();
+  const blob = [term.title, term.legend, term.symbol, term.source, term.loc && term.loc.intuitive, term.loc && term.loc.technical].join(" ").toLowerCase();
   return blob.includes(q);
 }
 
@@ -141,9 +168,14 @@ function glossary(id) {
         <p class="kicker">${gloss.title}</p>
         <h1>${term.title}</h1>
         ${statusPill(term.status)}
-        <figure><img src="${term.image}" alt="${term.title}"></figure>
-        ${term.video ? "" : `<p class="legend">${gloss.legendLabel}: ${term.legend}</p>`}
-        ${loc ? `
+        ${term.source ? `
+          <div class="ficha fonte">
+            ${term.symbol ? `<p><strong>${lang === "pt" ? "Símbolo" : "Symbol"}.</strong> ${escapeHtml(term.symbol)}</p>` : ""}
+            ${sourceHtml(term.source)}
+          </div>` : ""}
+        <figure><img src="${term.image}" alt="${escapeHtml(term.title)}"></figure>
+        ${term.video || term.source ? "" : `<p class="legend">${gloss.legendLabel}: ${escapeHtml(term.legend)}</p>`}
+        ${term.source ? "" : loc ? `
           <div class="ficha">
             <p><strong>${lang === "pt" ? "Definição intuitiva" : "Intuitive definition"}.</strong> ${loc.intuitive}</p>
             <p><strong>${lang === "pt" ? "Definição técnica" : "Technical definition"}.</strong> ${loc.technical}</p>
@@ -424,12 +456,13 @@ function theoryHub(id) {
         </div>
       </div>
       ${layerBlock(layers)}
+      ${sourceOf(id) ? `<div class="ficha fonte">${sourceHtml(sourceOf(id))}</div>` : ""}
       ${id === "podiua" ? podiuaExplorer() : ""}
       ${id === "tsqp" ? `<section class="section"><h2>${k().evoTitle}</h2><p>${k().evoLead}</p><figure><img src="img/tsqp-evolucao.jpg" alt="P1 P2 P3 P4 P5"></figure><a class="btn" href="#/evolucao">${k().evoTitle}</a></section>` : ""}
       ${id === "cdr" ? `<section class="section"><p class="limit">${lang === "pt" ? "Relativity, na CDR, significa relatividade ao kernel de referência. Não é a relatividade de Einstein. ε não mede consciência." : "Relativity, in CDR, means relativity to the reference kernel. It is not Einstein's relativity. ε does not measure consciousness."}</p><a class="btn" href="#/resultados">${k().phasesTitle}</a></section>` : ""}
       ${videoBlock(main)}
       <div class="prose">
-        ${item.body.map((paragraph) => `<p>${paragraph}</p>`).join("")}
+        ${sourceOf(id) ? "" : item.body.map((paragraph) => `<p>${paragraph}</p>`).join("")}
         <p class="limit">${item.limit}</p>
       </div>
       ${highlightBlock(main)}
@@ -475,6 +508,50 @@ function theories(id) {
     </section>`;
 }
 
+function archiveSource(id) {
+  const map = {
+    podiua: ["podiua"],
+    teoria: ["tsqp"],
+    p1: ["p1"],
+    p2: ["p2"],
+    p3: ["p3"],
+    p4: ["p4"],
+    p5: ["p5"],
+    cdr: ["cdr"],
+    cruzada: ["fase-i", "fase-ii", "fase-iii0"],
+    eeg: ["fase-iii1", "fase-iii2ad", "fase-iii2e", "aquisicao"]
+  };
+  const ids = map[id];
+  if (!ids) return "";
+  return ids.map((termId) => {
+    const text = sourceOf(termId);
+    if (!text) return "";
+    const title = window.TEXTOS_FONTE[termId].title;
+    return `<section class="section"><h2>${escapeHtml(title)}</h2><div class="ficha fonte">${sourceHtml(text)}</div></section>`;
+  }).join("");
+}
+
+function phaseCards() {
+  const rows = [
+    ["fase-i", "simulacao"],
+    ["fase-ii", "empirico"],
+    ["fase-iii0", "exploratorio"],
+    ["fase-iii1", "nulo"],
+    ["fase-iii2ad", "exploratorio"],
+    ["fase-iii2e", "surrogate"],
+    ["aquisicao", "pendente"]
+  ];
+  return rows.map(([id, status]) => {
+    const term = termOf(id);
+    return `
+      <article class="panel">
+        <h3><a href="#/glossario/${id}">${term ? term.title : id}</a></h3>
+        ${statusPill(status)}
+        <div class="ficha fonte">${sourceHtml(sourceOf(id))}</div>
+      </article>`;
+  }).join("");
+}
+
 function publication(id) {
   const c = t();
   const pub = c.publications[id];
@@ -495,7 +572,7 @@ function publication(id) {
       ${formulaBlock(pub)}
       ${termLinks(window.PAGE_TERMS[id] || window.PAGE_TERMS[pub.theory])}
       <div class="prose">
-        ${pub.body.map((paragraph) => `<p>${paragraph}</p>`).join("")}
+        ${archiveSource(id) || pub.body.map((paragraph) => `<p>${paragraph}</p>`).join("")}
         <p class="limit">${pub.limit}</p>
       </div>
       <div class="actions">
@@ -552,18 +629,13 @@ function results() {
     <section class="section">
       <h2>${k().phasesTitle}</h2>
       <div class="phase-grid">
-        ${k().phases.map(([title, status, text]) => `
-          <article class="panel">
-            <h3>${title}</h3>
-            ${statusPill(status)}
-            <p>${text}</p>
-          </article>`).join("")}
+        ${phaseCards()}
       </div>
     </section>
     <section class="section">
       <h2>${k().nextTitle}</h2>
       ${statusPill("pendente")}
-      <p>${k().nextText}</p>
+      <div class="ficha fonte">${sourceHtml(sourceOf("aquisicao"))}</div>
       <a class="btn" href="#/protocolo">${c.protocolTitle}</a>
     </section>`;
 }
@@ -582,7 +654,7 @@ function protocol() {
         ${statusPill("pendente")}
         ${rising(c.protocolPoints.map((item, index) => [String(index + 1).padStart(2, "0"), item, ""]))}
         <p class="formula">${c.protocolCmd}</p>
-        <p>${k().nextText}</p>
+        <div class="ficha fonte">${sourceHtml(sourceOf("aquisicao"))}</div>
       </div>
     </section>`;
 }
@@ -628,7 +700,7 @@ function evolution() {
       <p class="lead">${k().evoLead}</p>
       <figure><img src="img/tsqp-evolucao.jpg" alt="P1 P2 P3 P4 P5"></figure>
       <div class="grid">
-        ${k().evolution.map(([mark, title, text]) => `<article class="panel"><p class="kicker">${mark}</p><h3>${title}</h3><p>${text}</p><a class="btn" href="#/acervo/${mark.toLowerCase()}">${t().openDoc}</a></article>`).join("")}
+        ${["p1", "p2", "p3", "p4", "p5"].map((id) => `<article class="panel"><p class="kicker">${id.toUpperCase()}</p><h3><a href="#/glossario/${id}">${termOf(id).title}</a></h3><div class="ficha fonte">${sourceHtml(sourceOf(id))}</div><a class="btn" href="#/acervo/${id}">${t().openDoc}</a></article>`).join("")}
       </div>
       <section class="section">
         <h2>${lang === "pt" ? "Comparação P1–P5" : "Comparison P1–P5"}</h2>
@@ -639,7 +711,7 @@ function evolution() {
           </table>
         </div>
       </section>
-      <p class="limit">${lang === "pt" ? "O PDF de P4 trata aplicações cosmológicas. O PDF de P5 trata a consolidação da TSQP. Uma nota posterior que descreveu P4 como módulo só de simulação e P5 como física da vida não coincide com os títulos e o conteúdo desses PDFs." : "The P4 PDF treats cosmological applications. The P5 PDF treats the consolidation of TSQP. A later note that described P4 as a simulation-only module and P5 as a physics of life does not match the titles and content of those PDFs."}</p>
+      <p class="limit">${lang === "pt" ? "Os PDFs originais de P1 a P5 continuam no acervo." : "The original P1 to P5 PDFs remain in the archive."}</p>
     </section>`;
 }
 
@@ -661,10 +733,9 @@ function conceptMap(id) {
       <article class="panel">
         <h2>${term.title}</h2>
         ${statusPill(term.status)}
-        <p>${term.loc ? term.loc.technical : term.legend}</p>
-        ${term.loc && term.loc.equation ? `<p class="formula">${term.loc.equation}</p>` : ""}
-        <p>${term.loc ? term.loc.differs : ""}</p>
-        <p class="muted">${term.loc ? term.loc.refs : ""}</p>
+        ${term.source ? `<div class="ficha fonte">${sourceHtml(term.source)}</div>` : `<p>${term.loc ? term.loc.technical : term.legend}</p>`}
+        ${!term.source && term.loc && term.loc.equation ? `<p class="formula">${term.loc.equation}</p>` : ""}
+        ${!term.source && term.loc ? `<p>${term.loc.differs}</p><p class="muted">${term.loc.refs}</p>` : ""}
         <div class="actions">
           <a class="btn primary" href="#/glossario/${focus}">${g().openTerm}</a>
         </div>

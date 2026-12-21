@@ -303,6 +303,9 @@ th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--lin
 }
 .chip.active, .map-node.active { border-color: var(--gold); color: var(--gold); }
 .ficha p, .panel { margin-top: 10px; }
+.ficha.fonte { max-width: 78ch; }
+.ficha.fonte p { font-size: 1.05rem; line-height: 1.55; overflow-wrap: anywhere; }
+.legend { overflow-wrap: anywhere; }
 .phase-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
