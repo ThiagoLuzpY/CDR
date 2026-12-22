@@ -1024,12 +1024,12 @@ window.TERM_MEDIA = {
     "video": "/__cursor/assets/video/projecao.mp4",
     "kindPt": "Representação conceitual da projeção ontológica.",
     "kindEn": "Conceptual representation of ontological projection.",
-    "altPt": "Fragmentos geométricos dispersos alinhando-se numa configuração relacional ainda aberta.",
-    "altEn": "Scattered geometric fragments aligning into a relational configuration that remains open.",
-    "captionPt": "A projeção organiza possibilidades. Não é desejo individual criando um objeto.",
-    "captionEn": "Projection organizes possibilities. It is not an individual wish creating an object.",
-    "videoPt": "Representação conceitual: a configuração permanece pré-manifesta.",
-    "videoEn": "Conceptual representation: the configuration remains pre-manifest."
+    "altPt": "Possibilidades geométricas translúcidas à esquerda, organização projetiva no centro e configuração pré-manifesta à direita.",
+    "altEn": "Translucent geometric possibilities on the left, projective organization in the center, and a pre-manifest configuration on the right.",
+    "captionPt": "Organização ontológica de possibilidades em uma configuração projetiva.",
+    "captionEn": "Ontological organization of possibilities into a projective configuration.",
+    "videoPt": "Representação conceitual: possibilidades se organizam numa configuração pré-manifesta, ainda distinta da matéria.",
+    "videoEn": "Conceptual representation: possibilities organize into a pre-manifest configuration, still distinct from matter."
   },
   "realidade": {
     "image": "assets/termos/podiua/realidade/imagem.webp",

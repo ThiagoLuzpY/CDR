@@ -218,10 +218,10 @@ CAPTIONS = {
         (0.72, "As possibilidades se organizam. Representação conceitual."),
     ]),
     "projecao": ("Projeção ontológica", [
-        (0.00, "Possibilidades ainda desorganizadas."),
-        (0.32, "A organização avança de modo progressivo."),
-        (0.62, "A configuração fica coerente."),
-        (0.82, "A estrutura permanece pré-manifesta. Não virou matéria."),
+        (0.00, "Possibilidades distintas, ainda sem configuração manifesta."),
+        (0.25, "Relações aparecem e a organização projetiva avança."),
+        (0.50, "Surge uma configuração translúcida, ainda abstrata."),
+        (0.75, "P — Projeção. Organização de possibilidades em uma configuração projetiva."),
     ]),
     "identificabilidade": ("Identificabilidade", [
         (0.00, "Dois parâmetros com resultados diferentes."),
@@ -280,8 +280,9 @@ def main():
         title, line = line_for(term, index / max(1, len(frames) - 1))
         stamp(frame, title, line).save(stamped / frame.name)
     dest = VIDEOS / f"{VIDEO_NAME.get(term, term)}.mp4"
+    fps = "30" if term == "projecao" else "12"
     subprocess.check_call([
-        "ffmpeg", "-y", "-framerate", "12", "-i", str(stamped / "f%03d.png"),
+        "ffmpeg", "-y", "-framerate", fps, "-i", str(stamped / "f%03d.png"),
         "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", str(dest),
     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     POSTERS.mkdir(parents=True, exist_ok=True)

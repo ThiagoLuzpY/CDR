@@ -312,6 +312,10 @@
       return;
     }
     if (window.stopTermSimExtra) window.stopTermSimExtra();
+    if (kind === "projecao" && window.startProjecaoSim) {
+      window.startProjecaoSim();
+      return;
+    }
     const canvas = document.getElementById("term-sim");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");

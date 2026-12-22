@@ -11,7 +11,6 @@ from mathutils import Vector
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 import blender_cenas_extra
 
-FPS = 12
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 
 
@@ -24,6 +23,7 @@ def arg_value(flag, default=None):
 TERM = arg_value("--term", "sqp")
 OUT = arg_value("--out", f"/tmp/vidreal/{TERM}")
 PREVIEW = "--preview" in sys.argv
+FPS = 30 if TERM == "projecao" else 12
 
 
 def clear(seconds):
@@ -148,7 +148,7 @@ def studio(scene, table_scale=(8.2, 4.0, 0.16)):
     cube((0, 0, -0.08), table_scale, stone, "mesa")
     bpy.ops.object.light_add(type="AREA", location=(1.8, -3.2, 3.8))
     key = bpy.context.object
-    key.data.energy = 850
+    key.data.energy = 620 if TERM == "projecao" else 850
     key.data.size = 2.2
     key.data.color = (1.0, 0.93, 0.82)
     bpy.ops.object.light_add(type="AREA", location=(-3.4, 1.6, 2.5))
@@ -460,7 +460,7 @@ def scene_generic_process(scene, cam, p, end, kind):
 
 SECONDS = {
     "podiua": 11, "condicao": 8, "dependencia": 9, "consciencia": 9, "acesso": 8,
-    "projecao": 10, "premanifesta": 8, "realidade": 9, "fenomenal": 9, "fisica": 9,
+    "projecao": 12, "premanifesta": 8, "realidade": 9, "fenomenal": 9, "fisica": 9,
     "compartilhada": 10, "materia": 9, "estabilizacao": 8, "coletiva": 10, "multiagente": 11,
     "feedback": 10, "tsqp": 11, "mqc": 9, "cfq": 9, "sqp": 9, "ontoquantica": 10,
     "pcd": 9, "erhq": 10, "colinearidade": 8, "alfa": 8, "gama": 9, "kappa": 8,
@@ -523,40 +523,170 @@ def scene_consciencia(scene, cam, p, end):
     shot(scene, cam, end, (0.2, -7.4, 3.1), (0.1, 0.0, 0.7))
 
 
+def glass(name, color, alpha=0.38):
+    material = mat(name, color, metallic=0.05, roughness=0.12, emit=0.08)
+    bsdf = material.node_tree.nodes["Principled BSDF"]
+    bsdf.inputs["Alpha"].default_value = alpha
+    if "Transmission Weight" in bsdf.inputs:
+        bsdf.inputs["Transmission Weight"].default_value = 0.85
+    material.blend_method = "BLEND"
+    material.use_backface_culling = False
+    material.show_transparent_back = True
+    material.use_screen_refraction = True
+    material.refraction_depth = 0.15
+    if hasattr(material, "shadow_method"):
+        material.shadow_method = "NONE"
+    return material
+
+
+def plane(loc, scale, material, name, rot=(0.4, 0.2, 0.3)):
+    bpy.ops.mesh.primitive_plane_add(size=1, location=loc)
+    obj = bpy.context.object
+    obj.name = name
+    obj.scale = scale
+    obj.rotation_euler = rot
+    return smooth(obj, material)
+
+
+def shell(loc, material, name, rot=(0.6, 0.2, 0.4)):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=0.38, location=loc)
+    obj = bpy.context.object
+    obj.name = name
+    obj.rotation_euler = rot
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="DESELECT")
+    bpy.ops.object.mode_set(mode="OBJECT")
+    for vertex in obj.data.vertices:
+        vertex.select = vertex.co.z < -0.02
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.delete(type="VERT")
+    bpy.ops.object.mode_set(mode="OBJECT")
+    return smooth(obj, material)
+
+
+def arc(loc, material, name, rot=(1.1, 0.2, 0.5)):
+    curve = bpy.data.curves.new(name, "CURVE")
+    curve.dimensions = "3D"
+    curve.bevel_depth = 0.018
+    curve.bevel_resolution = 3
+    spline = curve.splines.new("BEZIER")
+    spline.bezier_points.add(2)
+    coords = ((-0.34, 0, 0), (0, 0.28, 0.08), (0.36, -0.04, 0))
+    for point, coord in zip(spline.bezier_points, coords):
+        point.co = coord
+        point.handle_left_type = "AUTO"
+        point.handle_right_type = "AUTO"
+    obj = bpy.data.objects.new(name, curve)
+    bpy.context.collection.objects.link(obj)
+    obj.location = loc
+    obj.rotation_euler = rot
+    obj.data.materials.append(material)
+    return obj
+
+
+def frame_line(points, material, name):
+    curve = bpy.data.curves.new(name, "CURVE")
+    curve.dimensions = "3D"
+    curve.bevel_depth = 0.012
+    spline = curve.splines.new("POLY")
+    spline.points.add(len(points) - 1)
+    for point, coord in zip(spline.points, points):
+        point.co = (*coord, 1)
+    spline.use_cyclic_u = True
+    obj = bpy.data.objects.new(name, curve)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(material)
+    return obj
+
+
 def scene_projecao(scene, cam, p, end):
-    starts = [
-        (-2.6, -1.1, 0.4), (-2.2, 1.0, 0.7), (-1.7, -0.3, 1.0), (-2.4, 0.35, 0.45),
-        (-1.3, 1.15, 0.55), (-1.8, -1.15, 0.85), (-1.0, 0.2, 0.5), (-1.2, -0.7, 1.05),
-        (-2.7, 0.7, 0.9), (-0.8, 0.95, 0.42), (-2.0, 0.55, 1.15), (-0.9, -1.05, 0.6),
+    mesa = bpy.data.objects.get("mesa")
+    if mesa:
+        mesa.hide_render = True
+    scene.eevee.taa_render_samples = 16
+    scene.eevee.use_bloom = True
+    scene.eevee.bloom_intensity = 0.04
+    scene.eevee.use_ssr = True
+    scene.eevee.use_ssr_refraction = True
+    cam.data.dof.use_dof = True
+    cam.data.dof.aperture_fstop = 2.4
+    glass_teal = glass("vidro-teal", (0.16, 0.55, 0.6), 0.48)
+    glass_gold = glass("vidro-ouro", (0.62, 0.46, 0.22), 0.46)
+    line_gold = mat("linha-ouro", (0.86, 0.7, 0.38), roughness=0.25, emit=1.4)
+
+    suspended = [
+        plane((-2.7, 0.45, 1.25), (0.9, 0.55, 1), glass_teal, "vela-a", (1.05, 0.2, -0.35)),
+        plane((-2.15, -0.65, 0.8), (0.75, 0.48, 1), glass_gold, "vela-b", (0.9, -0.3, 0.4)),
+        arc((-1.7, 0.8, 1.4), p["brass"], "arco-a"),
+        frame_line([(-1.45, -0.2, 0.75), (-0.95, -0.1, 0.85), (-1.05, 0.35, 1.15), (-1.52, 0.22, 1.02)], line_gold, "moldura-a"),
+        plane((-0.85, -0.45, 1.3), (0.62, 0.7, 1), glass_teal, "vela-c", (0.65, 0.85, 0.35)),
+        arc((-0.25, 0.7, 0.75), p["teal"], "arco-b", (0.4, 0.6, 0.2)),
+        frame_line([(0.15, -0.7, 0.9), (0.6, -0.62, 1.0), (0.52, -0.2, 1.28), (0.08, -0.28, 1.15)], line_gold, "moldura-b"),
+        plane((0.7, 0.55, 1.35), (0.68, 0.42, 1), glass_gold, "vela-d", (1.0, -0.2, 0.35)),
+        plane((2.15, 0.75, 1.2), (0.8, 0.5, 1), glass_teal, "vela-e", (1.1, 0.35, -0.2)),
+        arc((2.55, -0.4, 0.8), p["brass"], "arco-c", (0.9, -0.2, 0.5)),
+        plane((2.05, -0.15, 0.5), (0.66, 0.4, 1), glass_gold, "vela-f", (0.85, -0.4, 0.15)),
     ]
-    targets = []
-    for i in range(12):
-        ang = i * math.tau / 12
-        targets.append((1.2 + math.cos(ang) * 1.15, 0.05 + math.sin(ang) * 0.85, 0.7))
-    pieces = []
-    for i, loc in enumerate(starts):
-        piece = cube(loc, (0.26, 0.26, 0.26), p["teal"] if i % 2 else p["gold"], f"peca-{i}")
-        piece.rotation_euler = (0.5 * i, 0.25 * i, 0.35)
-        piece.keyframe_insert("location", frame=1)
-        piece.keyframe_insert("rotation_euler", frame=1)
-        pieces.append(piece)
-    mid = max(28, int(end * 0.4))
-    settled = max(mid + 16, int(end * 0.7))
-    for i, piece in enumerate(pieces):
-        move(piece, mid, (
-            (starts[i][0] + targets[i][0]) / 2,
-            (starts[i][1] + targets[i][1]) / 2,
-            1.15,
-        ))
-        move(piece, settled, targets[i])
-        piece.rotation_euler = (0, 0, 0)
-        piece.keyframe_insert("rotation_euler", frame=settled)
-    for i in range(12):
-        rod = cylinder(targets[i], targets[(i + 1) % 12], 0.022, p["brass"], f"aresta-{i}")
-        appear(rod, settled, min(end - 6, settled + 14))
-    shot(scene, cam, 1, (-1.5, -6.4, 3.0), (-1.6, 0.0, 0.6))
-    shot(scene, cam, mid, (0.0, -7.0, 3.2), (0.0, 0.0, 0.7))
-    shot(scene, cam, end, (1.15, -5.6, 2.8), (1.15, 0.05, 0.7))
+    for index, obj in enumerate(suspended):
+        obj.keyframe_insert("location", frame=1)
+        obj.keyframe_insert("rotation_euler", frame=1)
+        drift = (
+            obj.location.x + 0.08 * math.sin(index),
+            obj.location.y + 0.06 * math.cos(index),
+            obj.location.z + 0.05,
+        )
+        move(obj, int(3 * FPS), drift)
+
+    joiners = suspended[:4]
+    targets = [
+        (-0.85, -0.15, 1.05),
+        (-0.25, 0.35, 1.2),
+        (0.35, -0.25, 0.95),
+        (0.9, 0.2, 1.15),
+    ]
+    organize = int(6 * FPS)
+    for obj, target in zip(joiners, targets):
+        move(obj, organize, target)
+        obj.rotation_euler = (0.15, 0.1, 0.05)
+        obj.keyframe_insert("rotation_euler", frame=organize)
+
+    links = [
+        (targets[0], targets[1]),
+        (targets[1], targets[2]),
+        (targets[2], targets[3]),
+    ]
+    for index, (a, b) in enumerate(links):
+        rod = cylinder(a, b, 0.008, line_gold, f"relacao-{index}")
+        appear(rod, int(3.2 * FPS), int(5.2 * FPS))
+
+    pavilion = []
+    ring = []
+    for index in range(6):
+        angle = index * math.tau / 6
+        ring.append((math.cos(angle) * 0.85, math.sin(angle) * 0.55, 1.05))
+    for index, loc in enumerate(ring):
+        node = sphere(loc, 0.045, p["brass"], f"no-{index}")
+        pavilion.append(node)
+        rod = cylinder(loc, ring[(index + 1) % 6], 0.012, line_gold, f"anel-{index}")
+        pavilion.append(rod)
+        top = (loc[0] * 0.55, loc[1] * 0.55, 1.62)
+        pavilion.append(cylinder(loc, top, 0.01, line_gold, f"haste-{index}"))
+    pavilion.append(plane((0.0, 0.0, 1.05), (1.15, 0.7, 1), glass_teal, "nucleo", (1.2, 0.0, 0.0)))
+    formed = int(8.4 * FPS)
+    for obj in pavilion:
+        appear(obj, organize, formed, begin=0.08)
+        obj.rotation_euler.z += 0.15
+        obj.keyframe_insert("rotation_euler", frame=end)
+
+    shot(scene, cam, 1, (-2.4, -7.4, 2.15), (-0.4, 0.0, 1.0))
+    shot(scene, cam, int(3 * FPS), (-1.3, -6.6, 2.0), (-0.1, 0.05, 1.0))
+    shot(scene, cam, int(6 * FPS), (0.1, -6.2, 1.9), (0.05, 0.0, 1.05))
+    shot(scene, cam, int(9 * FPS), (1.7, -6.4, 2.05), (0.15, 0.0, 1.05))
+    shot(scene, cam, end, (1.2, -7.1, 2.15), (0.15, 0.05, 1.0))
+    for frame, distance in ((1, 5.4), (int(6 * FPS), 4.4), (end, 5.2)):
+        scene.frame_set(frame)
+        cam.data.dof.focus_distance = distance
+        cam.data.keyframe_insert("dof.focus_distance", frame=frame)
 
 
 def build():

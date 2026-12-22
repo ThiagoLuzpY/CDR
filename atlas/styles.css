@@ -263,6 +263,35 @@ th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--lin
   background: #071018;
   display: block;
 }
+.sim-stage-host { position: relative; }
+.sim-stages {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: none;
+}
+.sim-stages span, .sim-stages small {
+  border: 1px solid rgba(127, 208, 214, 0.35);
+  border-radius: 999px;
+  padding: 3px 8px;
+  color: rgba(214, 226, 230, 0.78);
+  background: rgba(7, 16, 24, 0.72);
+  font-size: 12px;
+}
+.sim-stages span.active {
+  color: #f0d08a;
+  border-color: rgba(228, 196, 138, 0.8);
+}
+.sim-stages small {
+  flex-basis: 100%;
+  border: 0;
+  background: transparent;
+  padding-left: 2px;
+}
 .tour-bar {
   position: sticky;
   bottom: 12px;
