@@ -20,6 +20,11 @@ function route() {
   return { page: page || "inicio", id: id || "" };
 }
 
+function videoPoster(src) {
+  const name = String(src || "").split("/").pop().replace(/\.mp4$/, "");
+  return name ? `assets/videos/${name}.jpg` : "";
+}
+
 function setLang(next) {
   const y = window.scrollY;
   const hash = location.hash;
@@ -120,7 +125,7 @@ function videoBlock(pub) {
     <section class="section film">
       <h2>${c.videoTitle}</h2>
       <p class="muted">${pub.videoLead}</p>
-      <video controls playsinline preload="metadata" poster="${pub.image}">
+      <video controls playsinline preload="metadata" poster="${videoPoster(pub.video)}">
         <source src="${pub.video}" type="video/mp4">
       </video>
       <p class="legend">${g().legendLabel}: ${pub.videoLead}</p>
@@ -204,7 +209,7 @@ function glossary(id) {
         ${term.video ? `
           <section class="section film">
             <h2>${t().videoTitle}</h2>
-            <video controls playsinline muted preload="metadata" poster="${term.image}">
+            <video controls playsinline muted preload="metadata" poster="${videoPoster(term.video)}">
               <source src="${term.video}" type="video/mp4">
             </video>
             <p class="legend">${gloss.legendLabel}: ${escapeHtml(term.media ? (lang === "pt" ? term.media.videoPt : term.media.videoEn) : term.legend)}</p>
