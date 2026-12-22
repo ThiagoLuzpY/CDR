@@ -38,63 +38,157 @@
 
   scenes.i0 = function (ctx, w, h, t) {
     clear(ctx, w, h);
-    const u = loop(t);
-    const cx = w / 2;
-    const cy = h / 2 + 10;
-    for (let i = 0; i < 18; i++) {
-      const appear = Math.min(1, Math.max(0, u * 18 - i));
-      const ang = (i / 18) * Math.PI * 2;
-      const r = 40 + (i % 5) * 28;
-      const x = cx + Math.cos(ang + u) * r * appear;
-      const y = cy + Math.sin(ang + u * 0.6) * r * 0.62 * appear;
+    const cycle = loop(t);
+    const u = Math.min(1, cycle / 0.5);
+    const nodes = [];
+    for (let i = 0; i < 16; i++) {
+      const appear = Math.min(1, Math.max(0, (u * 1.7) - i * 0.04));
+      const col = i % 4;
+      const row = Math.floor(i / 4);
+      const x = w * 0.22 + col * (w * 0.18) + Math.sin(i * 1.7) * 10;
+      const y = h * 0.28 + row * (h * 0.16) + Math.cos(i * 1.3) * 8;
+      nodes.push({ x, y, appear, i });
+      ctx.globalAlpha = Math.max(0.55, appear);
       ctx.fillStyle = i % 2 ? GOLD : TEAL;
-      ctx.globalAlpha = Math.max(0.15, appear);
       ctx.beginPath();
-      ctx.arc(x, y, 6, 0, Math.PI * 2);
+      ctx.arc(x, y, 5 + appear * 2, 0, Math.PI * 2);
       ctx.fill();
-      if (i > 0) {
-        ctx.strokeStyle = "rgba(127,208,214,0.45)";
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(x, y);
-        ctx.stroke();
-      }
       ctx.globalAlpha = 1;
     }
-    caption(ctx, pt() ? "Representação conceitual: relações se organizam. I₀ não é onda nem campo." : "Conceptual representation: relations organize. I₀ is not a wave or a field.");
+    ctx.strokeStyle = "rgba(127,208,214,0.55)";
+    ctx.lineWidth = 1.4;
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i];
+        const b = nodes[j];
+        const near = Math.hypot(a.x - b.x, a.y - b.y) < w * 0.22;
+        const linked = Math.min(a.appear, b.appear) > 0.95 && cycle > 0.32;
+        if (near && linked) {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    }
+    caption(ctx, pt() ? "Distinções e relações surgem e se organizam. I₀ não é onda, campo nem objeto material." : "Distinctions and relations emerge and organize. I₀ is not a wave, a field, or a material object.");
   };
 
   scenes.consciencia = function (ctx, w, h, t) {
     clear(ctx, w, h);
     const u = loop(t);
-    box(ctx, 36, h * 0.32, 180, 120, "I₀", true);
-    box(ctx, w / 2 - 90, h * 0.28, 180, 140, pt() ? "Consciência" : "Consciousness", u > 0.25);
-    const forms = ["◇", "△", "○"];
-    forms.forEach((mark, i) => {
-      const lit = u > 0.45 + i * 0.12;
-      box(ctx, w - 220, 70 + i * 100, 170, 78, mark, lit);
-    });
-    if (u > 0.2) {
-      ctx.strokeStyle = TEAL;
+    const left = [];
+    for (let i = 0; i < 8; i++) {
+      const x = 70 + (i % 2) * 46;
+      const y = 78 + Math.floor(i / 2) * 62;
+      left.push([x, y]);
+      ctx.fillStyle = TEAL;
       ctx.beginPath();
-      ctx.moveTo(216, h * 0.42);
-      ctx.lineTo(w / 2 - 90, h * 0.42);
+      ctx.arc(x, y, 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.strokeStyle = "rgba(127,208,214,0.7)";
+    for (let i = 0; i < left.length - 1; i++) {
+      ctx.beginPath();
+      ctx.moveTo(left[i][0], left[i][1]);
+      ctx.lineTo(left[i + 1][0], left[i + 1][1]);
       ctx.stroke();
     }
-    caption(ctx, pt() ? "A consciência media e organiza. Ela não cria I₀." : "Consciousness mediates and organizes. It does not create I₀.");
+    ctx.fillStyle = GOLD;
+    ctx.font = "18px 'Noto Sans', sans-serif";
+    ctx.fillText("I₀", 78, 58);
+    const mx = w * 0.48;
+    const my = h * 0.52;
+    ctx.strokeStyle = u > 0.18 ? GOLD : TEAL;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(mx, my, 46, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = GOLD;
+    ctx.fillText(pt() ? "Consciência" : "Consciousness", mx - 52, my - 62);
+    if (u > 0.18) {
+      ctx.strokeStyle = TEAL;
+      ctx.lineWidth = 1.5;
+      left.forEach((point, i) => {
+        if (u > 0.18 + i * 0.03) {
+          ctx.beginPath();
+          ctx.moveTo(point[0], point[1]);
+          ctx.lineTo(mx - 46, my);
+          ctx.stroke();
+        }
+      });
+    }
+    const groups = [
+      [[w - 210, 90], [w - 160, 78], [w - 150, 128]],
+      [[w - 200, 210], [w - 148, 198], [w - 168, 248]],
+      [[w - 214, 320], [w - 156, 308], [w - 176, 356]]
+    ];
+    groups.forEach((group, gi) => {
+      const lit = u > 0.42 + gi * 0.12;
+      ctx.strokeStyle = lit ? GOLD : "rgba(127,208,214,0.35)";
+      ctx.fillStyle = lit ? GOLD : TEAL;
+      group.forEach((point, pi) => {
+        ctx.beginPath();
+        ctx.arc(point[0], point[1], 6, 0, Math.PI * 2);
+        ctx.fill();
+        if (pi) {
+          ctx.beginPath();
+          ctx.moveTo(group[0][0], group[0][1]);
+          ctx.lineTo(point[0], point[1]);
+          ctx.stroke();
+        }
+      });
+      if (lit) {
+        ctx.beginPath();
+        ctx.moveTo(mx + 46, my);
+        ctx.lineTo(group[0][0], group[0][1]);
+        ctx.stroke();
+      }
+    });
+    caption(ctx, pt() ? "A consciência recebe relações de I₀ e organiza possibilidades. Ela não cria I₀." : "Consciousness receives relations from I₀ and organizes possibilities. It does not create I₀.");
   };
 
   scenes.projecao = function (ctx, w, h, t) {
     clear(ctx, w, h);
-    const u = loop(t);
-    for (let i = 0; i < 12; i++) {
-      const scatter = (1 - u) * 160;
-      const x = w / 2 + Math.cos(i) * (40 + scatter) + (i - 6) * 8;
-      const y = h / 2 + Math.sin(i * 1.7) * (30 + scatter * 0.5);
-      ctx.strokeStyle = i % 2 ? GOLD : TEAL;
-      ctx.strokeRect(x, y, 28, 28);
+    const u = Math.min(1, loop(t) * 1.15);
+    const targets = [];
+    for (let i = 0; i < 14; i++) {
+      const ang = (i / 14) * Math.PI * 2;
+      targets.push([w * 0.62 + Math.cos(ang) * 92, h * 0.54 + Math.sin(ang) * 68]);
     }
-    caption(ctx, pt() ? "Possibilidades se organizam. A configuração permanece pré-manifesta." : "Possibilities organize. The configuration remains pre-manifest.");
+    const points = targets.map((target, i) => {
+      const scatterX = 48 + (i * 47) % Math.max(120, w * 0.34);
+      const scatterY = 70 + (i * 73) % Math.max(140, h * 0.62);
+      const x = scatterX + (target[0] - scatterX) * u;
+      const y = scatterY + (target[1] - scatterY) * u;
+      return [x, y];
+    });
+    if (u > 0.55) {
+      ctx.strokeStyle = "rgba(228,196,138,0.7)";
+      ctx.lineWidth = 1.4;
+      points.forEach((point, i) => {
+        const next = points[(i + 1) % points.length];
+        ctx.beginPath();
+        ctx.moveTo(point[0], point[1]);
+        ctx.lineTo(next[0], next[1]);
+        ctx.stroke();
+        if (i % 2 === 0) {
+          ctx.beginPath();
+          ctx.moveTo(point[0], point[1]);
+          ctx.lineTo(w * 0.62, h * 0.54);
+          ctx.stroke();
+        }
+      });
+    }
+    points.forEach((point, i) => {
+      ctx.fillStyle = i % 2 ? GOLD : TEAL;
+      ctx.beginPath();
+      ctx.arc(point[0], point[1], 6, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    caption(ctx, u > 0.82
+      ? (pt() ? "A configuração ficou coerente e continua pré-manifesta. Não virou matéria." : "The configuration became coherent and remains pre-manifest. It did not become matter.")
+      : (pt() ? "Possibilidades dispersas se organizam. A seleção é conceitual, não um desejo que cria um objeto." : "Scattered possibilities organize. The selection is conceptual, not a wish that creates an object."));
   };
 
   scenes.realidade = function (ctx, w, h, t) {

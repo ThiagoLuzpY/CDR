@@ -213,9 +213,15 @@ CAPTIONS = {
         (0.82, "A projeção visual é uma simplificação didática."),
     ]),
     "consciencia": ("Consciência ontológica", [
-        (0.00, "O fundamento informacional permanece."),
-        (0.40, "O domínio mediador entra."),
-        (0.75, "As possibilidades se organizam. A mediação não cria o fundamento."),
+        (0.00, "O fundamento informacional já está presente."),
+        (0.38, "O domínio mediador recebe relações. Ele não cria I₀."),
+        (0.72, "As possibilidades se organizam. Representação conceitual."),
+    ]),
+    "projecao": ("Projeção ontológica", [
+        (0.00, "Possibilidades ainda desorganizadas."),
+        (0.32, "A organização avança de modo progressivo."),
+        (0.62, "A configuração fica coerente."),
+        (0.82, "A estrutura permanece pré-manifesta. Não virou matéria."),
     ]),
     "identificabilidade": ("Identificabilidade", [
         (0.00, "Dois parâmetros com resultados diferentes."),

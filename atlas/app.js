@@ -107,7 +107,7 @@ function termOf(id) {
     sim: media ? media.sim : (base && base.sim),
     media,
     legend: source ? source.split(/(?<=\.)\s/)[0] : ((base && base.legend) || (loc && loc.intuitive) || ""),
-    title: loc ? (loc.acronym && loc.acronym !== loc.title ? `${loc.title} · ${loc.acronym}` : loc.title) : base.title,
+    title: loc ? (loc.acronym && loc.acronym !== loc.title && loc.acronym.length <= 16 ? `${loc.title} · ${loc.acronym}` : loc.title) : base.title,
     loc,
     source,
     body: base && base.body

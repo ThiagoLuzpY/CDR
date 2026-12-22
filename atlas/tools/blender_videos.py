@@ -493,6 +493,72 @@ KIND = {
 }
 
 
+def scene_consciencia(scene, cam, p, end):
+    base = cube((-2.2, 0.2, 0.32), (1.3, 0.95, 0.5), p["stone"], "fundamento")
+    label("I0", (-2.2, -0.85, 0.95), 0.28, p["ink"], "rotulo-i0")
+    nodes = [(-2.55, 0.15, 0.72), (-2.15, 0.4, 0.82), (-1.85, 0.05, 0.68), (-2.3, -0.15, 0.76)]
+    for i, loc in enumerate(nodes):
+        sphere(loc, 0.09, p["teal"], f"info-{i}")
+    mediator = torus((0.15, 0.15, 0.95), 0.48, p["brass"], "mediador", rot=(1.2, 0.15, 0))
+    appear(mediator, 26, 40)
+    core = sphere((0.15, 0.15, 0.95), 0.18, p["crystal"], "nucleo-mediador")
+    appear(core, 30, 44)
+    tag = label("C", (0.15, -0.85, 1.7), 0.28, p["ink"], "rotulo-c")
+    appear(tag, 30, 44)
+    bridge = cylinder((-1.5, 0.18, 0.7), (-0.35, 0.15, 0.92), 0.03, p["beam"], "ponte")
+    appear(bridge, 34, 46)
+    groups = [
+        [(1.7, 0.7, 0.42), (2.15, 0.45, 0.55), (1.85, 0.2, 0.38)],
+        [(1.85, -0.05, 0.78), (2.3, 0.1, 0.9), (2.05, -0.35, 0.7)],
+        [(1.6, -0.75, 0.4), (2.05, -0.95, 0.52), (2.4, -0.6, 0.36)],
+    ]
+    for gi, group in enumerate(groups):
+        for pi, loc in enumerate(group):
+            piece = cube(loc, (0.28, 0.28, 0.28), p["gold"] if gi == 1 else p["teal"], f"poss-{gi}-{pi}")
+            appear(piece, 50 + gi * 8, 62 + gi * 8)
+        link = cylinder((0.62, 0.15, 0.95), group[0], 0.02, p["gold"], f"liga-{gi}")
+        appear(link, 56 + gi * 8, 68 + gi * 8)
+    shot(scene, cam, 1, (-1.4, -5.4, 2.6), (-1.3, 0.1, 0.55))
+    shot(scene, cam, int(end * 0.4), (0.0, -6.2, 2.8), (-0.2, 0.1, 0.7))
+    shot(scene, cam, end, (0.2, -7.4, 3.1), (0.1, 0.0, 0.7))
+
+
+def scene_projecao(scene, cam, p, end):
+    starts = [
+        (-2.6, -1.1, 0.4), (-2.2, 1.0, 0.7), (-1.7, -0.3, 1.0), (-2.4, 0.35, 0.45),
+        (-1.3, 1.15, 0.55), (-1.8, -1.15, 0.85), (-1.0, 0.2, 0.5), (-1.2, -0.7, 1.05),
+        (-2.7, 0.7, 0.9), (-0.8, 0.95, 0.42), (-2.0, 0.55, 1.15), (-0.9, -1.05, 0.6),
+    ]
+    targets = []
+    for i in range(12):
+        ang = i * math.tau / 12
+        targets.append((1.2 + math.cos(ang) * 1.15, 0.05 + math.sin(ang) * 0.85, 0.7))
+    pieces = []
+    for i, loc in enumerate(starts):
+        piece = cube(loc, (0.26, 0.26, 0.26), p["teal"] if i % 2 else p["gold"], f"peca-{i}")
+        piece.rotation_euler = (0.5 * i, 0.25 * i, 0.35)
+        piece.keyframe_insert("location", frame=1)
+        piece.keyframe_insert("rotation_euler", frame=1)
+        pieces.append(piece)
+    mid = max(28, int(end * 0.4))
+    settled = max(mid + 16, int(end * 0.7))
+    for i, piece in enumerate(pieces):
+        move(piece, mid, (
+            (starts[i][0] + targets[i][0]) / 2,
+            (starts[i][1] + targets[i][1]) / 2,
+            1.15,
+        ))
+        move(piece, settled, targets[i])
+        piece.rotation_euler = (0, 0, 0)
+        piece.keyframe_insert("rotation_euler", frame=settled)
+    for i in range(12):
+        rod = cylinder(targets[i], targets[(i + 1) % 12], 0.022, p["brass"], f"aresta-{i}")
+        appear(rod, settled, min(end - 6, settled + 14))
+    shot(scene, cam, 1, (-1.5, -6.4, 3.0), (-1.6, 0.0, 0.6))
+    shot(scene, cam, mid, (0.0, -7.0, 3.2), (0.0, 0.0, 0.7))
+    shot(scene, cam, end, (1.15, -5.6, 2.8), (1.15, 0.05, 0.7))
+
+
 def build():
     seconds = SECONDS[TERM]
     scene = clear(seconds)
@@ -529,6 +595,10 @@ def build():
         scene_proteina(scene, cam, colors, end)
     elif TERM == "sincronizacao":
         scene_sincronizacao(scene, cam, colors, end)
+    elif TERM == "consciencia":
+        scene_consciencia(scene, cam, colors, end)
+    elif TERM == "projecao":
+        scene_projecao(scene, cam, colors, end)
     elif TERM in blender_cenas_extra.SCENES:
         blender_cenas_extra.attach({
             "api_torus": torus, "api_sphere": sphere, "api_gem": gem, "api_shot": shot,

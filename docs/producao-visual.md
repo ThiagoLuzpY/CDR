@@ -23,7 +23,8 @@ Registro da revisão termo a termo contra a especificação visual. O Atlas publ
 
 - As simulações usam o canvas já existente no Atlas. Não são cenas Three.js.
 - Várias imagens da CDR continuam composições matemáticas esquemáticas, adequadas ao conceito, sem acabamento de renderização 3D.
-- Os vídeos estão sendo refeitos como cenas 3D próprias, diferentes da foto do termo e da simulação. Já foram substituídos os vídeos de SQP, estado projetado, P_c, realidade fenomenal e dependência ontológica. Os demais vídeos pedidos pela especificação ainda precisam da mesma substituição.
+- Os vídeos estão sendo refeitos como cenas 3D próprias, diferentes da foto do termo e da simulação. Nesta etapa, Consciência e Projeção receberam cenas próprias: a mediação entre I₀, o domínio consciente e as possibilidades, e a passagem de peças dispersas para uma configuração pré-manifesta. Os demais vídeos pedidos pela especificação ainda precisam da mesma substituição.
+- Informação Primária continua sem vídeo, com a justificativa da especificação. A foto e a simulação desse termo foram refeitas para mostrar distinções e relações, sem onda, campo ou objeto material.
 - O cartaz do player passou a ser um quadro do próprio vídeo, para o player não ficar parado na foto do termo.
 - Os controles de α, γ, κ e ε variam sozinhos na simulação. Não há controles manuais para o visitante.
 - PSE reutiliza a imagem e a simulação da EQP. A página não alterna as duas denominações.
