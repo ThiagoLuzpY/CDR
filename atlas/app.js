@@ -210,7 +210,7 @@ function glossary(id) {
           <section class="section film">
             <h2>${t().videoTitle}</h2>
             <video controls playsinline muted preload="metadata" poster="${videoPoster(term.video)}">
-              <source src="${term.video}" type="video/mp4">
+              <source src="${term.video}?v=20261222c" type="video/mp4">
             </video>
             <p class="legend">${gloss.legendLabel}: ${escapeHtml(term.media ? (lang === "pt" ? term.media.videoPt : term.media.videoEn) : term.legend)}</p>
           </section>` : term.media && term.media.noVideoPt ? `<p class="muted">${escapeHtml(lang === "pt" ? term.media.noVideoPt : term.media.noVideoEn)}</p>` : ""}

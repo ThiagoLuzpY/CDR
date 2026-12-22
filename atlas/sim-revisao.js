@@ -14,13 +14,84 @@
   }
 
   function caption(ctx, text) {
+    const width = ctx.canvas.clientWidth || 640;
+    const size = width < 520 ? 13 : 18;
     ctx.fillStyle = "rgba(236,214,164,0.95)";
-    ctx.font = "18px 'Noto Sans', sans-serif";
-    ctx.fillText(text, 18, 28);
+    ctx.font = `${size}px 'Noto Sans', sans-serif`;
+    const words = String(text).split(" ");
+    let line = "";
+    let y = size + 8;
+    words.forEach((word) => {
+      const next = line ? `${line} ${word}` : word;
+      if (ctx.measureText(next).width > width - 28 && line) {
+        ctx.fillText(line, 14, y);
+        line = word;
+        y += size + 4;
+      } else {
+        line = next;
+      }
+    });
+    if (line) ctx.fillText(line, 14, y);
   }
 
   function loop(t) {
     return (t % 8) / 8;
+  }
+
+  function sphere(ctx, x, y, r, color) {
+    const glow = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.15, x, y, r);
+    glow.addColorStop(0, "#f4fbff");
+    glow.addColorStop(0.35, color);
+    glow.addColorStop(1, "#102028");
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function cube(ctx, x, y, size, color) {
+    const d = size * 0.42;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + size, y);
+    ctx.lineTo(x + size, y + size);
+    ctx.lineTo(x, y + size);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,0.18)";
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + d, y - d);
+    ctx.lineTo(x + size + d, y - d);
+    ctx.lineTo(x + size, y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "rgba(0,0,0,0.28)";
+    ctx.beginPath();
+    ctx.moveTo(x + size, y);
+    ctx.lineTo(x + size + d, y - d);
+    ctx.lineTo(x + size + d, y + size - d);
+    ctx.lineTo(x + size, y + size);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "rgba(228,196,138,0.55)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x, y, size, size);
+  }
+
+  function plate(ctx, x, y, w, h) {
+    ctx.fillStyle = "rgba(127,208,214,0.16)";
+    ctx.strokeStyle = "rgba(127,208,214,0.8)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + w, y - 10);
+    ctx.lineTo(x + w, y + h - 10);
+    ctx.lineTo(x, y + h);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
   }
 
   function box(ctx, x, y, w, h, title, lit) {
@@ -45,25 +116,23 @@
       const appear = Math.min(1, Math.max(0, (u * 1.7) - i * 0.04));
       const col = i % 4;
       const row = Math.floor(i / 4);
-      const x = w * 0.22 + col * (w * 0.18) + Math.sin(i * 1.7) * 10;
-      const y = h * 0.28 + row * (h * 0.16) + Math.cos(i * 1.3) * 8;
+      const depth = row * 8;
+      const x = w * 0.24 + col * (w * 0.16) + depth;
+      const y = h * 0.30 + row * (h * 0.14) - depth * 0.35;
       nodes.push({ x, y, appear, i });
       ctx.globalAlpha = Math.max(0.55, appear);
-      ctx.fillStyle = i % 2 ? GOLD : TEAL;
-      ctx.beginPath();
-      ctx.arc(x, y, 5 + appear * 2, 0, Math.PI * 2);
-      ctx.fill();
+      sphere(ctx, x, y, 7 + appear * 3, i % 2 ? GOLD : TEAL);
       ctx.globalAlpha = 1;
     }
-    ctx.strokeStyle = "rgba(127,208,214,0.55)";
-    ctx.lineWidth = 1.4;
+    ctx.lineWidth = 1.6;
     for (let i = 0; i < nodes.length; i++) {
       for (let j = i + 1; j < nodes.length; j++) {
         const a = nodes[i];
         const b = nodes[j];
-        const near = Math.hypot(a.x - b.x, a.y - b.y) < w * 0.22;
+        const near = Math.hypot(a.x - b.x, a.y - b.y) < w * 0.2;
         const linked = Math.min(a.appear, b.appear) > 0.95 && cycle > 0.32;
         if (near && linked) {
+          ctx.strokeStyle = "rgba(186, 214, 206, 0.7)";
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -77,70 +146,60 @@
   scenes.consciencia = function (ctx, w, h, t) {
     clear(ctx, w, h);
     const u = loop(t);
+    const narrow = w < 520;
+    const plateW = narrow ? w * 0.22 : 120;
+    const plateH = narrow ? 22 : 36;
+    const top = narrow ? 82 : 86;
+    const gap = narrow ? 42 : 58;
+    for (let i = 0; i < 4; i++) plate(ctx, 16, top + i * gap, plateW, plateH);
     const left = [];
     for (let i = 0; i < 8; i++) {
-      const x = 70 + (i % 2) * 46;
-      const y = 78 + Math.floor(i / 2) * 62;
+      const x = 28 + (i % 2) * (plateW * 0.42);
+      const y = top + 14 + Math.floor(i / 2) * gap;
       left.push([x, y]);
-      ctx.fillStyle = TEAL;
-      ctx.beginPath();
-      ctx.arc(x, y, 6, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.strokeStyle = "rgba(127,208,214,0.7)";
-    for (let i = 0; i < left.length - 1; i++) {
-      ctx.beginPath();
-      ctx.moveTo(left[i][0], left[i][1]);
-      ctx.lineTo(left[i + 1][0], left[i + 1][1]);
-      ctx.stroke();
+      sphere(ctx, x, y, narrow ? 5 : 7, TEAL);
     }
     ctx.fillStyle = GOLD;
-    ctx.font = "18px 'Noto Sans', sans-serif";
-    ctx.fillText("I₀", 78, 58);
+    ctx.font = `${narrow ? 14 : 18}px 'Noto Sans', sans-serif`;
+    ctx.fillText("I₀", 18, top - 12);
     const mx = w * 0.48;
-    const my = h * 0.52;
+    const my = h * 0.58;
+    const ring = narrow ? 26 : 42;
     ctx.strokeStyle = u > 0.18 ? GOLD : TEAL;
-    ctx.lineWidth = 3;
+    ctx.lineWidth = narrow ? 5 : 8;
     ctx.beginPath();
-    ctx.arc(mx, my, 46, 0, Math.PI * 2);
+    ctx.arc(mx, my, ring, 0, Math.PI * 2);
     ctx.stroke();
+    sphere(ctx, mx, my, narrow ? 10 : 16, TEAL);
     ctx.fillStyle = GOLD;
-    ctx.fillText(pt() ? "Consciência" : "Consciousness", mx - 52, my - 62);
+    ctx.fillText(pt() ? "Consciência" : "Consciousness", mx - (narrow ? 36 : 52), my - ring - 12);
     if (u > 0.18) {
-      ctx.strokeStyle = TEAL;
-      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "rgba(127,208,214,0.85)";
+      ctx.lineWidth = 2;
       left.forEach((point, i) => {
         if (u > 0.18 + i * 0.03) {
           ctx.beginPath();
           ctx.moveTo(point[0], point[1]);
-          ctx.lineTo(mx - 46, my);
+          ctx.lineTo(mx - ring, my);
           ctx.stroke();
         }
       });
     }
+    const cubeSize = narrow ? 14 : 22;
+    const right = w - (narrow ? 58 : 78);
     const groups = [
-      [[w - 210, 90], [w - 160, 78], [w - 150, 128]],
-      [[w - 200, 210], [w - 148, 198], [w - 168, 248]],
-      [[w - 214, 320], [w - 156, 308], [w - 176, 356]]
+      [[right - 36, h * 0.28], [right, h * 0.24], [right - 8, h * 0.34]],
+      [[right - 40, h * 0.52], [right - 4, h * 0.48], [right - 18, h * 0.60]],
+      [[right - 34, h * 0.76], [right + 2, h * 0.72], [right - 12, h * 0.84]]
     ];
     groups.forEach((group, gi) => {
       const lit = u > 0.42 + gi * 0.12;
-      ctx.strokeStyle = lit ? GOLD : "rgba(127,208,214,0.35)";
-      ctx.fillStyle = lit ? GOLD : TEAL;
-      group.forEach((point, pi) => {
-        ctx.beginPath();
-        ctx.arc(point[0], point[1], 6, 0, Math.PI * 2);
-        ctx.fill();
-        if (pi) {
-          ctx.beginPath();
-          ctx.moveTo(group[0][0], group[0][1]);
-          ctx.lineTo(point[0], point[1]);
-          ctx.stroke();
-        }
-      });
+      group.forEach((point) => cube(ctx, point[0], point[1], cubeSize, lit ? "#c4a15a" : "#3d7f86"));
       if (lit) {
+        ctx.strokeStyle = GOLD;
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(mx + 46, my);
+        ctx.moveTo(mx + ring, my);
         ctx.lineTo(group[0][0], group[0][1]);
         ctx.stroke();
       }
@@ -151,41 +210,35 @@
   scenes.projecao = function (ctx, w, h, t) {
     clear(ctx, w, h);
     const u = Math.min(1, loop(t) * 1.15);
+    const narrow = w < 520;
+    const size = narrow ? 14 : 22;
+    const radiusX = Math.min(108, w * 0.28);
+    const radiusY = Math.min(74, h * 0.22);
     const targets = [];
-    for (let i = 0; i < 14; i++) {
-      const ang = (i / 14) * Math.PI * 2;
-      targets.push([w * 0.62 + Math.cos(ang) * 92, h * 0.54 + Math.sin(ang) * 68]);
+    for (let i = 0; i < 12; i++) {
+      const ang = (i / 12) * Math.PI * 2;
+      targets.push([w * 0.58 + Math.cos(ang) * radiusX, h * 0.58 + Math.sin(ang) * radiusY]);
     }
-    const points = targets.map((target, i) => {
-      const scatterX = 48 + (i * 47) % Math.max(120, w * 0.34);
-      const scatterY = 70 + (i * 73) % Math.max(140, h * 0.62);
-      const x = scatterX + (target[0] - scatterX) * u;
-      const y = scatterY + (target[1] - scatterY) * u;
-      return [x, y];
+    const pieces = targets.map((target, i) => {
+      const scatterX = 18 + (i * 53) % Math.max(90, w * 0.34);
+      const scatterY = 64 + (i * 67) % Math.max(90, h * 0.5);
+      return [
+        scatterX + (target[0] - scatterX) * u,
+        scatterY + (target[1] - scatterY) * u
+      ];
     });
     if (u > 0.55) {
-      ctx.strokeStyle = "rgba(228,196,138,0.7)";
-      ctx.lineWidth = 1.4;
-      points.forEach((point, i) => {
-        const next = points[(i + 1) % points.length];
+      ctx.strokeStyle = "rgba(228,196,138,0.8)";
+      ctx.lineWidth = 2;
+      pieces.forEach((point, i) => {
+        const next = pieces[(i + 1) % pieces.length];
         ctx.beginPath();
-        ctx.moveTo(point[0], point[1]);
-        ctx.lineTo(next[0], next[1]);
+        ctx.moveTo(point[0] + size / 2, point[1] + size / 2);
+        ctx.lineTo(next[0] + size / 2, next[1] + size / 2);
         ctx.stroke();
-        if (i % 2 === 0) {
-          ctx.beginPath();
-          ctx.moveTo(point[0], point[1]);
-          ctx.lineTo(w * 0.62, h * 0.54);
-          ctx.stroke();
-        }
       });
     }
-    points.forEach((point, i) => {
-      ctx.fillStyle = i % 2 ? GOLD : TEAL;
-      ctx.beginPath();
-      ctx.arc(point[0], point[1], 6, 0, Math.PI * 2);
-      ctx.fill();
-    });
+    pieces.forEach((point, i) => cube(ctx, point[0], point[1], size, i % 2 ? "#c4a15a" : "#3d8f96"));
     caption(ctx, u > 0.82
       ? (pt() ? "A configuração ficou coerente e continua pré-manifesta. Não virou matéria." : "The configuration became coherent and remains pre-manifest. It did not become matter.")
       : (pt() ? "Possibilidades dispersas se organizam. A seleção é conceitual, não um desejo que cria um objeto." : "Scattered possibilities organize. The selection is conceptual, not a wish that creates an object."));
