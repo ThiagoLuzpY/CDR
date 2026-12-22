@@ -255,6 +255,13 @@ def stamp(path, title, line):
     return im
 
 
+VIDEO_NAME = {
+    "podiua": "podiua-termo",
+    "tsqp": "tsqp-termo",
+    "cdr": "cdr-termo",
+}
+
+
 def main():
     term = sys.argv[1]
     src = Path(sys.argv[2])
@@ -266,13 +273,13 @@ def main():
     for index, frame in enumerate(frames):
         title, line = line_for(term, index / max(1, len(frames) - 1))
         stamp(frame, title, line).save(stamped / frame.name)
-    dest = VIDEOS / f"{term}.mp4"
+    dest = VIDEOS / f"{VIDEO_NAME.get(term, term)}.mp4"
     subprocess.check_call([
         "ffmpeg", "-y", "-framerate", "12", "-i", str(stamped / "f%03d.png"),
         "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", str(dest),
     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     POSTERS.mkdir(parents=True, exist_ok=True)
-    Image.open(stamped / frames[0].name).convert("RGB").save(POSTERS / f"{term}.jpg", quality=88)
+    Image.open(stamped / frames[0].name).convert("RGB").save(POSTERS / f"{VIDEO_NAME.get(term, term)}.jpg", quality=88)
     print("fechado", dest, flush=True)
 
 

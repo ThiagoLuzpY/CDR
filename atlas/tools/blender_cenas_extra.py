@@ -294,7 +294,79 @@ def controle(scene, cam, p, end):
     api_shot(scene, cam, end, (0.3, -4.4, 1.8), (0, 0.1, 0.7))
 
 
+def align_pieces(scene, cam, p, end, count=5):
+    for i in range(count):
+        piece = api_cube((-2.0 + i * 0.9, 0.5 * ((i % 2) * 2 - 1), 0.4), (0.55, 0.22, 0.22), p["teal"] if i % 2 == 0 else p["gold"], f"alin-{i}")
+        api_move(piece, 1, piece.location)
+        api_move(piece, end - 12, (-2.0 + i * 0.9, 0, 0.4))
+    api_shot(scene, cam, 1, (0, -4.8, 2.0), (0, 0, 0.4))
+    api_shot(scene, cam, end, (0.3, -4.3, 1.8), (0, 0, 0.4))
+
+
+def two_approach(scene, cam, p, end):
+    left = api_cube((-1.8, 0.1, 0.6), (1.1, 0.8, 0.9), p["gold"], "esq")
+    right = api_cube((1.8, 0.1, 0.6), (1.1, 0.8, 0.9), p["teal"], "dir")
+    api_appear(left, 1, 12)
+    api_appear(right, 8, 20)
+    api_move(left, 24, left.location)
+    api_move(right, 24, right.location)
+    api_move(left, end - 16, (-0.7, 0.1, 0.6))
+    api_move(right, end - 16, (0.7, 0.1, 0.6))
+    zone = api_sphere((0, 0.1, 0.7), 0.22, p["beam"], "zona")
+    api_appear(zone, end - 20, end - 8)
+    api_shot(scene, cam, 1, (0, -5.0, 2.0), (0, 0.1, 0.6))
+    api_shot(scene, cam, end, (0.2, -4.4, 1.8), (0, 0.1, 0.65))
+
+
+def volume_boundary(scene, cam, p, end):
+    vol = api_sphere(( -0.8, 0.1, 0.9), 0.85, p["teal"], "volume")
+    vol.scale = (1.1, 0.8, 0.9)
+    wall = api_cube((1.5, 0.1, 0.9), (0.08, 1.8, 1.6), p["gold"], "borda")
+    api_appear(vol, 1, 14)
+    api_appear(wall, 28, 44)
+    api_shot(scene, cam, 1, (-0.6, -4.2, 1.8), (-0.6, 0.1, 0.9))
+    api_shot(scene, cam, end, (0.6, -5.0, 2.1), (0.3, 0.1, 0.9))
+
+
+def vector_turn(scene, cam, p, end):
+    axis = api_cube((0, 0, 0.05), (2.4, 0.04, 0.04), p["gold"], "eixo")
+    arrow = api_cube((0.6, 0, 0.7), (1.2, 0.08, 0.08), p["teal"], "vetor")
+    arrow.rotation_euler.z = 0.8
+    arrow.keyframe_insert("rotation_euler", frame=1)
+    arrow.rotation_euler.z = -0.4
+    arrow.keyframe_insert("rotation_euler", frame=end - 8)
+    api_shot(scene, cam, 1, (0.2, -4.2, 2.0), (0, 0, 0.6))
+    api_shot(scene, cam, end, (0.5, -3.8, 1.7), (0, 0, 0.6))
+
+
+def series_shuffle(scene, cam, p, end):
+    for i, h in enumerate((0.3, 0.8, 0.45, 0.7, 0.35, 0.6)):
+        bar = api_cube((-2.2 + i * 0.35, -0.5, h / 2), (0.22, 0.22, h), p["teal"], f"orig-{i}")
+        api_appear(bar, 1 + i * 3, 8 + i * 3)
+    for i, h in enumerate((0.6, 0.35, 0.7, 0.3, 0.8, 0.45)):
+        bar = api_cube((0.4 + i * 0.35, 0.5, h / 2), (0.22, 0.22, h), p["gold"], f"sur-{i}")
+        api_appear(bar, 36 + i * 4, 44 + i * 4)
+    api_shot(scene, cam, 1, (-1.2, -4.2, 1.8), (-1.2, -0.4, 0.4))
+    api_shot(scene, cam, end, (0.2, -5.0, 2.1), (0, 0, 0.4))
+
+
 SCENES = {
+    "colinearidade": lambda scene, cam, p, end: align_pieces(scene, cam, p, end),
+    "gama": lambda scene, cam, p, end: align_pieces(scene, cam, p, end, 6),
+    "kappa": two_approach,
+    "pcd": two_approach,
+    "erhq": volume_boundary,
+    "hcp": volume_boundary,
+    "adscft": volume_boundary,
+    "holografia": volume_boundary,
+    "mqc": volume_boundary,
+    "psic": vector_turn,
+    "psin": vector_turn,
+    "superposicao": vector_turn,
+    "alfa": vector_turn,
+    "surrogate": series_shuffle,
+    "kernel": series_shuffle,
+    "p0": series_shuffle,
     "realidade": realidade,
     "hilbert": hilbert,
     "consciencia": consciencia,
