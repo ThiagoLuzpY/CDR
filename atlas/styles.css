@@ -378,7 +378,7 @@ img, video, canvas, iframe { max-width: 100%; }
   .nav { margin-left: 0; width: 100%; }
   .hero, .split, .grid, .formula-grid { grid-template-columns: 1fr; }
   .hero img, .home-sim { min-height: 240px; height: 280px; }
-  .term-sim { height: 280px; }
+  .term-sim { height: 340px; }
   .reel-stage { min-height: 280px; }
   h1 { font-size: 2.3rem; }
 }

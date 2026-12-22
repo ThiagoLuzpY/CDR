@@ -23,7 +23,7 @@ Registro da revisão termo a termo contra a especificação visual. O Atlas publ
 
 - As simulações usam o canvas já existente no Atlas. Não são cenas Three.js.
 - Várias imagens da CDR continuam composições matemáticas esquemáticas, adequadas ao conceito, sem acabamento de renderização 3D.
-- Os vídeos estão sendo refeitos como cenas 3D próprias, diferentes da foto do termo e da simulação. A Projeção foi refeita de novo: a imagem mostra possibilidades, organização e configuração pré-manifesta; a simulação é uma cena 3D em loop; o vídeo tem 12 segundos a 30 quadros por segundo. Os demais vídeos pedidos pela especificação ainda precisam da mesma substituição, e os vídeos anteriores continuam na taxa de quadros antiga até serem refeitos.
+- Os vídeos estão sendo refeitos como cenas 3D próprias, diferentes da foto do termo e da simulação. A Projeção foi refeita de novo: a imagem mostra possibilidades, organização e configuração pré-manifesta; a simulação organiza formas distintas em uma configuração translúcida, com possibilidades restantes ao redor; o vídeo tem 12 segundos a 30 quadros por segundo e segue a mesma ordem. Os demais vídeos pedidos pela especificação ainda precisam da mesma substituição, e os vídeos anteriores continuam na taxa de quadros antiga até serem refeitos.
 - Informação Primária continua sem vídeo, com a justificativa da especificação. A foto e a simulação desse termo foram refeitas para mostrar distinções e relações, sem onda, campo ou objeto material.
 - O cartaz do player passou a ser um quadro do próprio vídeo, para o player não ficar parado na foto do termo.
 - Os controles de α, γ, κ e ε variam sozinhos na simulação. Não há controles manuais para o visitante.

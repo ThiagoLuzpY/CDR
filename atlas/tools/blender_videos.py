@@ -605,85 +605,104 @@ def scene_projecao(scene, cam, p, end):
         mesa.hide_render = True
     scene.eevee.taa_render_samples = 16
     scene.eevee.use_bloom = True
-    scene.eevee.bloom_intensity = 0.04
+    scene.eevee.bloom_intensity = 0.05
     scene.eevee.use_ssr = True
     scene.eevee.use_ssr_refraction = True
     cam.data.dof.use_dof = True
-    cam.data.dof.aperture_fstop = 2.4
-    glass_teal = glass("vidro-teal", (0.16, 0.55, 0.6), 0.48)
-    glass_gold = glass("vidro-ouro", (0.62, 0.46, 0.22), 0.46)
-    line_gold = mat("linha-ouro", (0.86, 0.7, 0.38), roughness=0.25, emit=1.4)
+    cam.data.dof.aperture_fstop = 2.8
+    glass_teal = glass("vidro-teal", (0.16, 0.55, 0.6), 0.42)
+    glass_gold = glass("vidro-ouro", (0.62, 0.46, 0.22), 0.4)
+    line_gold = mat("linha-ouro", (0.86, 0.7, 0.38), roughness=0.22, emit=1.6)
+    line_teal = mat("linha-teal", (0.45, 0.82, 0.86), roughness=0.22, emit=1.1)
 
-    suspended = [
-        plane((-2.7, 0.45, 1.25), (0.9, 0.55, 1), glass_teal, "vela-a", (1.05, 0.2, -0.35)),
-        plane((-2.15, -0.65, 0.8), (0.75, 0.48, 1), glass_gold, "vela-b", (0.9, -0.3, 0.4)),
-        arc((-1.7, 0.8, 1.4), p["brass"], "arco-a"),
-        frame_line([(-1.45, -0.2, 0.75), (-0.95, -0.1, 0.85), (-1.05, 0.35, 1.15), (-1.52, 0.22, 1.02)], line_gold, "moldura-a"),
-        plane((-0.85, -0.45, 1.3), (0.62, 0.7, 1), glass_teal, "vela-c", (0.65, 0.85, 0.35)),
-        arc((-0.25, 0.7, 0.75), p["teal"], "arco-b", (0.4, 0.6, 0.2)),
-        frame_line([(0.15, -0.7, 0.9), (0.6, -0.62, 1.0), (0.52, -0.2, 1.28), (0.08, -0.28, 1.15)], line_gold, "moldura-b"),
-        plane((0.7, 0.55, 1.35), (0.68, 0.42, 1), glass_gold, "vela-d", (1.0, -0.2, 0.35)),
-        plane((2.15, 0.75, 1.2), (0.8, 0.5, 1), glass_teal, "vela-e", (1.1, 0.35, -0.2)),
-        arc((2.55, -0.4, 0.8), p["brass"], "arco-c", (0.9, -0.2, 0.5)),
-        plane((2.05, -0.15, 0.5), (0.66, 0.4, 1), glass_gold, "vela-f", (0.85, -0.4, 0.15)),
+    joiners = [
+        plane((-2.55, 0.55, 1.35), (0.95, 1.15, 1), glass_teal, "parede-esq", (0.35, 0.8, 0.25)),
+        plane((2.45, 0.35, 1.15), (0.95, 1.15, 1), glass_gold, "parede-dir", (-0.25, -0.7, 0.2)),
+        plane((-1.35, -0.85, 0.7), (1.35, 1.0, 1), glass_gold, "fundo", (0.7, 0.15, -0.3)),
+        arc((-0.15, 0.95, 1.55), line_teal, "arco", (0.3, 0.5, 0.2)),
+        frame_line([(-0.42, -0.28, 0), (0.42, -0.28, 0), (0.42, 0.28, 0), (-0.42, 0.28, 0)], line_gold, "moldura"),
+        plane((0.85, -0.7, 0.55), (0.28, 0.95, 1), glass_teal, "coluna", (1.15, 0.2, 0.45)),
     ]
-    for index, obj in enumerate(suspended):
+    joiners[4].location = (1.45, -0.75, 0.72)
+    joiners[4].rotation_euler = (0.45, -0.35, 0.3)
+    leftovers = [
+        shell((-2.7, -0.55, 0.85), glass_teal, "casca", (0.5, 0.3, 0.2)),
+        torus((2.75, -0.45, 0.95), 0.34, glass_teal, "anel", (1.1, 0.2, 0.4)),
+        arc((2.15, 0.95, 1.45), p["brass"], "arco-solto", (0.8, -0.3, 0.4)),
+        plane((-1.9, 1.05, 0.55), (0.7, 0.42, 1), glass_gold, "vela-solta", (0.9, -0.25, 0.35)),
+        frame_line([(1.55, 0.85, 0.55), (2.05, 0.8, 0.62), (2.0, 1.15, 0.95), (1.52, 1.18, 0.88)], line_gold, "moldura-solta"),
+    ]
+    targets = [
+        ((-1.05, 0.02, 1.05), (1.15, 0.4, 0.0)),
+        ((1.05, 0.02, 1.05), (1.15, -0.4, 0.0)),
+        ((0.0, 0.48, 1.05), (0.05, 0.0, 0.0)),
+        ((0.0, 0.02, 1.72), (0.15, 0.0, 0.0)),
+        ((0.0, -0.55, 1.05), (1.57, 0.0, 0.0)),
+        ((0.0, 0.0, 1.05), (0.0, 0.0, 0.0)),
+    ]
+    organize = int(6 * FPS)
+    formed = int(8.4 * FPS)
+    for index, obj in enumerate(joiners):
         obj.keyframe_insert("location", frame=1)
         obj.keyframe_insert("rotation_euler", frame=1)
         drift = (
-            obj.location.x + 0.08 * math.sin(index),
-            obj.location.y + 0.06 * math.cos(index),
-            obj.location.z + 0.05,
+            obj.location.x + 0.07 * math.sin(index + 1),
+            obj.location.y + 0.05 * math.cos(index),
+            obj.location.z + 0.04,
         )
         move(obj, int(3 * FPS), drift)
-
-    joiners = suspended[:4]
-    targets = [
-        (-0.85, -0.15, 1.05),
-        (-0.25, 0.35, 1.2),
-        (0.35, -0.25, 0.95),
-        (0.9, 0.2, 1.15),
-    ]
-    organize = int(6 * FPS)
-    for obj, target in zip(joiners, targets):
-        move(obj, organize, target)
-        obj.rotation_euler = (0.15, 0.1, 0.05)
+        loc, rot = targets[index]
+        move(obj, organize, loc)
+        obj.rotation_euler = rot
         obj.keyframe_insert("rotation_euler", frame=organize)
-
-    links = [
-        (targets[0], targets[1]),
-        (targets[1], targets[2]),
-        (targets[2], targets[3]),
-    ]
-    for index, (a, b) in enumerate(links):
-        rod = cylinder(a, b, 0.008, line_gold, f"relacao-{index}")
-        appear(rod, int(3.2 * FPS), int(5.2 * FPS))
-
-    pavilion = []
-    ring = []
-    for index in range(6):
-        angle = index * math.tau / 6
-        ring.append((math.cos(angle) * 0.85, math.sin(angle) * 0.55, 1.05))
-    for index, loc in enumerate(ring):
-        node = sphere(loc, 0.045, p["brass"], f"no-{index}")
-        pavilion.append(node)
-        rod = cylinder(loc, ring[(index + 1) % 6], 0.012, line_gold, f"anel-{index}")
-        pavilion.append(rod)
-        top = (loc[0] * 0.55, loc[1] * 0.55, 1.62)
-        pavilion.append(cylinder(loc, top, 0.01, line_gold, f"haste-{index}"))
-    pavilion.append(plane((0.0, 0.0, 1.05), (1.15, 0.7, 1), glass_teal, "nucleo", (1.2, 0.0, 0.0)))
-    formed = int(8.4 * FPS)
-    for obj in pavilion:
-        appear(obj, organize, formed, begin=0.08)
-        obj.rotation_euler.z += 0.15
+        obj.keyframe_insert("location", frame=formed)
+        obj.keyframe_insert("rotation_euler", frame=formed)
+    for index, obj in enumerate(leftovers):
+        obj.keyframe_insert("location", frame=1)
+        obj.keyframe_insert("rotation_euler", frame=1)
+        drift = (
+            obj.location.x + 0.1 * math.sin(index + 2),
+            obj.location.y + 0.08 * math.cos(index + 1),
+            obj.location.z + 0.05 * math.sin(index),
+        )
+        move(obj, end, drift)
+        obj.rotation_euler.z += 0.25
         obj.keyframe_insert("rotation_euler", frame=end)
 
-    shot(scene, cam, 1, (-2.4, -7.4, 2.15), (-0.4, 0.0, 1.0))
-    shot(scene, cam, int(3 * FPS), (-1.3, -6.6, 2.0), (-0.1, 0.05, 1.0))
-    shot(scene, cam, int(6 * FPS), (0.1, -6.2, 1.9), (0.05, 0.0, 1.05))
-    shot(scene, cam, int(9 * FPS), (1.7, -6.4, 2.05), (0.15, 0.0, 1.05))
-    shot(scene, cam, end, (1.2, -7.1, 2.15), (0.15, 0.05, 1.0))
-    for frame, distance in ((1, 5.4), (int(6 * FPS), 4.4), (end, 5.2)):
+    links = [
+        ((-1.05, 0.02, 0.62), (-1.05, 0.02, 1.48)),
+        ((1.05, 0.02, 0.62), (1.05, 0.02, 1.48)),
+        ((-1.05, 0.42, 1.05), (0.0, 0.48, 1.05)),
+        ((1.05, 0.42, 1.05), (0.0, 0.48, 1.05)),
+        ((-1.05, -0.42, 1.05), (0.0, -0.55, 1.05)),
+        ((1.05, -0.42, 1.05), (0.0, -0.55, 1.05)),
+    ]
+    for index, (a, b) in enumerate(links):
+        rod = cylinder(a, b, 0.012, line_gold, f"relacao-{index}")
+        appear(rod, int(3.3 * FPS), int(5.6 * FPS))
+
+    contour = [
+        ((-0.95, -0.42, 0.58), (-0.95, 0.48, 0.58)),
+        ((0.95, -0.42, 0.58), (0.95, 0.48, 0.58)),
+        ((-0.95, -0.42, 0.58), (0.95, -0.42, 0.58)),
+        ((-1.05, -0.42, 1.48), (-1.05, 0.42, 1.48)),
+        ((1.05, -0.42, 1.48), (1.05, 0.42, 1.48)),
+        ((-0.95, -0.42, 0.58), (-0.95, -0.42, 1.52)),
+        ((0.95, -0.42, 0.58), (0.95, -0.42, 1.52)),
+        ((-0.95, 0.48, 0.58), (-0.95, 0.48, 1.52)),
+        ((0.95, 0.48, 0.58), (0.95, 0.48, 1.52)),
+        ((-0.95, 0.48, 0.58), (0.95, 0.48, 0.58)),
+    ]
+    for index, (a, b) in enumerate(contour):
+        rod = cylinder(a, b, 0.014, line_gold, f"contorno-{index}")
+        appear(rod, organize, formed, begin=0.06)
+
+    shot(scene, cam, 1, (-3.1, -8.0, 2.35), (-0.6, 0.05, 1.05))
+    shot(scene, cam, int(3 * FPS), (-1.5, -6.5, 2.1), (-0.15, 0.05, 1.05))
+    shot(scene, cam, int(6 * FPS), (0.15, -5.5, 1.95), (0.05, 0.0, 1.1))
+    shot(scene, cam, int(9 * FPS), (2.05, -5.9, 2.05), (0.15, 0.0, 1.1))
+    shot(scene, cam, end, (1.35, -6.7, 2.15), (0.1, 0.05, 1.08))
+    for frame, distance in ((1, 6.2), (int(6 * FPS), 4.6), (end, 5.4)):
         scene.frame_set(frame)
         cam.data.dof.focus_distance = distance
         cam.data.keyframe_insert("dof.focus_distance", frame=frame)
